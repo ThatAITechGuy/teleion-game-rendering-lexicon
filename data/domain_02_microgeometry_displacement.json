@@ -1,0 +1,3987 @@
+{
+  "domain_id": "02",
+  "domain_name": "Surface Indentations, Microgeometry, Displacement, Tessellation & Detail Geometry",
+  "description": "Comprehensive industry lexicon covering bump and normal mapping, normal blending and tangent-space engineering, parallax/relief/indentation shading, geometric vertex/vector displacement and hardware tessellation, modern micropolygon and micro-mesh architectures (Nanite, DMM, OMM, decals, shells, impostors), and microfacet theory, specular anti-aliasing, and micro-glints.",
+  "entries": [
+    {
+      "term": "Bump Mapping",
+      "aliases": [
+        "Blinn Height Perturbation",
+        "Grayscale Bump Map"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "Jim Blinn's 1978 shading technique perturbing the surface normal using local partial derivatives of a grayscale height field to simulate lighting across small ripples and indentations without adding geometry.",
+      "formula_or_tool": "N' = normalize(N - (dH/du)*T - (dH/dv)*B) (Blinn 1978)",
+      "tags": [
+        "bump-mapping",
+        "normal",
+        "shading",
+        "height"
+      ]
+    },
+    {
+      "term": "Emboss Bump Mapping",
+      "aliases": [
+        "Shift-Subtract Bump Mapping",
+        "Legacy Multi-Pass Bump"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "An early fixed-function graphics technique simulating directional relief by subtracting a light-vector-shifted copy of a grayscale height texture from the original texture and multiplying the difference into diffuse lighting.",
+      "formula_or_tool": "bump = H(uv) - H(uv + scale * L_tangent.xy)",
+      "tags": [
+        "bump-mapping",
+        "legacy",
+        "height",
+        "fixed-function"
+      ]
+    },
+    {
+      "term": "Tangent-Space Normal Map",
+      "aliases": [
+        "TSNM",
+        "Blue-Tinted Normal Map"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "A 3-channel normal texture encoding perturbed surface normals relative to each triangle's local Tangent-Bitangent-Normal (TBN) basis, enabling seamless reuse on deforming skinned characters and tileable materials.",
+      "formula_or_tool": "N_world = normalize(n.x * T + n.y * B + n.z * N)",
+      "tags": [
+        "normal-map",
+        "tangent-space",
+        "tbn",
+        "shading"
+      ]
+    },
+    {
+      "term": "Object-Space Normal Map",
+      "aliases": [
+        "OSNM",
+        "Local-Space Normal Map",
+        "Rainbow Normal Map"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "A normal texture encoding surface normals directly in the static mesh's local XYZ coordinate frame, avoiding per-vertex tangent storage and MikkTSpace mismatches at the expense of disallowing UV mirroring or deformation.",
+      "formula_or_tool": "N_world = normalize(mul((float3x3)worldMatrix, N_obj))",
+      "tags": [
+        "normal-map",
+        "object-space",
+        "static-mesh",
+        "shading"
+      ]
+    },
+    {
+      "term": "World-Space Normal Map",
+      "aliases": [
+        "WSNM",
+        "Absolute Normal Map"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "A normal texture storing surface orientations in fixed global world coordinates, used primarily for static terrain heightfield normal maps or baked directional masks in Substance Designer.",
+      "formula_or_tool": "N_world = normalize(Tex.xyz * 2.0 - 1.0)",
+      "tags": [
+        "normal-map",
+        "world-space",
+        "terrain",
+        "baking"
+      ]
+    },
+    {
+      "term": "Derivative Bump Mapping",
+      "aliases": [
+        "PerturbNormal",
+        "Mikkelsen Surface-Gradient Bump"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "Morten Mikkelsen's tangent-free bump mapping method projecting screen-space height derivatives (`ddx`/`ddy`) onto the geometric surface tangent plane to perturb normals accurately without precomputed vertex tangents.",
+      "formula_or_tool": "dPdx = ddx(P); dPdy = ddy(P); R1 = cross(dPdy, N); R2 = cross(N, dPdx); surfGrad = (R1*dHdx + R2*dHdy) / dot(dPdx, R1)",
+      "tags": [
+        "bump-mapping",
+        "derivatives",
+        "mikkelsen",
+        "shader"
+      ]
+    },
+    {
+      "term": "Screen-Space Partial Derivative Normals",
+      "aliases": [
+        "Faceted Derivative Normals",
+        "Flat-Shaded ddx/ddy Normal"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "Reconstructing an exact flat geometric triangle normal directly in the pixel shader via the cross product of screen-space position partial derivatives, useful for low-poly stylized assets or vertex-displaced geometry.",
+      "formula_or_tool": "N_flat = normalize(cross(ddx(worldPos), ddy(worldPos)))",
+      "tags": [
+        "normal",
+        "derivatives",
+        "faceted",
+        "shader"
+      ]
+    },
+    {
+      "term": "MikkTSpace Tangent Basis",
+      "aliases": [
+        "MikkTSpace",
+        "Synced Tangent Space"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "Morten Mikkelsen's deterministic, open-source tangent-space generation standard shared across Blender, Substance, Marmoset, Unreal, Unity, and glTF so baked tangent-space normal maps shade with zero gradient artifacts.",
+      "formula_or_tool": "mikktspace.c (unnormalized interpolated TBN with per-pixel renormalization option)",
+      "tags": [
+        "normal-map",
+        "tangent-space",
+        "standard",
+        "baking"
+      ]
+    },
+    {
+      "term": "OpenGL (+Y) vs DirectX (-Y) Normal Swizzle",
+      "aliases": [
+        "Normal Green-Channel Handedness",
+        "Y-Up vs Y-Down Normal Map"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "The opposing vertical tangent conventions between OpenGL/Blender/Unity/glTF (+Y points up in green channel) and DirectX/Unreal/3ds Max (-Y points down), requiring a green-channel inversion (`1 - g`) when crossing pipelines.",
+      "formula_or_tool": "N_dx.y = 1.0 - N_gl.y (inverted green channel convention)",
+      "tags": [
+        "normal-map",
+        "tangent-space",
+        "convention",
+        "pipeline"
+      ]
+    },
+    {
+      "term": "Linear Normal Map Blending",
+      "aliases": [
+        "Naive Average Normal Blend"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "Combining two tangent-space normal maps via simple addition or linear interpolation (`normalize(n1 + n2)`), which severely flattens detail amplitude and distorts macro slopes toward the flat Z axis.",
+      "formula_or_tool": "N = normalize(n1 + n2) // Flattens slopes; generally avoided for hero quality",
+      "tags": [
+        "normal-blending",
+        "normal-map",
+        "shader"
+      ]
+    },
+    {
+      "term": "Overlay Normal Map Blending",
+      "aliases": [
+        "Photoshop Overlay Normal Blend"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "A legacy artist workflow applying 2D Photoshop Overlay channel-by-channel to combine base and detail normal maps, introducing severe directional skewing and flattening on steep normal angles.",
+      "formula_or_tool": "Overlay(a, b) = (a < 0.5) ? 2*a*b : 1 - 2*(1-a)*(1-b)",
+      "tags": [
+        "normal-blending",
+        "legacy",
+        "normal-map"
+      ]
+    },
+    {
+      "term": "Partial Derivative Normal Blending",
+      "aliases": [
+        "PD Normal Blending",
+        "Height-Slope Addition"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "Adding tangent-space surface height slopes `(nx/nz, ny/nz)` of two normal maps before re-normalizing, mathematically exact for summing two heightfields though prone to division instability near grazing angles.",
+      "formula_or_tool": "N = normalize(float3(n1.xy * n2.z + n2.xy * n1.z, n1.z * n2.z))",
+      "tags": [
+        "normal-blending",
+        "normal-map",
+        "derivatives",
+        "math"
+      ]
+    },
+    {
+      "term": "Whiteout Normal Map Blending",
+      "aliases": [
+        "Whiteout Blend",
+        "Barré-Brisebois Whiteout"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "A fast, division-free approximation to Partial Derivative normal blending that adds XY components directly and multiplies Z components, preserving sharp detail amplitude at minimal ALU cost.",
+      "formula_or_tool": "N = normalize(float3(n1.xy + n2.xy, n1.z * n2.z))",
+      "tags": [
+        "normal-blending",
+        "normal-map",
+        "shader",
+        "optimization"
+      ]
+    },
+    {
+      "term": "Unreal Engine UDN Normal Blending",
+      "aliases": [
+        "UDN Blend",
+        "Unreal Detail Normal Blend"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "An ultra-cheap normal blending formula adding base and detail XY components while keeping only the base normal's Z component, preserving base silhouette intensity while slightly softening detail at steep slopes.",
+      "formula_or_tool": "N = normalize(float3(n1.xy + n2.xy, n1.z))",
+      "tags": [
+        "normal-blending",
+        "unreal",
+        "normal-map",
+        "shader"
+      ]
+    },
+    {
+      "term": "Reoriented Normal Mapping",
+      "aliases": [
+        "RNM Blending",
+        "Quaternion Normal Reorientation"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "The gold-standard normal-blending method that rotates the detail normal from `(0, 0, 1)` directly onto the base normal's local orientation via a shortest-arc reflection/quaternion without flattening steep slopes.",
+      "formula_or_tool": "t = n1 + float3(0,0,1); u = n2 * float3(-1,-1,1); N = normalize(t * dot(t, u) - u * t.z)",
+      "tags": [
+        "normal-blending",
+        "normal-map",
+        "rnm",
+        "math"
+      ]
+    },
+    {
+      "term": "Unity Tangent-Basis Normal Blending",
+      "aliases": [
+        "Unity BlendNormals",
+        "Basis-Matrix Normal Blend"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "Constructing an orthonormal local tangent basis around the base normal (or applying RNM in modern URP/HDRP) to transform a secondary detail normal accurately onto the tilted macro surface.",
+      "formula_or_tool": "Unity ShaderGraph Normal Blend Node (Default UDN / Reoriented RNM mode)",
+      "tags": [
+        "normal-blending",
+        "unity",
+        "normal-map",
+        "shader"
+      ]
+    },
+    {
+      "term": "Detail Normal Map",
+      "aliases": [
+        "Micro-Normal Map",
+        "Secondary Tiling Normal"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "A high-frequency tileable tangent-space normal map blended via RNM or Whiteout onto a baked unique normal map to maintain crisp skin pores, fabric weave, or concrete grain at close camera distances.",
+      "formula_or_tool": "N_final = BlendRNM(N_base, lerp(float3(0,0,1), N_detail, detailMask))",
+      "tags": [
+        "normal-map",
+        "detail-map",
+        "microgeometry",
+        "tiling"
+      ]
+    },
+    {
+      "term": "Macro/Micro Normal Layering",
+      "aliases": [
+        "Multi-Scale Normal Composition",
+        "Distance-Faded Detail Normals"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "Combining baked large-scale structural normals with distance-attenuated medium- and micro-scale tiling normals so surfaces remain detailed up close while smoothly fading high frequencies before distant aliasing occurs.",
+      "formula_or_tool": "detailStrength = saturate(1.0 - (camDist - dNear) / (dFar - dNear))",
+      "tags": [
+        "normal-map",
+        "microgeometry",
+        "lod",
+        "layering"
+      ]
+    },
+    {
+      "term": "Normal Map Z-Component Reconstruction",
+      "aliases": [
+        "Two-Channel Normal Unpack",
+        "BC5 Normal Reconstruction"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "Storing only the X and Y components of unit tangent-space normals in high-precision two-channel formats (BC5/RG8) and analytically reconstructing the positive Z hemisphere component in the pixel shader.",
+      "formula_or_tool": "n.z = sqrt(saturate(1.0 - dot(n.xy, n.xy)))",
+      "tags": [
+        "normal-map",
+        "reconstruction",
+        "bc5",
+        "optimization"
+      ]
+    },
+    {
+      "term": "Signed vs Unsigned Normal Encoding",
+      "aliases": [
+        "UNORM Bias-Scale vs SNORM Normals"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "Encoding [-1, 1] normal coordinates either into unsigned [0, 1] channels via `N * 0.5 + 0.5` (requiring `2*x - 1` unpack, slightly asymmetric around zero in 8-bit) or directly in hardware `SNORM` textures.",
+      "formula_or_tool": "UNORM unpack: N = Tex * 2.0 - 1.0; SNORM: direct [-1, 1] hardware fetch",
+      "tags": [
+        "normal-map",
+        "encoding",
+        "precision",
+        "shader"
+      ]
+    },
+    {
+      "term": "Octahedral Normal Vector Encoding",
+      "aliases": [
+        "Octahedral Normal Packing",
+        "Oct-Encoded G-Buffer Normals"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "Compressing arbitrary 3D world-space unit normals into two channels (e.g., R10G10 or R16G16) via octahedron projection with far lower angular error than spherical coordinates and trivial ALU decode.",
+      "formula_or_tool": "Cigolle et al. (JCGT 2014) A Survey of Efficient Representations for Independent Unit Vectors",
+      "tags": [
+        "normal",
+        "octahedral",
+        "encoding",
+        "g-buffer"
+      ]
+    },
+    {
+      "term": "Specular Bent Normal Occlusion",
+      "aliases": [
+        "Bent-Cone Specular AO",
+        "Reflection Cone Occlusion"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "Computing analytical solid-angle overlap between a glossy reflection cone and the unoccluded visibility cone defined by a bent normal and AO, sharply reducing glossy light leaking inside occluded cavities.",
+      "formula_or_tool": "Jimenez et al. (SIGGRAPH 2016) Practical Realtime Strategies for Accurate Indirect Occlusion",
+      "tags": [
+        "bent-normal",
+        "occlusion",
+        "specular",
+        "microgeometry"
+      ]
+    },
+    {
+      "term": "Tangent-Bitangent-Normal Frame",
+      "aliases": [
+        "TBN Matrix",
+        "Local Surface Orthonormal Frame"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "The 3×3 change-of-basis matrix composed of vertex Tangent (U direction), Bitangent (V direction), and Normal vectors used to transform sampled tangent-space normals and view/light vectors into a shared shading space.",
+      "formula_or_tool": "float3x3 TBN = float3x3(T, B, N); N_ws = mul(N_ts, TBN)",
+      "tags": [
+        "tangent-space",
+        "tbn",
+        "normal-map",
+        "math"
+      ]
+    },
+    {
+      "term": "Gram-Schmidt Tangent Re-Orthogonalization",
+      "aliases": [
+        "Per-Pixel TBN Orthogonalization"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "Re-orthogonalizing an interpolated vertex tangent against the interpolated vertex normal in the vertex or pixel shader to eliminate shear caused by barycentric interpolation across curved triangles.",
+      "formula_or_tool": "T = normalize(T - dot(T, N) * N); B = cross(N, T) * tangent.w",
+      "tags": [
+        "tangent-space",
+        "tbn",
+        "math",
+        "precision"
+      ]
+    },
+    {
+      "term": "Bitangent Sign Handedness",
+      "aliases": [
+        "Tangent Parity",
+        "tangent.w Sign"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "A +1 or -1 scalar stored in the fourth component of the vertex tangent attribute indicating whether UV island chirality is mirrored, allowing exact bitangent reconstruction via `cross(N, T) * tangent.w`.",
+      "formula_or_tool": "B = cross(N, T) * sign(tangent.w)",
+      "tags": [
+        "tangent-space",
+        "tbn",
+        "uv-mirroring",
+        "mesh-attribute"
+      ]
+    },
+    {
+      "term": "Cotangent Frame Derivation",
+      "aliases": [
+        "Fragment-Shader TBN",
+        "Schüler Cotangent Frame"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "Computing a per-pixel tangent-space TBN matrix directly from screen-space position and UV partial derivatives (`ddx`/`ddy`) without storing vertex tangent buffers, ideal for procedural meshes and terrain.",
+      "formula_or_tool": "Schüler (2013) Followup: Normal Mapping Without Precomputed Tangents",
+      "tags": [
+        "tangent-space",
+        "derivatives",
+        "tbn",
+        "shader"
+      ]
+    },
+    {
+      "term": "Hard vs Soft Edges",
+      "aliases": [
+        "Split vs Smooth Vertex Normals",
+        "Crease Edges"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "Controlling whether adjacent polygons share a single averaged vertex normal (smooth continuous shading) or store distinct split vertex normals (crisp faceted shading, requiring UV seam splits when baking tangent-space normal maps).",
+      "formula_or_tool": "Hard edge = vertex split; must coincide with UV seam for seamless normal baking",
+      "tags": [
+        "mesh-normals",
+        "topology",
+        "baking",
+        "modeling"
+      ]
+    },
+    {
+      "term": "Smoothing Groups",
+      "aliases": [
+        "Face Normal Groups",
+        "3ds Max Smoothing Bits"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "A 32-bit per-polygon bitmask convention grouping adjacent faces that share smooth interpolated vertex normals while automatically introducing sharp normal splits between non-overlapping groups.",
+      "formula_or_tool": "Shared vertex normal iff (faceA.smoothMask & faceB.smoothMask) != 0",
+      "tags": [
+        "mesh-normals",
+        "topology",
+        "dcc",
+        "modeling"
+      ]
+    },
+    {
+      "term": "Face-Weighted Normals",
+      "aliases": [
+        "Area-Weighted Vertex Normals",
+        "Weighted Face Normals"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "Computing each vertex normal as an average of incident face normals weighted by polygon area so large flat panels stay perfectly planar while narrow perimeter bevels absorb all shading curvature.",
+      "formula_or_tool": "N_v = normalize(sum_{f in N(v)} Area(f) * N_f)",
+      "tags": [
+        "mesh-normals",
+        "mid-poly",
+        "bevels",
+        "modeling"
+      ]
+    },
+    {
+      "term": "Angle-Weighted Vertex Normals",
+      "aliases": [
+        "Thürmer-Wüthrich Normals",
+        "Corner-Angle Weighted Normals"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "Weighting each incident face normal by its interior corner angle at the shared vertex so triangulating a quad into uneven triangles does not skew the resulting smooth shading normal.",
+      "formula_or_tool": "N_v = normalize(sum_{f in N(v)} theta_f * N_f) (Thürmer & Wüthrich 1998)",
+      "tags": [
+        "mesh-normals",
+        "topology",
+        "math",
+        "modeling"
+      ]
+    },
+    {
+      "term": "Transferred Normals",
+      "aliases": [
+        "Proxy Normal Transfer",
+        "Foliage Spherical Normals"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "Copying smooth vertex normals from a simplified enveloping proxy mesh (such as a sphere or dome) onto dense foliage cards or modular wall seams so discontinuous geometry shades as one soft volume.",
+      "formula_or_tool": "Blender Data Transfer Modifier / Maya Transfer Attributes (Vertex Normals)",
+      "tags": [
+        "mesh-normals",
+        "foliage",
+        "stylized",
+        "modeling"
+      ]
+    },
+    {
+      "term": "Mid-Poly Weighted Normals Workflow",
+      "aliases": [
+        "Beveled Mid-Poly Workflow",
+        "Star Citizen Hard-Surface Pipeline"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "A hard-surface AAA workflow using single-segment chamfers with face-weighted normals paired with tiling materials and mesh decals, eliminating unique high-to-low normal map bakes on large architectural assets.",
+      "formula_or_tool": "Single bevel + Face-Weighted Normals + Tiling PBR + Decal Sheet",
+      "tags": [
+        "mesh-normals",
+        "mid-poly",
+        "hard-surface",
+        "pipeline"
+      ]
+    },
+    {
+      "term": "Normal Map Ray Miss Artifact",
+      "aliases": [
+        "Bake Projection Clipping",
+        "Max-Distance Ray Failure"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "Flat empty patches or wrong-surface projections in a baked normal map caused when a baking cage or frontal/rear ray distance fails to enclose a protruding high-poly feature or intersects an opposing wall.",
+      "formula_or_tool": "Fix: Expand cage / tune frontal-rear ray bounds / isolate via Match by Mesh Name",
+      "tags": [
+        "baking-artifact",
+        "normal-map",
+        "cage",
+        "debugging"
+      ]
+    },
+    {
+      "term": "Normal Map Waviness Artifact",
+      "aliases": [
+        "Cylinder Bake Distortion",
+        "Curved Silhouette Skewing"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "Undulating curved lines appearing along straight high-poly details baked onto low-segment cylinders, caused by interpolated low-poly vertex normals sweeping across a coarse polygonal cross-section.",
+      "formula_or_tool": "Fix: Add cylinder radial segments / support edge loops / Marmoset skew painting",
+      "tags": [
+        "baking-artifact",
+        "normal-map",
+        "cylinder",
+        "debugging"
+      ]
+    },
+    {
+      "term": "Normal Map Ray Skew Artifact",
+      "aliases": [
+        "Interpolated Normal Tilt",
+        "Off-Axis Detail Shear"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "Slanted or smeared bolts, vents, and screw heads on flat low-poly panels resulting from non-perpendicular projection rays tilted by adjacent smooth bevels or missing support loops.",
+      "formula_or_tool": "Fix: Supporting guard loops / Face-weighted cage / Orthogonal skew mask",
+      "tags": [
+        "baking-artifact",
+        "normal-map",
+        "skew",
+        "debugging"
+      ]
+    },
+    {
+      "term": "Mirrored UV Seam Normal Artifact",
+      "aliases": [
+        "Flipped Handedness Seam",
+        "Symmetry Lighting Split"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "A bright/dark lighting crease running directly down the centerline of a mirrored asset when the renderer's tangent basis, bitangent sign, or normal swizzle disagrees with the baker along the symmetry seam.",
+      "formula_or_tool": "Fix: Synced MikkTSpace + explicit tangent.w parity + +1 U bake offset",
+      "tags": [
+        "baking-artifact",
+        "normal-map",
+        "uv-mirroring",
+        "debugging"
+      ]
+    },
+    {
+      "term": "Normal Map Quantization Banding",
+      "aliases": [
+        "8-Bit Normal Stair-Stepping",
+        "Dithered 16-Bit Bake"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "Visible contour rings on glossy curved low-poly surfaces where an 8-bit normal map lacks precision to counteract strong low-poly normal interpolation gradients; resolved by baking at 16-bit and dithering down to 8-bit/BC5.",
+      "formula_or_tool": "Bake 16-bit PNG/TGA -> error-diffused dither to 8-bit / BC5",
+      "tags": [
+        "baking-artifact",
+        "normal-map",
+        "precision",
+        "quantization"
+      ]
+    },
+    {
+      "term": "Normal Map Horizon Clamping",
+      "aliases": [
+        "Back-Facing Perturbed Normal Fix",
+        "Grazing Reflection Guard"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "Clamping or reflecting a normal-mapped shading normal (or reflection vector) back above the geometric triangle horizon when strong normal perturbations point away from the camera, preventing black silhouettes and energy spikes.",
+      "formula_or_tool": "NdotV = max(abs(dot(N, V)), 1e-5); reflect clamped against N_geom",
+      "tags": [
+        "normal-map",
+        "artifact-fix",
+        "grazing-angle",
+        "shading"
+      ]
+    },
+    {
+      "term": "Shadow Terminator Artifact",
+      "aliases": [
+        "Geometric-Shading Normal Mismatch",
+        "Ray-Traced Terminator Darkening"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "Harsh faceted shadow triangles appearing along the lit-to-dark terminator of coarse curved meshes when ray-traced shadow rays intersect the flat geometric triangle behind the smoothly interpolated shading normal.",
+      "formula_or_tool": "Estevez et al. (2019) / Chiang et al. (2019) Terminator Offset & Cosine Attenuation",
+      "tags": [
+        "normal",
+        "ray-tracing",
+        "artifact-fix",
+        "mesh-normals"
+      ]
+    },
+    {
+      "term": "Two-Sided Backface Normal Flip",
+      "aliases": [
+        "SV_IsFrontFace Normal Inversion"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "Negating the geometric and shading normal whenever `SV_IsFrontFace` (`gl_FrontFacing`) is false so single-sided leaves, cloth, and thin panels receive consistent front-facing illumination from behind.",
+      "formula_or_tool": "N = isFrontFace ? N : -N; // HLSL SV_IsFrontFace",
+      "tags": [
+        "normal",
+        "two-sided",
+        "foliage",
+        "shader"
+      ]
+    },
+    {
+      "term": "Normal Intensity Scaling",
+      "aliases": [
+        "Normal Strength Multiplier",
+        "Tangent XY Scale"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "Modulating the perceived depth of a tangent-space normal map in a shader by scaling its X and Y components while preserving or adjusting Z prior to renormalization.",
+      "formula_or_tool": "N_scaled = normalize(float3(N.xy * strength, N.z))",
+      "tags": [
+        "normal-map",
+        "shader",
+        "authoring",
+        "intensity"
+      ]
+    },
+    {
+      "term": "Dual-Channel Derivative Map",
+      "aliases": [
+        "Height-Slope Map",
+        "dH/du dH/dv Map"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "Storing surface height partial derivatives `(dH/du, dH/dv)` directly in a two-channel texture rather than unit normals, allowing exact linear mipmap averaging and additive multi-layer blending.",
+      "formula_or_tool": "N = normalize(float3(-dHdu, -dHdv, 1.0)) (Mikkelsen 2010)",
+      "tags": [
+        "bump-mapping",
+        "derivatives",
+        "normal-blending",
+        "mipmaps"
+      ]
+    },
+    {
+      "term": "Stochastic Normal Vector Rotation",
+      "aliases": [
+        "Rotated Tile Tangent-Space Fix"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "Applying the inverse 2D tile rotation matrix to the XY components of a tangent-space normal map inside hex-tiling or rotated-stamp shaders so lighting directions stay aligned with world space.",
+      "formula_or_tool": "n.xy = float2(n.x*c - n.y*s, n.x*s + n.y*c) // Counter-rotate normal XY",
+      "tags": [
+        "normal-map",
+        "tiling-elimination",
+        "shader",
+        "math"
+      ]
+    },
+    {
+      "term": "Synced Tangent-Space Workflow",
+      "aliases": [
+        "One-Smoothing-Group Synced Bake"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "Aligning the exact tangent-space calculation (MikkTSpace) and triangle winding order between baker and engine so minimal hard edges are needed and steep normal gradients cancel cleanly at runtime.",
+      "formula_or_tool": "Triangulated export -> MikkTSpace Baker -> MikkTSpace Engine Shader",
+      "tags": [
+        "tangent-space",
+        "baking",
+        "normal-map",
+        "pipeline"
+      ]
+    },
+    {
+      "term": "Vertex Normal Compression",
+      "aliases": [
+        "10-10-10-2 / Octahedral Vertex Packing"
+      ],
+      "subcategory": "Bump & Normal Mapping",
+      "definition": "Packing vertex normals and tangents into 32-bit `R10G10B10A2_SNORM` or octahedral 16-bit/32-bit pairs (plus tangent angle + sign) to cut vertex buffer memory bandwidth by over 60%.",
+      "formula_or_tool": "DXGI_FORMAT_R10G10B10A2_SNORM / QTangent (Quaternion TBN)",
+      "tags": [
+        "mesh-normals",
+        "compression",
+        "vertex-buffer",
+        "optimization"
+      ]
+    },
+    {
+      "term": "Parallax Mapping",
+      "aliases": [
+        "Offset Mapping",
+        "Virtual Displacement Mapping"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Kaneko's single-tap height-based UV shifting method approximating view-dependent depth by offsetting texture coordinates along the tangent-space view ray proportional to local height.",
+      "formula_or_tool": "uv' = uv + (V_ts.xy / V_ts.z) * (h * scale) (Kaneko et al. 2001)",
+      "tags": [
+        "parallax",
+        "heightfield",
+        "indentation",
+        "shader"
+      ]
+    },
+    {
+      "term": "Parallax Mapping with Offset Limiting",
+      "aliases": [
+        "Welsh Offset-Limited Parallax"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Terry Welsh's enhancement omitting the `/ V_ts.z` division from basic parallax mapping so grazing-angle UV offsets stay bounded smoothly without swimming or extreme texture stretching.",
+      "formula_or_tool": "uv' = uv + V_ts.xy * (h * scale) (Welsh 2004)",
+      "tags": [
+        "parallax",
+        "heightfield",
+        "grazing-angle",
+        "shader"
+      ]
+    },
+    {
+      "term": "Steep Parallax Mapping",
+      "aliases": [
+        "Linear Heightfield Raymarching"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Stepping a view ray incrementally in tangent space through discrete horizontal depth layers until the ray drops beneath the sampled height map, handling steep recesses and basic occlusion.",
+      "formula_or_tool": "for (i = 0; i < N; ++i) { layerDepth += dz; uv -= dUV; if (h(uv) <= layerDepth) break; }",
+      "tags": [
+        "parallax",
+        "raymarching",
+        "heightfield",
+        "indentation"
+      ]
+    },
+    {
+      "term": "Relief Mapping",
+      "aliases": [
+        "Linear + Binary Heightfield Raymarch",
+        "Policarpo Relief Mapping"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "A high-precision indentation shading technique combining a coarse linear raymarch across a heightfield with iterative binary search refinement to pinpoint exact steep wall and crack intersections.",
+      "formula_or_tool": "Policarpo, Oliveira & Comba (I3D 2005) Real-Time Relief Mapping on Arbitrary Polygonal Surfaces",
+      "tags": [
+        "relief-mapping",
+        "parallax",
+        "raymarching",
+        "indentation"
+      ]
+    },
+    {
+      "term": "Binary Search Relief Mapping",
+      "aliases": [
+        "Bisection Heightfield Refinement"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "The second-stage root-finding loop in Relief Mapping that halves the search interval between the last above-surface sample and first below-surface sample for 5–8 steps to eliminate layer-stepping bands.",
+      "formula_or_tool": "step *= 0.5; uv += (depth < h(uv)) ? -step : +step;",
+      "tags": [
+        "relief-mapping",
+        "binary-search",
+        "raymarching",
+        "shader"
+      ]
+    },
+    {
+      "term": "Secant Search Relief Refinement",
+      "aliases": [
+        "Regula Falsi Heightfield Root-Finding"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Replacing fixed-midpoint binary steps with linear secant interpolation between height samples above and below the ray, converging faster than bisection on smooth curved grooves and craters.",
+      "formula_or_tool": "t = (d_prev - h_prev) / ((h_curr - d_curr) - (h_prev - d_prev))",
+      "tags": [
+        "relief-mapping",
+        "root-finding",
+        "parallax",
+        "math"
+      ]
+    },
+    {
+      "term": "Parallax Occlusion Mapping",
+      "aliases": [
+        "POM",
+        "Tatarchuk POM"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "The game industry's workhorse heightfield indentation shader combining dynamic view-angle-scaled linear raymarching with single-step linear interpolation between the bracketing hit samples to eliminate layering artifacts cleanly.",
+      "formula_or_tool": "Tatarchuk (SIGGRAPH 2006) Dynamic Parallax Occlusion Mapping; UE5 ParallaxOcclusionMapping",
+      "tags": [
+        "pom",
+        "parallax",
+        "indentation",
+        "raymarching"
+      ]
+    },
+    {
+      "term": "POM Soft Self-Shadowing",
+      "aliases": [
+        "Heightfield Horizon Shadowing",
+        "POM Self-Shadows"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Marching a secondary tangent-space ray from the displaced POM hit point toward the primary directional light to compute crisp, penumbra-softened micro-shadows cast by raised bricks, pebbles, and grooves.",
+      "formula_or_tool": "shadow = 1.0 - max_i((h(uv_i) - rayHeight_i) * softFactor * (1 - i / N))",
+      "tags": [
+        "pom",
+        "self-shadowing",
+        "indentation",
+        "heightfield"
+      ]
+    },
+    {
+      "term": "Silhouette-Clipping POM",
+      "aliases": [
+        "Planar Border Clip POM"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Discarding fragments whose displaced POM UV coordinates exit the [0, 1] quad boundary, creating genuine notched silhouettes along flat planar edges such as brick pillar corners or floor tiles.",
+      "formula_or_tool": "if (any(uv_pom < 0.0 || uv_pom > 1.0)) discard;",
+      "tags": [
+        "pom",
+        "silhouette",
+        "clipping",
+        "indentation"
+      ]
+    },
+    {
+      "term": "Curved-Surface Silhouette POM",
+      "aliases": [
+        "Curvature-Corrected Relief Mapping",
+        "Quadric Shell POM"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Bending the tangent-space ray trajectory using per-vertex principal surface curvatures (or quadric proxy shells) so parallax indentations wrap accurately and clip silhouettes around rounded columns and organic limbs.",
+      "formula_or_tool": "Oliveira & Policarpo (2005) / Jeschke et al. (2007) Curved Relief Mapping",
+      "tags": [
+        "pom",
+        "relief-mapping",
+        "silhouette",
+        "curvature"
+      ]
+    },
+    {
+      "term": "Iterative Parallax Mapping",
+      "aliases": [
+        "Fixed-Step Slope Parallax"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "A lightweight 2-to-4-iteration refinement of basic parallax mapping that scales each step by `N_ts.z` to suppress swimming on steep features without paying for full linear raymarch loop branching.",
+      "formula_or_tool": "uv += V_ts.xy * (h(uv) - depth) * N_ts.z * scale // 2–4 unrolled taps",
+      "tags": [
+        "parallax",
+        "optimization",
+        "heightfield",
+        "shader"
+      ]
+    },
+    {
+      "term": "Cone Step Mapping",
+      "aliases": [
+        "CSM",
+        "Conservative Cone Tracing"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Precomputing the widest empty-space cone angle above every heightfield texel (stored in a second texture channel) so the view ray leaps over flat empty gaps in large mathematically safe steps with zero missed spikes.",
+      "formula_or_tool": "Dummer (2006) Cone Step Mapping; t_step = (rayZ - h) / (coneRatio + raySlope)",
+      "tags": [
+        "parallax",
+        "cone-tracing",
+        "acceleration",
+        "heightfield"
+      ]
+    },
+    {
+      "term": "Relaxed Cone Step Mapping",
+      "aliases": [
+        "RCSM",
+        "Policarpo-Oliveira Relaxed Cones"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Allowing precomputed cones to cross the heightfield at most once (yielding much wider cone angles than conservative CSM) and following the leap with a tiny binary search to cut texture fetches by 3–5×.",
+      "formula_or_tool": "Policarpo & Oliveira (GPU Gems 3, Ch. 18) Relaxed Cone Stepping for Relief Mapping",
+      "tags": [
+        "parallax",
+        "cone-tracing",
+        "relief-mapping",
+        "acceleration"
+      ]
+    },
+    {
+      "term": "Contact Refinement Parallax Occlusion Mapping",
+      "aliases": [
+        "CR-POM",
+        "Hybrid POM + Local Refinement"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Following a coarse POM linear march with a small second fine linear pass strictly inside the hit interval, delivering near-Relief-Mapping accuracy on sharp 90° steps and narrow cracks at low step counts.",
+      "formula_or_tool": "Coarse N steps -> Sub-interval M fine linear steps + final secant lerp",
+      "tags": [
+        "pom",
+        "parallax",
+        "indentation",
+        "refinement"
+      ]
+    },
+    {
+      "term": "Quadtree Displacement Mapping",
+      "aliases": [
+        "QDM",
+        "Hierarchical Min-Max Heightfield Traversal"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Storing a minimum-depth quadtree pyramid in the heightmap's mipmap chain so rays descend from coarse to fine cells, skipping empty space across huge displacement ratios with exact intersection guarantees.",
+      "formula_or_tool": "Drobot (GPU Pro 1, 2010) Quadtree Displacement Mapping with Height Blending",
+      "tags": [
+        "parallax",
+        "quadtree",
+        "mipmaps",
+        "acceleration"
+      ]
+    },
+    {
+      "term": "Interval Mapping",
+      "aliases": [
+        "Ray-Interval Heightfield Search"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Subdividing heightfield ray traversal into bounded depth intervals where each step uses precomputed local slope or min/max bounds to locate first surface contact rapidly with predictable GPU instruction counts.",
+      "formula_or_tool": "Ris et al. / Interval-bounded linear-secant root search",
+      "tags": [
+        "parallax",
+        "relief-mapping",
+        "heightfield",
+        "acceleration"
+      ]
+    },
+    {
+      "term": "Prism Parallax Occlusion Mapping",
+      "aliases": [
+        "Shell-Space Prism POM",
+        "Extruded Fin-Prism Raytracing"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Extruding each base triangle along its vertex normals into a 3D triangular prism (split into three tetrahedra) and raytracing the heightfield inside prism barycentric coordinates for exact curved-mesh silhouettes.",
+      "formula_or_tool": "Hirche et al. (2004) / Porumbescu et al. (2005) Shell Maps & Prism Tracing",
+      "tags": [
+        "pom",
+        "shell-space",
+        "silhouette",
+        "raytracing"
+      ]
+    },
+    {
+      "term": "Pixel Depth Offset",
+      "aliases": [
+        "PDO",
+        "Shader Depth Buffer Push"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Pushing a fragment's hardware depth value deeper along the view ray (`SV_Depth` / `SV_DepthGreaterEqual`) to match its displaced POM recess, enabling accurate interpenetration with rocks, puddle planes, and intersecting meshes.",
+      "formula_or_tool": "HLSL: out float depth : SV_DepthGreaterEqual; UE5 Pixel Depth Offset",
+      "tags": [
+        "pom",
+        "depth-buffer",
+        "indentation",
+        "shader"
+      ]
+    },
+    {
+      "term": "Conservative Depth Export",
+      "aliases": [
+        "SV_DepthGreaterEqual",
+        "Early-Z Compatible Depth Offset"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Declaring a shader guarantee that pixel depth offsets only push fragments farther from the camera, preserving GPU Hi-Z and Early-Z culling optimizations while rendering POM recessed depth.",
+      "formula_or_tool": "HLSL: SV_DepthGreaterEqual; GLSL: layout(depth_greater) out float gl_FragDepth",
+      "tags": [
+        "depth-buffer",
+        "pom",
+        "optimization",
+        "hardware"
+      ]
+    },
+    {
+      "term": "View-Dependent Indentation Step Adaptation",
+      "aliases": [
+        "Grazing-Angle Dynamic POM Samples"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Scaling POM raymarch step count dynamically between a low minimum at perpendicular viewing angles and a high maximum at oblique grazing angles to eliminate stair-step slicing without wasting fillrate straight-on.",
+      "formula_or_tool": "numSteps = lerp(maxSteps, minSteps, saturate(abs(dot(N, V))))",
+      "tags": [
+        "pom",
+        "optimization",
+        "grazing-angle",
+        "shader"
+      ]
+    },
+    {
+      "term": "Interior Mapping",
+      "aliases": [
+        "Procedural Ray-Box Room Shader",
+        "Van Dongen Interior Mapping"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Analytically intersecting the camera view ray against virtual ceiling, floor, and interior wall planes behind a single flat building window quad to render convincing 3D furnished skyscraper interiors at near-zero geometry cost.",
+      "formula_or_tool": "Van Dongen (CGI 2008) Interior Mapping; ray-AABB plane intersection in tangent space",
+      "tags": [
+        "parallax",
+        "interior-mapping",
+        "buildings",
+        "shader"
+      ]
+    },
+    {
+      "term": "Cubemap Interior Mapping",
+      "aliases": [
+        "Pre-Baked Room Cubemap Parallax"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "An industry-standard variant of Interior Mapping (used in Spider-Man and Cyberpunk 2077) intersecting a unit cube in tangent space and sampling a pre-rendered interior room cubemap (or cubemap atlas) with furniture, depth, and baked lighting.",
+      "formula_or_tool": "t = (sign(V_ts) * 0.5 - frac_pos) / V_ts; hit = frac_pos + V_ts * min(t.x, min(t.y, t.z))",
+      "tags": [
+        "interior-mapping",
+        "cubemap",
+        "parallax",
+        "environment-art"
+      ]
+    },
+    {
+      "term": "Window Parallax Depth",
+      "aliases": [
+        "Multi-Plane Curtain & Glass Parallax"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Layering multiple discrete tangent-space offset planes behind a window surface (exterior grime glass, mid-plane blinds/curtains, deep interior room backdrop) to convey realistic architectural glazing depth.",
+      "formula_or_tool": "uv_plane_k = uv + (V_ts.xy / V_ts.z) * depth_k; alpha-composite back to front",
+      "tags": [
+        "parallax",
+        "interior-mapping",
+        "glass",
+        "layering"
+      ]
+    },
+    {
+      "term": "Horizon Mapping",
+      "aliases": [
+        "Max Horizon Elevation Map",
+        "Directional Micro-Shadow Map"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Precomputing the steepest horizon elevation angle around each heightfield texel across 8 compass directions so real-time lights can test directional micro-shadowing in a single lookup without runtime raymarching.",
+      "formula_or_tool": "Max (1988) / Sloan & Cohen (2000) Interactive Horizon Mapping",
+      "tags": [
+        "heightfield",
+        "self-shadowing",
+        "precomputed",
+        "indentation"
+      ]
+    },
+    {
+      "term": "Texture-Space Heightfield Raytracing",
+      "aliases": [
+        "DDA Heightfield Intersection",
+        "Exact Texel-Grid Trace"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Stepping a ray across exact texel boundaries using 2D Digital Differential Analyzer (DDA) traversal and intersecting each bilinear height patch analytically, eliminating all sampling skip artifacts on razor-thin grooves.",
+      "formula_or_tool": "Tevs et al. (2008) Maximum Mipmaps for Fast, Accurate, and Scalable Dynamic Height Field Rendering",
+      "tags": [
+        "heightfield",
+        "raytracing",
+        "dda",
+        "indentation"
+      ]
+    },
+    {
+      "term": "Procedural Grooves & Fluting Micro-Indentations",
+      "aliases": [
+        "Machined Channel Relief",
+        "Architectural Fluting"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Linear or periodic concave profiles carved into metal casings, stone columns, or tire treads via analytic sine/parabolic height fields, generating crisp directional rim speculars and recessed cavity darkening.",
+      "formula_or_tool": "h_groove = 1.0 - smoothstep(0, w, abs(frac(u * freq) - 0.5))",
+      "tags": [
+        "microgeometry",
+        "indentation",
+        "procedural",
+        "grooves"
+      ]
+    },
+    {
+      "term": "Procedural Scratches & Gouges",
+      "aliases": [
+        "Anisotropic Linear Micro-Indentations",
+        "Wear Gouges"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Thin, sharp V-shaped linear height incisions often bordered by tiny displaced micro-burr ridges, combining directional normal perturbation, elevated roughness inside the trough, and exposed metal specular.",
+      "formula_or_tool": "Capsule SDF distance -> V-groove depth + raised shoulder ridge profile",
+      "tags": [
+        "microgeometry",
+        "indentation",
+        "scratches",
+        "weathering"
+      ]
+    },
+    {
+      "term": "Skin Pore & Micro-Wrinkle Indentation Mapping",
+      "aliases": [
+        "Micro-Skin Relief",
+        "XYZ Pore Displacement"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Multi-frequency cellular dimples and directional expression crease networks (typically scanned via TexturingXYZ RGB channel separation into primary, secondary, and tertiary pore displacement) driving realistic character skin shading.",
+      "formula_or_tool": "TexturingXYZ R=Macro Forms, G=Tertiary Pores, B=Micro-Relief Height",
+      "tags": [
+        "microgeometry",
+        "indentation",
+        "skin",
+        "character"
+      ]
+    },
+    {
+      "term": "Pitting & Corrosion Cavity Microgeometry",
+      "aliases": [
+        "Oxidized Metal Pits",
+        "Micro-Corrosion Indentations"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Irregular clustered concave pits etched into weathered steel, bronze, or limestone using thresholded multi-octave Voronoi/Perlin subtraction paired with elevated cavity occlusion and matte oxide roughness.",
+      "formula_or_tool": "h_pit = min(h, 1.0 - saturate((Noise - thresh) * depth))",
+      "tags": [
+        "microgeometry",
+        "indentation",
+        "corrosion",
+        "procedural"
+      ]
+    },
+    {
+      "term": "Crack & Fracture Network Indentation",
+      "aliases": [
+        "Voronoi F2-F1 Crevices",
+        "Mud & Concrete Cracking"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Branching jagged fissures authored using distance-to-border Voronoi (`F2 - F1`) domain-warped by fBm noise to model dried mud, shattered asphalt, cracked plaster, and fractured stone slabs.",
+      "formula_or_tool": "crack = 1.0 - smoothstep(0.0, width, voronoiF2(p) - voronoiF1(p))",
+      "tags": [
+        "microgeometry",
+        "indentation",
+        "cracks",
+        "voronoi"
+      ]
+    },
+    {
+      "term": "Impact Crater & Spalling Indentation",
+      "aliases": [
+        "Ballistic Crater Profile",
+        "Concrete Spall Relief"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Concave parabolic blast bowls surrounded by jagged spalled concrete or raised ductile metal ejecta lips, rendered via POM indentation decals or displaced destruction geometry.",
+      "formula_or_tool": "h(r) = -depth * (1 - (r/R)^2) + rimLip * exp(-((r-R)/w)^2)",
+      "tags": [
+        "microgeometry",
+        "indentation",
+        "damage",
+        "decals"
+      ]
+    },
+    {
+      "term": "Chisel Marks & Tooling Facet Microgeometry",
+      "aliases": [
+        "Sculpted Masonry Facets",
+        "Hand-Carved Gouge Relief"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Directional scalloped planar indentations stamped along stone masonry blocks or carved wood using oriented elliptical cellular stamps to catch distinct grazing specular facets.",
+      "formula_or_tool": "Substance Tile Sampler: Oriented scalloped height stamps + Slope Blur",
+      "tags": [
+        "microgeometry",
+        "indentation",
+        "stone",
+        "procedural"
+      ]
+    },
+    {
+      "term": "Weld Bead & Seam Ripple Microgeometry",
+      "aliases": [
+        "Stacked-Dime Weld Relief",
+        "Arc-Weld Micro-Detail"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Overlapping crescent ridges deposited along mechanical steel joints using spline-aligned stepped circular height profiles, catching intense curved anisotropic highlights along each molten ripple.",
+      "formula_or_tool": "Spline-stamped overlapping crescent height arcs + heat-tinted iridescence mask",
+      "tags": [
+        "microgeometry",
+        "hard-surface",
+        "welds",
+        "procedural"
+      ]
+    },
+    {
+      "term": "Fabric Stitching & Seam Pucker Indentations",
+      "aliases": [
+        "Quilted Thread Relief",
+        "Leather Seam Tension Creases"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Paired recessed needle-hole indentations, raised dashed thread loops, and radiating tension folds perpendicular to garment seams that ground upholstery, boots, and tactical gear.",
+      "formula_or_tool": "Spline-aligned stitch height + perpendicular cosine pucker troughs",
+      "tags": [
+        "microgeometry",
+        "indentation",
+        "cloth",
+        "character"
+      ]
+    },
+    {
+      "term": "Knurling & Diamond-Cut Grip Microgeometry",
+      "aliases": [
+        "Cross-Hatched Machined Grip",
+        "Pyramidal Metal Relief"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Crisp repeating pyramidal or diagonal cross-hatched indentations machined onto tool handles, knobs, and firearm grips, demanding high-frequency normal/POM precision and specular AA to avoid moiré.",
+      "formula_or_tool": "h_knurl = min(abs(frac(u+v)-0.5), abs(frac(u-v)-0.5)) * 2.0",
+      "tags": [
+        "microgeometry",
+        "indentation",
+        "hard-surface",
+        "procedural"
+      ]
+    },
+    {
+      "term": "Brushed Metal Micro-Grooves",
+      "aliases": [
+        "Directional Abrasion Relief",
+        "Anisotropic Scratch Height"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Thousands of parallel or radially spun sub-millimeter abrasive grooves authored via stretched directional noise, producing tight cross-grain normals paired with strong anisotropic specular stretching.",
+      "formula_or_tool": "Directional stretched fBm + Anisotropy tangent alignment",
+      "tags": [
+        "microgeometry",
+        "indentation",
+        "metal",
+        "anisotropy"
+      ]
+    },
+    {
+      "term": "Hammered Metal Dimples",
+      "aliases": [
+        "Planishing Cellular Concavities",
+        "Forged Surface Relief"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Overlapping smooth spherical indentations left by forging hammers on armor, copper vessels, and wrought iron, synthesized via inverted parabolic Voronoi cells that scatter broken planar reflections.",
+      "formula_or_tool": "h_dimple = clamp(voronoiF1(p)^2 * scale, 0, 1)",
+      "tags": [
+        "microgeometry",
+        "indentation",
+        "metal",
+        "voronoi"
+      ]
+    },
+    {
+      "term": "Textile Weave & Yarn Interlacing Micro-Indentations",
+      "aliases": [
+        "Warp-and-Weft Micro-Relief",
+        "Twill / Plain Weave Height"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Periodic over-under interlocking warp and weft yarn height profiles (plain, twill, satin, herringbone) creating directional micro-valleys, twisted thread micro-normals, and characteristic cloth specular sheen.",
+      "formula_or_tool": "Substance Weave Generator / Analytic sinusoidal warp-weft height overlap",
+      "tags": [
+        "microgeometry",
+        "indentation",
+        "cloth",
+        "procedural"
+      ]
+    },
+    {
+      "term": "Wood Grain Open Pores & Growth-Ring Relief",
+      "aliases": [
+        "Vascular Wood Pores",
+        "Early/Latewood Relief"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Anisotropic elongated dark vessel pits combined with alternating harder latewood ridges and softer recessed earlywood troughs along warped concentric growth rings.",
+      "formula_or_tool": "Anisotropic warped ring waves + stretched cellular pore cutouts",
+      "tags": [
+        "microgeometry",
+        "indentation",
+        "wood",
+        "procedural"
+      ]
+    },
+    {
+      "term": "Leather Pebble Grain & Crease Micro-Indentations",
+      "aliases": [
+        "Full-Grain Dermal Cells",
+        "Leather Flex Wrinkles"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Tightly packed rounded polygonal dermal pebbles separated by fine concave valleys and cross-cut by broader directional flex creases, producing distinct matte valleys and glossy pebble crowns.",
+      "formula_or_tool": "Multi-scale Voronoi F1 rounded cells + warped tension crease lines",
+      "tags": [
+        "microgeometry",
+        "indentation",
+        "leather",
+        "procedural"
+      ]
+    },
+    {
+      "term": "Cast Metal Orange-Peel & Sand-Cast Relief",
+      "aliases": [
+        "Sand-Cast Micro-Pitting",
+        "Paint Orange-Peel Undulation"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Subtle isotropic high-frequency granular dimpling found on sand-cast iron engine blocks or spray-lacquered automotive paint clearcoats, breaking mirror reflections into realistic undulating ripples.",
+      "formula_or_tool": "Band-limited isotropic cellular/simplex micro-normal overlay",
+      "tags": [
+        "microgeometry",
+        "indentation",
+        "metal",
+        "clearcoat"
+      ]
+    },
+    {
+      "term": "Brick Mortar Joint & Grout Recess Indentation",
+      "aliases": [
+        "Masonry Joint Depth",
+        "Recessed Mortar Relief"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Deep flat-bottomed or concave-tooled mortar channels inset behind beveled brick or tile edges, showcasing strong POM silhouette overhang, self-shadowing, and ambient occlusion contrast.",
+      "formula_or_tool": "Tile Generator interstice mask -> concave mortar trough + chipped brick edge slope blur",
+      "tags": [
+        "microgeometry",
+        "indentation",
+        "masonry",
+        "pom"
+      ]
+    },
+    {
+      "term": "Concrete Formwork Ties & Aggregate Pitting",
+      "aliases": [
+        "Tie-Rod Cone Holes",
+        "Bug-Holes & Honeycombing"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Architectural concrete surface indentations combining circular recessed formwork tie-holes, board-form plank seams, and small air-bubble bug-hole pits scattered across the cured cement paste.",
+      "formula_or_tool": "Recessed conical tie stamps + sparse high-contrast cellular air-pocket pits",
+      "tags": [
+        "microgeometry",
+        "indentation",
+        "concrete",
+        "environment-art"
+      ]
+    },
+    {
+      "term": "Embossed & Debossed Relief Stamping",
+      "aliases": [
+        "Raised vs Recessed Stamping",
+        "Beveled Typography Relief"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Sharp sloped height transitions stamping serial numbers, manufacturer logos, or ornamental motifs outward (embossed) or inward (debossed) into metal plates, leather, and stonework.",
+      "formula_or_tool": "Signed distance text/vector mask -> smoothstep bevel slope -> normal/POM height",
+      "tags": [
+        "microgeometry",
+        "indentation",
+        "decals",
+        "hard-surface"
+      ]
+    },
+    {
+      "term": "Machining Swirl & Lathe Turn-Mark Micro-Grooves",
+      "aliases": [
+        "CNC Toolpath Spirals",
+        "Concentric Lathe Grooves"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "Fine spiral or concentric circular micro-grooves etched by CNC end-mills and lathes on precision aluminum and steel parts, creating star-burst radial specular anisotropy.",
+      "formula_or_tool": "h = sin(length(uv - center) * freq); radial tangent anisotropy",
+      "tags": [
+        "microgeometry",
+        "indentation",
+        "metal",
+        "anisotropy"
+      ]
+    },
+    {
+      "term": "Parallax Reference Plane",
+      "aliases": [
+        "Zero-Shift Neutral Height",
+        "POM Reference Plane Offset"
+      ],
+      "subcategory": "Parallax, Relief & Indentation Shading",
+      "definition": "The height value in [0, 1] (typically 1.0 for inward-only carving or 0.5 for bidirectional relief) treated as flush with the geometric mesh surface so decals, contact shadows, and adjacent walls align cleanly without floating.",
+      "formula_or_tool": "UE5 POM Reference Plane parameter (0.0 = bottom, 1.0 = top surface)",
+      "tags": [
+        "pom",
+        "parallax",
+        "alignment",
+        "indentation"
+      ]
+    },
+    {
+      "term": "Vertex Displacement Mapping",
+      "aliases": [
+        "Scalar Geometric Displacement",
+        "Heightfield Vertex Offset"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "Physically offsetting finely subdivided mesh vertices along their interpolated surface normal by a sampled scalar height map, creating true 3D silhouettes, self-occlusion, and accurate shadow casting.",
+      "formula_or_tool": "P' = P + N * ((HeightMap.SampleLevel(samp, uv, 0).r - midLevel) * scale)",
+      "tags": [
+        "displacement",
+        "geometry",
+        "silhouette",
+        "tessellation"
+      ]
+    },
+    {
+      "term": "Vector Displacement Mapping",
+      "aliases": [
+        "VDM",
+        "3-Axis Overhang Displacement"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "Displacing subdivided vertices along arbitrary 3D RGB `(dX, dY, dZ)` vectors rather than strictly along the surface normal, enabling genuine geometric overhangs, undercuts, ears, horns, and breaking ocean waves from a base quad.",
+      "formula_or_tool": "P' = P + mul(TBN, VDM.SampleLevel(samp, uv, 0).xyz * scale)",
+      "tags": [
+        "displacement",
+        "vdm",
+        "overhangs",
+        "geometry"
+      ]
+    },
+    {
+      "term": "Tangent-Space vs World-Space VDM",
+      "aliases": [
+        "Mudbox / ZBrush VDM Encoding Conventions"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "Distinguishing between tangent-space VDMs (deformable, reusable across animated characters, dependent on strict axis swizzle presets like ZBrush Diagnostic Flip/Switch codes) and object/world-space VDMs (axis-aligned, static-only).",
+      "formula_or_tool": "ZBrush Tangent FlipAndSwitch code (e.g. 43/47); Mudbox 32-bit EXR Tangent VDM",
+      "tags": [
+        "displacement",
+        "vdm",
+        "zbrush",
+        "pipeline"
+      ]
+    },
+    {
+      "term": "Adaptive Displacement",
+      "aliases": [
+        "View-Dependent Displacement",
+        "Curvature-Guided Displacement"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "Dynamically concentrating subdivision and displacement density along high-curvature height transitions and near-camera silhouettes while leaving flat or distant surfaces coarsely tessellated.",
+      "formula_or_tool": "tessFactor = baseFactor * (1 + k * heightVariance(patch)) / dist",
+      "tags": [
+        "displacement",
+        "tessellation",
+        "adaptive",
+        "lod"
+      ]
+    },
+    {
+      "term": "Pre-Tessellated Static Displacement",
+      "aliases": [
+        "Baked Micro-Geometry Displacement",
+        "Offline Subdivided Displacement"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "Applying displacement offline in a DCC tool (ZBrush, Blender, Houdini) to generate a high-density baked static mesh—increasingly viable at runtime via Nanite virtualized geometry without runtime hardware tessellation overhead.",
+      "formula_or_tool": "Blender Displace Modifier / Houdini Attribute VOP -> Static High-Poly Mesh",
+      "tags": [
+        "displacement",
+        "offline",
+        "nanite",
+        "geometry"
+      ]
+    },
+    {
+      "term": "Hardware Tessellation Pipeline",
+      "aliases": [
+        "DX11/12 & Vulkan Fixed Tessellation Stages"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "The three-stage programmable GPU geometry amplification pipeline inserted between Vertex and Rasterization stages: Hull/Control Shader, Fixed-Function Tessellator, and Domain/Evaluation Shader.",
+      "formula_or_tool": "VS -> Hull/TCS -> Fixed Tessellator -> Domain/TES -> Rasterizer",
+      "tags": [
+        "tessellation",
+        "hardware",
+        "pipeline",
+        "dx12"
+      ]
+    },
+    {
+      "term": "Hull Shader",
+      "aliases": [
+        "HS",
+        "Tessellation Control Shader",
+        "TCS"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "The first programmable tessellation stage that processes patch control points in parallel and computes per-edge and interior tessellation factors determining how finely the fixed-function unit subdivides each patch.",
+      "formula_or_tool": "HLSL: [domain(\"tri\")] HullShader; GLSL/Vulkan: Tessellation Control Shader",
+      "tags": [
+        "tessellation",
+        "shader-stage",
+        "hardware",
+        "hlsl"
+      ]
+    },
+    {
+      "term": "Patch Constant Function",
+      "aliases": [
+        "PCF Tessellation Factors",
+        "Edge & Inside TessFactors"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "The per-patch Hull Shader subroutine emitting `SV_TessFactor` (outer edge subdivisions) and `SV_InsideTessFactor` (interior subdivisions), plus early frustum/backface culling discards (`factor = 0`).",
+      "formula_or_tool": "HLSL: out float edges[3] : SV_TessFactor, out float inside : SV_InsideTessFactor",
+      "tags": [
+        "tessellation",
+        "hull-shader",
+        "culling",
+        "hlsl"
+      ]
+    },
+    {
+      "term": "Fixed-Function Tessellator",
+      "aliases": [
+        "Hardware Primitive Generator"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "The non-programmable GPU hardware block consuming outer and inner tessellation factors to emit barycentric `(u, v, w)` domain coordinates and triangle connectivity for newly generated sub-primitives.",
+      "formula_or_tool": "Fixed GPU stage emitting Domain coordinates in tri/quad/isoline topologies",
+      "tags": [
+        "tessellation",
+        "hardware",
+        "gpu-pipeline"
+      ]
+    },
+    {
+      "term": "Domain Shader",
+      "aliases": [
+        "DS",
+        "Tessellation Evaluation Shader",
+        "TES"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "The post-tessellation programmable stage invoked once per generated sub-vertex to interpolate control-point positions, normals, and UVs via barycentric coordinates and apply height/vector displacement.",
+      "formula_or_tool": "HLSL: [domain(\"tri\")] DomainShader(float3 bary : SV_DomainLocation); GLSL: TES",
+      "tags": [
+        "tessellation",
+        "displacement",
+        "shader-stage",
+        "hlsl"
+      ]
+    },
+    {
+      "term": "Integer Tessellation Partitioning",
+      "aliases": [
+        "Discrete Subdivision Partitioning"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "A hardware tessellator spacing mode rounding tessellation factors up to whole integers (`1, 2, 3...`), guaranteeing uniform sub-triangle sizes at the cost of sudden geometric popping when LOD factors change.",
+      "formula_or_tool": "HLSL: [partitioning(\"integer\")]; GLSL: layout(equal_spacing)",
+      "tags": [
+        "tessellation",
+        "partitioning",
+        "hardware"
+      ]
+    },
+    {
+      "term": "Fractional-Even Tessellation Partitioning",
+      "aliases": [
+        "Continuous Even Spacing",
+        "Pop-Free Morphing Tessellation"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "A hardware tessellator spacing mode continuously sliding newly spawned paired vertices smoothly outward from edge midpoints as factors increase across even integers (`2, 4, 6...`), eliminating discrete LOD popping.",
+      "formula_or_tool": "HLSL: [partitioning(\"fractional_even\")]; GLSL: layout(fractional_even_spacing)",
+      "tags": [
+        "tessellation",
+        "partitioning",
+        "lod",
+        "hardware"
+      ]
+    },
+    {
+      "term": "Fractional-Odd Tessellation Partitioning",
+      "aliases": [
+        "Continuous Odd Spacing"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "A hardware tessellator spacing mode smoothly morphing edge subdivisions across odd integer counts (`1, 3, 5...`), enabling seamless transitions all the way down to an unsubdivided single edge (`factor = 1`).",
+      "formula_or_tool": "HLSL: [partitioning(\"fractional_odd\")]; GLSL: layout(fractional_odd_spacing)",
+      "tags": [
+        "tessellation",
+        "partitioning",
+        "lod",
+        "hardware"
+      ]
+    },
+    {
+      "term": "Power-of-Two Tessellation Partitioning",
+      "aliases": [
+        "Pow2 Hardware Partitioning"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "A legacy hardware tessellator mode snapping edge factors strictly to powers of two (`1, 2, 4, 8, 16, 32, 64`), useful when synchronizing subdivision grids with quadtree heightfield mip levels.",
+      "formula_or_tool": "HLSL: [partitioning(\"pow2\")]",
+      "tags": [
+        "tessellation",
+        "partitioning",
+        "quadtree",
+        "hardware"
+      ]
+    },
+    {
+      "term": "Control Point Patch Primitive",
+      "aliases": [
+        "PATCHLIST Topology",
+        "Tessellation Patch"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "An input-assembler primitive topology bundling 1 to 32 control vertices (such as 3-point triangles, 4-point quads, or 16-point bicubic Bézier patches) passed directly into the Hull Shader.",
+      "formula_or_tool": "D3D_PRIMITIVE_TOPOLOGY_3_CONTROL_POINT_PATCHLIST / _16_CONTROL_POINT_PATCHLIST",
+      "tags": [
+        "tessellation",
+        "topology",
+        "api",
+        "patches"
+      ]
+    },
+    {
+      "term": "Curved PN-Triangles",
+      "aliases": [
+        "Point-Normal Triangles",
+        "Vlachos Cubic Bézier Triangles"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "A local hardware tessellation algorithm replacing each flat triangle with a cubic Bézier triangular patch derived solely from its three vertex positions and normals, smoothing coarse silhouettes with no neighbor adjacency.",
+      "formula_or_tool": "Vlachos et al. (I3D 2001) Curved PN Triangles (10 Bézier control points)",
+      "tags": [
+        "tessellation",
+        "smoothing",
+        "bezier",
+        "silhouette"
+      ]
+    },
+    {
+      "term": "Phong Tessellation",
+      "aliases": [
+        "Tangent-Plane Projection Smoothing"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "A cheaper, lower-artifact alternative to PN-Triangles that orthogonally projects linearly interpolated sub-vertices onto each corner vertex's tangent plane and blends them quadratically for smooth curved silhouettes.",
+      "formula_or_tool": "Boubekeur & Alexa (SIGGRAPH Asia 2008) Phong Tessellation",
+      "tags": [
+        "tessellation",
+        "smoothing",
+        "silhouette",
+        "optimization"
+      ]
+    },
+    {
+      "term": "PN-AEN Triangles",
+      "aliases": [
+        "Adjacent Edge Normals PN-Triangles",
+        "Crack-Free PN"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "Extending Curved PN-Triangles with nine extra adjacency indices (dominant edges and corners) per patch so creases and UV-seam split vertices share identical averaged normals and never crack apart during tessellation.",
+      "formula_or_tool": "McDonald & Kilgard (NVIDIA 2010) Crack-Free Point-Normal Triangles Using Adjacent Edge Normals",
+      "tags": [
+        "tessellation",
+        "crack-free",
+        "pn-triangles",
+        "adjacency"
+      ]
+    },
+    {
+      "term": "Catmull-Clark Subdivision Surfaces",
+      "aliases": [
+        "Quad Limit Surface Subdivision"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "The industry-standard recursive refinement scheme converting arbitrary quad-dominant control cages into smooth C²-continuous bicubic B-spline limit surfaces (C¹ at extraordinary vertices), foundational to character sculpting and cinema pipelines.",
+      "formula_or_tool": "Catmull & Clark (1978) Recursively Generated B-Spline Surfaces",
+      "tags": [
+        "subdivision",
+        "catmull-clark",
+        "surfaces",
+        "modeling"
+      ]
+    },
+    {
+      "term": "Loop Subdivision Surfaces",
+      "aliases": [
+        "Triangle Limit Surface Subdivision"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "A triangular-mesh approximation subdivision scheme splitting each triangle into four sub-triangles and repositioning vertices via valence-dependent stencils to converge to a C² quartic box-spline limit surface.",
+      "formula_or_tool": "Charles Loop (1987) Smooth Subdivision Surfaces Based on Triangles",
+      "tags": [
+        "subdivision",
+        "triangles",
+        "surfaces",
+        "modeling"
+      ]
+    },
+    {
+      "term": "Doo-Sabin Subdivision Surfaces",
+      "aliases": [
+        "Dual Face-Splitting Subdivision"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "A dual subdivision scheme generating one new vertex per face corner and converging to a C¹ quadratic B-spline limit surface, notable for cleanly preserving sharp chamfered corner topology.",
+      "formula_or_tool": "Doo & Sabin (1978) Behaviour of Recursive Division Surfaces Near Extraordinary Points",
+      "tags": [
+        "subdivision",
+        "dual-mesh",
+        "surfaces",
+        "modeling"
+      ]
+    },
+    {
+      "term": "OpenSubdiv",
+      "aliases": [
+        "Pixar OpenSubdiv",
+        "GPU Subdivision Library"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "Pixar's open-source industry-standard library evaluating exact Catmull-Clark, Loop, and Bilinear subdivision limit surfaces at real-time speeds via parallel GPU compute tables and hardware tessellation patches.",
+      "formula_or_tool": "Pixar OpenSubdiv (OSD / Far / Hbr / Feature-Adaptive Patch Tables)",
+      "tags": [
+        "subdivision",
+        "opensubdiv",
+        "standard",
+        "tessellation"
+      ]
+    },
+    {
+      "term": "Gregory Patches",
+      "aliases": [
+        "Extraordinary-Vertex C1 Bicubic Patches"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "A 20-control-point rational bicubic patch generalization (with split interior twist vectors) used by OpenSubdiv to approximate Catmull-Clark surfaces smoothly around extraordinary vertices (valence != 4) in a single hardware tessellation pass.",
+      "formula_or_tool": "Loop, Schaefer, Ni & Castaño (SIGGRAPH 2009) Approximating Subdivision Surfaces with Gregory Patches",
+      "tags": [
+        "subdivision",
+        "gregory-patch",
+        "opensubdiv",
+        "tessellation"
+      ]
+    },
+    {
+      "term": "Feature-Adaptive Subdivision",
+      "aliases": [
+        "Hybrid B-Spline + Gregory Adaptive Refinement"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "Pixar's GPU subdivision strategy subdividing only faces adjacent to extraordinary vertices or sharp creases into regular bicubic B-spline patches and terminating remaining irregularities with Gregory patches.",
+      "formula_or_tool": "Nießner, Loop, Meyer & DeRose (SIGGRAPH 2012) Feature-Adaptive GPU Rendering of Catmull-Clark Surfaces",
+      "tags": [
+        "subdivision",
+        "opensubdiv",
+        "gregory-patch",
+        "gpu-pipeline"
+      ]
+    },
+    {
+      "term": "Crease Weights & Semi-Sharp Creases",
+      "aliases": [
+        "DeRose Hierarchical Crease Sharpness"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "Per-edge and per-vertex scalar sharpness tags in Catmull-Clark/OpenSubdiv control meshes that keep mechanical edges infinitely crisp or softly rounded over a specified number of subdivision levels without extra guard loops.",
+      "formula_or_tool": "DeRose, Kass & Truong (SIGGRAPH 1998) Subdivision Surfaces in Character Animation",
+      "tags": [
+        "subdivision",
+        "creases",
+        "hard-surface",
+        "opensubdiv"
+      ]
+    },
+    {
+      "term": "Screen-Space Adaptive Tessellation",
+      "aliases": [
+        "Target Pixels-Per-Edge Factor"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "Computing each patch edge's tessellation factor from its projected screen-space pixel length divided by a target triangle edge width (e.g., 8 pixels), maintaining uniform visual geometry density across all distances.",
+      "formula_or_tool": "factor = clamp(screenEdgeLengthPx / targetPixelsPerEdge, 1.0, 64.0)",
+      "tags": [
+        "tessellation",
+        "adaptive",
+        "screen-space",
+        "lod"
+      ]
+    },
+    {
+      "term": "Orientation-Adaptive Tessellation",
+      "aliases": [
+        "Silhouette-Biased Tessellation"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "Boosting tessellation factors near grazing silhouette edges (`abs(dot(N, V)) ~ 0`) while throttling back front-facing interior patches where normal maps suffice, maximizing visual silhouette fidelity per triangle.",
+      "formula_or_tool": "silhouetteBoost = lerp(maxBoost, 1.0, pow(abs(dot(N_edge, V)), p))",
+      "tags": [
+        "tessellation",
+        "adaptive",
+        "silhouette",
+        "optimization"
+      ]
+    },
+    {
+      "term": "Frustum Patch Culling",
+      "aliases": [
+        "Hull-Shader View-Frustum Discard"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "Testing each patch's conservative displacement-padded bounding volume against camera frustum planes inside the Patch Constant Function and setting tessellation factors to `0.0` to discard off-screen patches before tessellation.",
+      "formula_or_tool": "if (!InFrustum(patchAABB)) { edges = 0; inside = 0; return; }",
+      "tags": [
+        "tessellation",
+        "culling",
+        "hull-shader",
+        "optimization"
+      ]
+    },
+    {
+      "term": "Backface Patch Culling",
+      "aliases": [
+        "Hull-Shader Normal-Cone Culling"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "Evaluating a patch's bounding normal cone against the view vector inside the Hull Shader to early-discard completely back-facing patches (with conservative displacement margin) prior to subdivision.",
+      "formula_or_tool": "if (dot(viewDir, coneAxis) > coneSinAngle + dispMargin) discardPatch();",
+      "tags": [
+        "tessellation",
+        "culling",
+        "backface",
+        "optimization"
+      ]
+    },
+    {
+      "term": "Displacement-Aware Culling Bounds",
+      "aliases": [
+        "Max Displacement Padding",
+        "Conservative Bounds Inflation"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "Expanding object AABBs, frustum cull spheres, and ray-tracing BLAS boxes by the material's maximum world-space displacement magnitude so displaced peaks near screen edges never pop out prematurely.",
+      "formula_or_tool": "AABB_min -= maxDisp; AABB_max += maxDisp; UE5 Max World Position Offset Displacement",
+      "tags": [
+        "displacement",
+        "culling",
+        "bounds",
+        "artifact-fix"
+      ]
+    },
+    {
+      "term": "Crack-Free Displacement Mapping",
+      "aliases": [
+        "Dominant-Edge Averaged Displacement"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "Preventing gaping geometric cracks along hard edges and UV seams during vertex displacement by evaluating height offsets along shared averaged vertex normals and dominant-edge UV coordinates.",
+      "formula_or_tool": "Dominant-edge normal & UV adjacency lookup in Domain Shader",
+      "tags": [
+        "displacement",
+        "crack-free",
+        "seam",
+        "tessellation"
+      ]
+    },
+    {
+      "term": "Crack-Free Tessellation",
+      "aliases": [
+        "Shared Edge-Factor Synchronization"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "Computing every outer edge tessellation factor strictly as a symmetric function of that edge's two shared endpoint vertices alone so adjacent patches emit identical boundary vertex positions with zero T-junction cracks.",
+      "formula_or_tool": "edgeFactor(A, B) == edgeFactor(B, A) (order-independent endpoint formula)",
+      "tags": [
+        "tessellation",
+        "crack-free",
+        "watertight",
+        "hull-shader"
+      ]
+    },
+    {
+      "term": "Dominant Edge & Vertex Adjacency Buffers",
+      "aliases": [
+        "AEN Adjacency Index Stream"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "Preprocessed mesh adjacency indices appended to each triangle patch pointing to canonical shared edge endpoints and vertex normals across UV or smoothing splits so displaced seams stay watertight.",
+      "formula_or_tool": "NVIDIA AEN 12-index triangle patch layout (3 core + 6 dominant edge + 3 corner)",
+      "tags": [
+        "tessellation",
+        "crack-free",
+        "adjacency",
+        "displacement"
+      ]
+    },
+    {
+      "term": "Watertight UV-Seam Displacement",
+      "aliases": [
+        "Seam-Averaged Height Sampling"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "Sampling or averaging height values consistently across both sides of a UV seam (or pinning seam displacement heights identically during baking) so displaced vertices on opposite sides of a UV cut stay welded together.",
+      "formula_or_tool": "h_seam = 0.5 * (H(uv_left) + H(uv_right)) or identical seam edge UV lookup",
+      "tags": [
+        "displacement",
+        "watertight",
+        "uv",
+        "seam"
+      ]
+    },
+    {
+      "term": "Displacement Mid-Level",
+      "aliases": [
+        "Zero-Offset Neutral Height",
+        "Bi-Directional Displacement Center"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "The baseline height value (typically 0.5 for unsigned 16-bit textures or 0.0 for signed EXRs) representing zero surface movement, allowing displacement maps to both carve inward recessions and extrude outward ridges.",
+      "formula_or_tool": "offset = (H - midLevel) * magnitude // midLevel = 0.5 for [0,1] maps",
+      "tags": [
+        "displacement",
+        "height",
+        "authoring",
+        "calibration"
+      ]
+    },
+    {
+      "term": "Displacement Skirt Extrusion",
+      "aliases": [
+        "Tile Boundary Skirt Geometry"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "Dropping vertical skirt rims around terrain chunks or displaced modular tiles to hide residual sub-pixel cracks between neighboring chunks operating at differing subdivision or displacement LODs.",
+      "formula_or_tool": "Perimeter border vertices extruded downward by maxLODHeightError",
+      "tags": [
+        "displacement",
+        "terrain",
+        "lod",
+        "crack-free"
+      ]
+    },
+    {
+      "term": "Compute-Based Mesh Subdivision",
+      "aliases": [
+        "Software Compute Tessellation"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "Performing adaptive mesh refinement inside GPU compute or mesh shaders using persistent ping-pong edge buffers rather than legacy hardware tessellation stages, avoiding fixed-function throughput bottlenecks.",
+      "formula_or_tool": "Compute-driven bisection / Mesh Shader dynamic patch grid expansion",
+      "tags": [
+        "tessellation",
+        "compute",
+        "gpu-driven",
+        "modern-pipeline"
+      ]
+    },
+    {
+      "term": "Longest-Edge Bisection",
+      "aliases": [
+        "LEB",
+        "Concurrent Binary Tree Subdivision",
+        "CBT"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "Jonathan Dupuy's GPU-native subdivision algorithm encoding an adaptive triangular terrain or displaced mesh inside a compact bitfield Concurrent Binary Tree, guaranteeing crack-free watertight transitions with zero T-junctions.",
+      "formula_or_tool": "Dupuy (HPG 2020) Concurrent Binary Trees (CBT) for Real-Time Subdivision",
+      "tags": [
+        "tessellation",
+        "subdivision",
+        "cbt",
+        "terrain"
+      ]
+    },
+    {
+      "term": "Bézier & B-Spline Patch Tessellation",
+      "aliases": [
+        "Bicubic Parametric Surface Patches"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "Evaluating 16-control-point tensor-product cubic Bézier or uniform B-spline surfaces analytically inside a Domain Shader using Bernstein basis polynomials for smooth analytical normals and curvature.",
+      "formula_or_tool": "S(u, v) = sum_{i=0..3} sum_{j=0..3} B_i(u) * B_j(v) * P_ij",
+      "tags": [
+        "tessellation",
+        "bezier",
+        "bspline",
+        "patches"
+      ]
+    },
+    {
+      "term": "Multi-Resolution Sculpting Displacement Baking",
+      "aliases": [
+        "Subdivision Delta Displacement Capture"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "Capturing exact 32-bit floating-point height or vector deltas between a low-resolution Catmull-Clark cage and its highest sculpted ZBrush/Mudbox subdivision level for lossless render-time reconstruction.",
+      "formula_or_tool": "ZBrush Multi Map Exporter (32-bit EXR) / Mudbox Subdivision Extraction",
+      "tags": [
+        "displacement",
+        "baking",
+        "sculpting",
+        "zbrush"
+      ]
+    },
+    {
+      "term": "Dynamic Terrain Deformation Displacement",
+      "aliases": [
+        "Interactive Snow & Mud Tracks",
+        "Runtime Heightfield Carving"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "Writing character footprints, vehicle wheel ruts, and explosion craters dynamically into a scrolling world-aligned heightfield render target that displaces tessellated snow, mud, or sand in real time.",
+      "formula_or_tool": "Scrolling Ortho RT Height Delta + Raised Rim Profile + Tessellation/Nanite Offset",
+      "tags": [
+        "displacement",
+        "dynamic-deformation",
+        "terrain",
+        "footprints"
+      ]
+    },
+    {
+      "term": "Render-Target Heightfield Displacement",
+      "aliases": [
+        "Interactive Wave & Trail Buffer"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "Using a GPU ping-pong simulation texture (e.g., 2D shallow-water wave equation or stamp buffer) to continuously drive both vertex displacement and finite-difference normals for ripples and soft-body indentations.",
+      "formula_or_tool": "h(t+1) = 2*h(t) - h(t-1) + c^2 * laplacian(h(t)) -> Vertex/Domain Displacement",
+      "tags": [
+        "displacement",
+        "simulation",
+        "render-target",
+        "heightfield"
+      ]
+    },
+    {
+      "term": "Post-Displacement Normal Recomputation",
+      "aliases": [
+        "Central-Difference Displaced Normals"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "Recomputing accurate shading normals for dynamically displaced geometry via central finite-difference height samples along tangent and bitangent directions so lighting matches the newly carved 3D relief.",
+      "formula_or_tool": "dHdu = (H(u+e,v) - H(u-e,v)) / (2*e); N' = normalize(cross(T + N*dHdu, B + N*dHdv))",
+      "tags": [
+        "displacement",
+        "normal",
+        "derivatives",
+        "shader"
+      ]
+    },
+    {
+      "term": "Macro vs Micro Displacement Separation",
+      "aliases": [
+        "Frequency-Split Displacement Pipeline"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "Splitting a surface's height spectrum into low-frequency macro silhouettes (driven by geometric displacement/tessellation) and high-frequency micro indentations (driven by normal mapping or POM) for optimal triangle efficiency.",
+      "formula_or_tool": "H_macro = Blur(H) -> Vertex Displacement; H_micro = H - H_macro -> Normal/POM",
+      "tags": [
+        "displacement",
+        "microgeometry",
+        "optimization",
+        "pipeline"
+      ]
+    },
+    {
+      "term": "Displacement BVH Inflation",
+      "aliases": [
+        "Ray-Tracing Displacement AABB Bounds"
+      ],
+      "subcategory": "Geometric Displacement & Tessellation",
+      "definition": "Expanding triangle or procedural primitive bounding boxes inside hardware ray-tracing acceleration structures (BLAS) to encompass worst-case procedural or map-driven surface displacement.",
+      "formula_or_tool": "DXR / Vulkan RT BLAS AABB padding by [minDisp, maxDisp]",
+      "tags": [
+        "displacement",
+        "ray-tracing",
+        "bounds",
+        "bvh"
+      ]
+    },
+    {
+      "term": "Nanite Virtualized Geometry",
+      "aliases": [
+        "UE5 Nanite",
+        "Virtualized Micropolygon Geometry"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Unreal Engine 5's GPU-driven micropolygon geometry engine that streams and renders multi-million-triangle source assets at automatic sub-pixel triangle granularity using hierarchical cluster DAGs and a hybrid software/hardware visibility buffer.",
+      "formula_or_tool": "Karis, Stubbe & Wihlidal (SIGGRAPH 2021) A Deep Dive into Nanite Virtualized Geometry",
+      "tags": [
+        "nanite",
+        "micropolygon",
+        "virtualized-geometry",
+        "unreal"
+      ]
+    },
+    {
+      "term": "Nanite Tessellation",
+      "aliases": [
+        "UE5 Runtime Reyes Dice",
+        "Nanite Adaptive Subdivision"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Unreal Engine 5.4+ dynamic runtime tessellation built into Nanite's software rasterizer that recursively splits and dices visible triangles into pixel-sized micro-triangles on the fly via GPU work queues.",
+      "formula_or_tool": "UE5 r.Nanite.Tessellation 1; Reyes-style split-and-dice compute passes",
+      "tags": [
+        "nanite",
+        "tessellation",
+        "micropolygon",
+        "unreal"
+      ]
+    },
+    {
+      "term": "Nanite Displacement",
+      "aliases": [
+        "Virtualized Material Displacement"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Evaluating material height/displacement graphs per diced Nanite micro-vertex at runtime to carve genuine silhouettes into brick walls, mud tracks, snow, and cliffs without pre-tessellated disk bloat.",
+      "formula_or_tool": "UE5 Material Root Node: Displacement + Magnitude + Center (with Nanite Tessellation)",
+      "tags": [
+        "nanite",
+        "displacement",
+        "micropolygon",
+        "unreal"
+      ]
+    },
+    {
+      "term": "Meshlet",
+      "aliases": [
+        "Geometry Cluster",
+        "Local Micro-Mesh Batch"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "A spatially coherent, bounded subset of a mesh (typically up to 64 vertices and 64–128 triangles) stored with local 8-bit primitive indices, bounding sphere, and normal cone for fine-grained GPU culling and mesh-shader execution.",
+      "formula_or_tool": "HLSL Mesh Shader: [outputtopology(\"triangle\")] (e.g. 64V / 124T or 128T per meshlet)",
+      "tags": [
+        "meshlet",
+        "gpu-driven",
+        "clustering",
+        "geometry"
+      ]
+    },
+    {
+      "term": "Meshlet Cluster Hierarchy",
+      "aliases": [
+        "Nanite Cluster Tree",
+        "Hierarchical BVH of Meshlets"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "A bottom-up multi-resolution tree organizing meshlets into parent-child simplification groups so a GPU persistent worker pass selects the exact finest visible cluster LODs per frame.",
+      "formula_or_tool": "Cluster group = 4–8 child clusters -> simplified to 2–4 parent clusters",
+      "tags": [
+        "meshlet",
+        "nanite",
+        "lod",
+        "hierarchy"
+      ]
+    },
+    {
+      "term": "DAG Cluster Simplification",
+      "aliases": [
+        "Directed Acyclic Graph LOD Cut",
+        "Crack-Free Cluster Grouping"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Grouping adjacent meshlets together prior to edge-collapse simplification—then splitting them cleanly into distinct child-to-parent DAG relationships—so every monotonic screen-error cut across the DAG is strictly watertight.",
+      "formula_or_tool": "UE5 Nanite DAG Cut: parentError >= threshold && childError < threshold",
+      "tags": [
+        "nanite",
+        "lod",
+        "dag",
+        "crack-free"
+      ]
+    },
+    {
+      "term": "Boundary-Locked Edge Collapse",
+      "aliases": [
+        "Watertight Cluster Simplification"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Locking outer perimeter vertices of a merged cluster group during quadric error metric (QEM) simplification while collapsing interior seams, ensuring adjacent groups stay welded across differing LOD cuts.",
+      "formula_or_tool": "QEM edge collapse with boundary vertex lock bitmask",
+      "tags": [
+        "nanite",
+        "simplification",
+        "crack-free",
+        "lod"
+      ]
+    },
+    {
+      "term": "Hardware Displaced Micro-Meshes",
+      "aliases": [
+        "DMM",
+        "NVIDIA RTX Displaced Micro-Mesh"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "A dedicated GPU ray-tracing primitive (introduced with NVIDIA Ada Lovelace and Vulkan/DXR extensions) compressing thousands of displaced micro-triangles per base triangle into a hardware-intersected barycentric tree at ~10× lower BVH memory.",
+      "formula_or_tool": "Vulkan: VK_NV_displacement_micromap; DXR Micro-Mesh SDK",
+      "tags": [
+        "dmm",
+        "micro-mesh",
+        "displacement",
+        "ray-tracing"
+      ]
+    },
+    {
+      "term": "Barycentric Displacement Encoding",
+      "aliases": [
+        "Compressed Micro-Vertex Displacement Tree"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Encoding per-micro-vertex scalar displacements along interpolated base-triangle directions hierarchically inside fixed 64–128 byte compressed blocks (delta-encoded relative to coarse parent midpoints) for DMM hardware decompression.",
+      "formula_or_tool": "Hierarchical midpoint delta coding on power-of-two barycentric subdivision lattice",
+      "tags": [
+        "dmm",
+        "compression",
+        "displacement",
+        "micro-mesh"
+      ]
+    },
+    {
+      "term": "Micro-Triangle Subdivision Grid",
+      "aliases": [
+        "Power-of-Two Base-Triangle Tiling",
+        "Bird-Curve Indexing"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Subdividing a single base triangle into `4^L` uniform barycentric micro-triangles (`L = 0..5`, up to 1,024 micro-triangles per base triangle) ordered along a space-filling curve for OMM and DMM lookup.",
+      "formula_or_tool": "Micro-triangle count = 4^subdivisionLevel (1 to 1024 triangles per base tri)",
+      "tags": [
+        "dmm",
+        "omm",
+        "subdivision",
+        "micro-mesh"
+      ]
+    },
+    {
+      "term": "Opacity Micro-Maps",
+      "aliases": [
+        "OMM",
+        "Hardware Ray-Tracing Alpha Micro-Map"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "A hardware-accelerated ray-tracing data structure subdividing each alpha-tested base triangle into a barycentric grid of micro-triangles storing pre-baked opacity states, eliminating expensive any-hit shader invocations across dense foliage and grates.",
+      "formula_or_tool": "Vulkan: VK_EXT_opacity_micromap; DXR 1.2 Opacity Micromaps",
+      "tags": [
+        "omm",
+        "ray-tracing",
+        "alpha-test",
+        "micro-mesh"
+      ]
+    },
+    {
+      "term": "2-State Opacity Micro-Map",
+      "aliases": [
+        "1-Bit OMM",
+        "Binary Opaque/Transparent OMM"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "The most compact OMM mode assigning 1 bit per micro-triangle (`Transparent` or `Opaque`) to completely bypass any-hit shaders when micro-triangle boundaries closely approximate the alpha cutout silhouette.",
+      "formula_or_tool": "VK_OPACITY_MICROMAP_FORMAT_2_STATE_EXT (1 bit / micro-triangle)",
+      "tags": [
+        "omm",
+        "ray-tracing",
+        "alpha-test",
+        "optimization"
+      ]
+    },
+    {
+      "term": "4-State Opacity Micro-Map",
+      "aliases": [
+        "2-Bit OMM",
+        "Conservative Unknown-State OMM"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "A 2-bit per-micro-triangle OMM encoding (`Transparent`, `Opaque`, `Unknown-Transparent`, `Unknown-Opaque`) that invokes the full pixel/any-hit shader strictly on boundary micro-triangles straddling the cutout edge.",
+      "formula_or_tool": "VK_OPACITY_MICROMAP_FORMAT_4_STATE_EXT (2 bits / micro-triangle)",
+      "tags": [
+        "omm",
+        "ray-tracing",
+        "alpha-test",
+        "accuracy"
+      ]
+    },
+    {
+      "term": "Reyes Micropolygon Architecture",
+      "aliases": [
+        "Dice-Split-Shade Pipeline",
+        "Cook-Carpenter-Catmull Reyes"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Pixar's classic offline rendering architecture ('Renders Everything You Ever Saw') that recursively splits surfaces until small enough to dice into flat sub-pixel micropolygon grids, recently revived on GPUs by Nanite Tessellation.",
+      "formula_or_tool": "Cook, Carpenter & Catmull (SIGGRAPH 1987) The Reyes Image Rendering Architecture",
+      "tags": [
+        "micropolygon",
+        "reyes",
+        "tessellation",
+        "architecture"
+      ]
+    },
+    {
+      "term": "Software Micropolygon Rasterizer",
+      "aliases": [
+        "Compute 64-Bit Atomic VisBuffer Rasterizer"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "A compute-shader rasterizer writing `(depth << 32) | triangleVisID` via `InterlockedMax` directly to a visibility buffer, outperforming fixed-function hardware rasterizers by ~3× on sub-pixel triangles by avoiding 2×2 pixel-quad helper lane waste.",
+      "formula_or_tool": "HLSL: InterlockedMax(VisBuffer[px], (asuint(depth) << 32) | (clusterID << 7) | triID)",
+      "tags": [
+        "micropolygon",
+        "nanite",
+        "rasterization",
+        "compute"
+      ]
+    },
+    {
+      "term": "Hybrid Hardware/Software Rasterization Binning",
+      "aliases": [
+        "Sub-Pixel vs Large-Triangle Dispatch"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Dynamically routing small pixel-sized meshlet triangles to a compute software rasterizer while dispatching large screen-spanning triangles to the GPU's fixed-function hardware rasterizer for optimal throughput across all triangle sizes.",
+      "formula_or_tool": "if (bboxExtentPx <= threshold) DispatchSW(); else DispatchHW();",
+      "tags": [
+        "nanite",
+        "rasterization",
+        "gpu-driven",
+        "optimization"
+      ]
+    },
+    {
+      "term": "Visibility Buffer",
+      "aliases": [
+        "VisBuffer",
+        "Instance + Triangle ID Buffer"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "A compact 64-bit per-pixel geometry buffer storing only depth, instance ID, and primitive ID instead of full PBR G-Buffer attributes, decoupling dense micropolygon rasterization from material shading and eliminating quad overdraw.",
+      "formula_or_tool": "Burns & Hunt (JCGT 2013) The Visibility Buffer; UE5 Nanite VisBuffer",
+      "tags": [
+        "visbuffer",
+        "nanite",
+        "micropolygon",
+        "architecture"
+      ]
+    },
+    {
+      "term": "Tile-Classified Material Shading Pass",
+      "aliases": [
+        "Nanite Material Binning",
+        "VisBuffer Material Resolve"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Analyzing the Visibility Buffer per 8×8 screen tile to build compact lists of active Material IDs, then evaluating each unique material shader once per visible pixel using analytical barycentric vertex derivatives.",
+      "formula_or_tool": "UE5 Nanite Material Tile Classification + Indirect Compute Shading",
+      "tags": [
+        "visbuffer",
+        "nanite",
+        "shading",
+        "gpu-driven"
+      ]
+    },
+    {
+      "term": "Nanite Assemblies & Micro-Voxel Fallback",
+      "aliases": [
+        "Hierarchical Foliage Voxelization",
+        "Sub-Pixel Voxel Clusters"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Representing dense distant foliage leaves, grass blades, and fine geometric detail as compact micro-voxel bricks (4×4×4 voxel clusters) once individual triangles shrink far below one screen pixel, preserving silhouette volume without aliasing.",
+      "formula_or_tool": "UE5.6+ Nanite Foliage Voxels / Assemblies",
+      "tags": [
+        "nanite",
+        "voxels",
+        "foliage",
+        "lod"
+      ]
+    },
+    {
+      "term": "Voxel / SDF Surface Carving",
+      "aliases": [
+        "Dynamic CSG Boolean Indentation",
+        "Volumetric Destruction Carving"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Subtracting tool, blast, or impact signed distance fields directly from a voxelized surface representation at runtime to carve deep geometric trenches, tunnels, and chipped wall cavities.",
+      "formula_or_tool": "sdf_new(p) = max(sdf_surface(p), -sdf_crater(p))",
+      "tags": [
+        "sdf",
+        "voxels",
+        "indentation",
+        "destruction"
+      ]
+    },
+    {
+      "term": "Signed Distance Field Mesh Booleans",
+      "aliases": [
+        "Smooth CSG Blending",
+        "Polynomial Smooth-Min Carving"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Combining implicit solid primitives via smooth-minimum or smooth-subtraction operators to generate beveled grooves, welded fillets, and organic surface indentations without fragile polygonal boolean slivers.",
+      "formula_or_tool": "smin(a, b, k) = min(a, b) - max(k - abs(a - b), 0)^2 / (4 * k)",
+      "tags": [
+        "sdf",
+        "boolean",
+        "procedural",
+        "modeling"
+      ]
+    },
+    {
+      "term": "Dual Contouring Detail Hybrids",
+      "aliases": [
+        "Hermite Sharp-Feature Voxel Meshing",
+        "Marching Cubes Hybrid"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Extracting watertight polygon meshes from carved volumetric SDF grids while placing vertices via Quadratic Error Function (QEF) normal planes inside cells so carved architectural grooves keep razor-sharp corners rather than chamfering like Marching Cubes.",
+      "formula_or_tool": "Ju et al. (SIGGRAPH 2002) Dual Contouring of Hermite Data",
+      "tags": [
+        "voxels",
+        "sdf",
+        "meshing",
+        "sharp-features"
+      ]
+    },
+    {
+      "term": "Shell Texturing",
+      "aliases": [
+        "Stacked Offset-Surface Alpha Shells",
+        "Lengyel Fur Shells"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Rendering 8 to 64 stacked, progressively offset copies of a base mesh along its vertex normals while alpha-clipping a procedural 3D strand density map by shell height to create plush real-time fur, grass carpets, moss, and terrycloth.",
+      "formula_or_tool": "P_shell = P + N * (layerIdx / totalLayers) * furLength; clip(strandH - h_norm)",
+      "tags": [
+        "shell-texturing",
+        "fur",
+        "microgeometry",
+        "volumetric"
+      ]
+    },
+    {
+      "term": "Fin-and-Shell Extrusion",
+      "aliases": [
+        "Silhouette Fur Fins + Concentric Shells"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Pairing concentric offset shells (which cover interior front-facing fur) with perpendicular alpha-textured quad fins extruded along silhouette edges so stacked layers never separate into visible horizontal gaps at grazing angles.",
+      "formula_or_tool": "Lengyel et al. (SIGGRAPH 2001) Real-Time Fur over Arbitrary Surfaces",
+      "tags": [
+        "shell-texturing",
+        "fur",
+        "silhouette",
+        "geometry"
+      ]
+    },
+    {
+      "term": "Volumetric Fur & Moss Shells",
+      "aliases": [
+        "Anisotropic Combed Shell Layers"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Combining multi-layer shell extrusion with tangent-space comb/gravity bend vectors and height-attenuated ambient occlusion so plush animal coats, thick moss pads, and shaggy rugs respond physically to wind and character movement.",
+      "formula_or_tool": "P_layer = P + N * (h * len) + GravityBend * (h^2); AO = lerp(0.15, 1.0, h)",
+      "tags": [
+        "shell-texturing",
+        "fur",
+        "moss",
+        "microgeometry"
+      ]
+    },
+    {
+      "term": "Parallax Shell Layering",
+      "aliases": [
+        "Raymarched Pseudo-Shell Thickness",
+        "Single-Draw Volumetric Fur/Moss"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Simulating stacked fur, velvet, ice inclusions, or subsurface moss shells inside a single base mesh draw call by marching the view ray inward across virtual UV shell slices and alpha-compositing front-to-back.",
+      "formula_or_tool": "Front-to-back raymarch across N virtual height slices without extra shell geometry",
+      "tags": [
+        "shell-texturing",
+        "parallax",
+        "raymarching",
+        "optimization"
+      ]
+    },
+    {
+      "term": "Floating Geometry",
+      "aliases": [
+        "Floaters",
+        "Hovering Bake-Source Detail"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Disconnected high-poly rivets, panel recesses, vents, and screw heads placed hovering just above a flat surface during offline normal/AO baking—saving hours of boolean retopology while projecting seamlessly onto the low-poly mesh.",
+      "formula_or_tool": "High-poly baking technique (disable cast-shadows on floaters during AO bake)",
+      "tags": [
+        "modeling",
+        "baking",
+        "hard-surface",
+        "floaters"
+      ]
+    },
+    {
+      "term": "Deferred Decals",
+      "aliases": [
+        "Screen-Space G-Buffer Volume Decals"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Rendering oriented 3D bounding boxes that reconstruct world position from the depth buffer, project local decal UVs onto any arbitrary underlying geometry, and blend albedo, roughness, and normal detail directly into the G-Buffer.",
+      "formula_or_tool": "P_decal = mul(invDecalWorld, float4(worldPos, 1)); clip(0.5 - abs(P_decal));",
+      "tags": [
+        "decals",
+        "deferred",
+        "detail-geometry",
+        "g-buffer"
+      ]
+    },
+    {
+      "term": "DBuffer Decals",
+      "aliases": [
+        "Pre-Lighting Deferred Decal Buffer"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Unreal Engine's pre-base-pass decal buffer that accumulates projected decal albedo, normal, and roughness *before* static/indirect lighting and base material evaluation so decals receive accurate baked lightmaps, GI, and bent normals.",
+      "formula_or_tool": "UE5 DBuffer (DBufferA/B/C) evaluated prior to G-Buffer Base Pass",
+      "tags": [
+        "decals",
+        "unreal",
+        "deferred",
+        "indirect-lighting"
+      ]
+    },
+    {
+      "term": "Mesh Decals",
+      "aliases": [
+        "Conforming Decal Geometry Strips",
+        "Floating Panel-Line Meshes"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Thin, hand-placed or spline-conforming polygon strips offset a millimeter above a mid-poly surface (rendered with slight depth bias and alpha-masked borders) to place razor-sharp screws, vents, seams, and weld beads at full texel density.",
+      "formula_or_tool": "Alpha-blended decal pass with DepthBias + Normal/Roughness channel masking",
+      "tags": [
+        "decals",
+        "mid-poly",
+        "hard-surface",
+        "detail-geometry"
+      ]
+    },
+    {
+      "term": "Normal-Only & POM Decals",
+      "aliases": [
+        "Seamless Relief Projection Decals"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Deferred or mesh decals configured to write solely to the Normal (and optionally Roughness/POM) channels while inheriting the underlying surface's Albedo and Metallic properties, stamping seamless bolts, craters, and engraved panel lines onto any material.",
+      "formula_or_tool": "UE5 Decal Blend Mode: DBuffer Translucent Normal / Stain + POM offset",
+      "tags": [
+        "decals",
+        "pom",
+        "normal-map",
+        "indentation"
+      ]
+    },
+    {
+      "term": "Stain & Weathering Decals",
+      "aliases": [
+        "Leak, Oil, Soot & Water-Damage Decals"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Multiplicative or roughness-modulating deferred decals breaking up repetitive modular architecture with localized rain streaks, rust drips under pipes, oil spills, and scorched wall edges.",
+      "formula_or_tool": "Decal Stain mode: DestAlbedo *= DecalTint; DestRoughness = lerp(R, DecalR, alpha)",
+      "tags": [
+        "decals",
+        "weathering",
+        "environment-art",
+        "detail-geometry"
+      ]
+    },
+    {
+      "term": "Impact & Bullet-Hole Indentation Decals",
+      "aliases": [
+        "Ballistic POM Impact Stamps"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Dynamically spawned surface-type-aware decals combining Parallax Occlusion Mapping craters, inward-bent metal lips or spalled plaster edges, and dark recessed roughness to sell ballistic weapon impacts in real time.",
+      "formula_or_tool": "Hit Normal aligned Decal Box + Material-Specific POM/Normal Impact Atlas",
+      "tags": [
+        "decals",
+        "pom",
+        "indentation",
+        "damage"
+      ]
+    },
+    {
+      "term": "Footprint & Tire-Track Indentation Decals",
+      "aliases": [
+        "Terrain Stamp Normal/Height Decals"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Ring-buffered pools of ground-aligned deferred decals (or RVT height stamps) projecting recessed tread patterns, compressed rim ridges, and wet darkened soles onto mud, snow, and sand behind moving characters and vehicles.",
+      "formula_or_tool": "Ring-buffer Deferred Decal Pool / RVT Ground Deformation Stamp",
+      "tags": [
+        "decals",
+        "indentation",
+        "footprints",
+        "terrain"
+      ]
+    },
+    {
+      "term": "Decal Angle Fade & Depth Fade",
+      "aliases": [
+        "Grazing-Angle Decal Anti-Stretching"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Attenuating a deferred decal's opacity smoothly to zero wherever the underlying surface normal diverges sharply from the decal's projection axis (`dot(N_surf, DecalForward) < threshold`), preventing smeared stripes along perpendicular walls.",
+      "formula_or_tool": "angleFade = smoothstep(cosMaxAngle, cosMinAngle, dot(N_gbuffer, decalAxis))",
+      "tags": [
+        "decals",
+        "artifact-fix",
+        "deferred",
+        "shader"
+      ]
+    },
+    {
+      "term": "Decal Sort Order & Channel Write Masking",
+      "aliases": [
+        "Layered Decal Priority & Selective G-Buffer Blend"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Explicit integer draw-order priority combined with per-target hardware color-write masks so overlapping decals (e.g., tire marks over painted road stripes over cracked asphalt) composite deterministically without wiping unrelated G-Buffer channels.",
+      "formula_or_tool": "D3D12 RenderTargetWriteMask per MRT + Decal SortPriority integer",
+      "tags": [
+        "decals",
+        "g-buffer",
+        "layering",
+        "rendering"
+      ]
+    },
+    {
+      "term": "Octahedral Impostors",
+      "aliases": [
+        "Multi-View Octahedral Sprite Cards",
+        "Ryan Brucks Impostors"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Baking a complex 3D mesh (such as a tree, statue, or rock) from an octahedral grid of hemispherical or full-sphere viewpoints into albedo, normal, and depth atlas sheets, blending the three nearest views at runtime for ultra-cheap distant LODs.",
+      "formula_or_tool": "Ryan Brucks (2018) Octahedral Impostors; 3-view barycentric depth-warped blend",
+      "tags": [
+        "impostors",
+        "lod",
+        "octahedral",
+        "foliage"
+      ]
+    },
+    {
+      "term": "Billboard Clouds",
+      "aliases": [
+        "Intersecting Alpha-Card Geometric Proxies"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Replacing intricate distant geometry (like shrubs, iron railings, or foliage canopies) with a minimal set of optimally oriented, arbitrarily intersecting textured alpha planes that preserve parallax from all angles.",
+      "formula_or_tool": "Décoret et al. (SIGGRAPH 2003) Billboard Clouds for Extreme Model Simplification",
+      "tags": [
+        "impostors",
+        "lod",
+        "billboards",
+        "simplification"
+      ]
+    },
+    {
+      "term": "Relief Impostors",
+      "aliases": [
+        "Depth-Mapped View-Interpolated Proxies"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Augmenting flat impostor planes or bounding boxes with per-texel depth maps raymarched via Relief Mapping so a single 6-sided box or dual quad reproduces full 3D self-occlusion and silhouette parallax across viewing angles.",
+      "formula_or_tool": "Baboud & Décoret (2006) / Policarpo Relief Impostors",
+      "tags": [
+        "impostors",
+        "relief-mapping",
+        "lod",
+        "parallax"
+      ]
+    },
+    {
+      "term": "Layered Depth Images",
+      "aliases": [
+        "LDI",
+        "Multi-Layer Per-Pixel Depth Proxy"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "A view-representation storing multiple sorted `(color, normal, depth)` surface hits along every pixel ray rather than just the frontmost layer, eliminating disocclusion holes when warping an impostor to novel camera viewpoints.",
+      "formula_or_tool": "Shade et al. (SIGGRAPH 1998) Layered Depth Images",
+      "tags": [
+        "impostors",
+        "depth",
+        "disocclusion",
+        "proxy"
+      ]
+    },
+    {
+      "term": "Parallax-Corrected Impostor Blending",
+      "aliases": [
+        "Depth-Warped Impostor View Interpolation"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Using each baked octahedral impostor view's depth map (or optical-flow vector) to warp neighboring atlas views toward the live camera direction prior to cross-fading, eliminating ghosting and popping during camera orbit.",
+      "formula_or_tool": "uv_warped = uv_cell + viewDelta * (depth - pivotDepth) * parallaxScale",
+      "tags": [
+        "impostors",
+        "parallax",
+        "lod",
+        "artifact-fix"
+      ]
+    },
+    {
+      "term": "Micro-Geometry Detail Instancing",
+      "aliases": [
+        "Procedural Pebble, Bolt & Rivet Scatter"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "GPU-instancing thousands of tiny real 3D meshes (pebbles, spent casings, rivets, twigs, screws) clustered within a tight camera radius to augment terrain and hard-surface silhouettes where flat normal maps break down.",
+      "formula_or_tool": "GPU Indirect Instanced Draw (DrawIndexedInstancedIndirect) + distance cull",
+      "tags": [
+        "instancing",
+        "microgeometry",
+        "gpu-driven",
+        "detail-geometry"
+      ]
+    },
+    {
+      "term": "Geometry Clipmaps",
+      "aliases": [
+        "Nested Regular Grid Terrain Displacement"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Losasso and Hoppe's terrain representation nesting concentric, camera-centered regular vertex grids that double in world spacing per ring while sampling a matching clipmap height pyramid for pop-free, cache-friendly landscape displacement.",
+      "formula_or_tool": "Losasso & Hoppe (SIGGRAPH 2004) Geometry Clipmaps: Terrain Rendering Using Nested Regular Grids",
+      "tags": [
+        "terrain",
+        "displacement",
+        "lod",
+        "clipmaps"
+      ]
+    },
+    {
+      "term": "CDLOD",
+      "aliases": [
+        "Continuous Distance-Dependent LOD Terrain"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Filip Strugar's terrain quadtree displacement system selecting power-of-two grid nodes by camera distance and morphing even-indexed vertices continuously toward odd neighbors in the vertex shader to abolish T-junctions and LOD popping.",
+      "formula_or_tool": "Strugar (JGT 2009) Continuous Distance-Dependent Level of Detail for Rendering Heightmaps",
+      "tags": [
+        "terrain",
+        "lod",
+        "displacement",
+        "morphing"
+      ]
+    },
+    {
+      "term": "Virtual Heightfield Mesh",
+      "aliases": [
+        "VHM",
+        "RVT-Driven Adaptive Terrain Displacement"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Unreal Engine's GPU-driven quadtree mesh system rendering ultra-dense displaced landscapes (supporting roads, craters, and snow tracks) by reading elevation directly out of a Runtime Virtual Texture height page cache.",
+      "formula_or_tool": "UE5 Virtual Heightfield Mesh (VHM) + RVT WorldHeight Output",
+      "tags": [
+        "terrain",
+        "displacement",
+        "virtual-texturing",
+        "unreal"
+      ]
+    },
+    {
+      "term": "Sub-Pixel Cluster & Small-Primitive Culling",
+      "aliases": [
+        "Hi-Z Occlusion + Between-Sample Triangle Discard"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Culling micro-triangles and meshlets prior to rasterization whenever their screen-space bounding box falls entirely between pixel sample centers, covers zero pixels, or lies behind the Hierarchical-Z depth pyramid.",
+      "formula_or_tool": "Wihlidal (GDC 2016) Optimizing the Graphics Pipeline with Compute; Hi-Z + sub-pixel test",
+      "tags": [
+        "culling",
+        "micropolygon",
+        "gpu-driven",
+        "optimization"
+      ]
+    },
+    {
+      "term": "Mesh Shader Procedural Subdivision",
+      "aliases": [
+        "Amplification + Mesh Shader Amplification"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Using DirectX 12 / Vulkan Amplification (Task) and Mesh Shaders to evaluate patch culling, compute dynamic subdivision factors, and emit displaced micro-triangle strips directly from threadgroup shared memory without fixed hardware tessellation limits.",
+      "formula_or_tool": "HLSL SM 6.5: DispatchMesh(x, y, z) -> Mesh Shader SetMeshOutputCounts()",
+      "tags": [
+        "mesh-shader",
+        "tessellation",
+        "gpu-driven",
+        "modern-pipeline"
+      ]
+    },
+    {
+      "term": "Work Graphs Procedural Geometry Expansion",
+      "aliases": [
+        "GPU-Driven Recursive Tessellation Nodes"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Leveraging DirectX 12 Work Graphs (2024+) to chain producer/consumer GPU shader nodes that recursively split, displace, and dispatch arbitrary procedural microgeometry completely on the GPU with zero CPU round-trips.",
+      "formula_or_tool": "DX12 Work Graphs (Shader Model 6.8) Mesh Nodes + Broadcasting Nodes",
+      "tags": [
+        "work-graphs",
+        "tessellation",
+        "gpu-driven",
+        "cutting-edge"
+      ]
+    },
+    {
+      "term": "Procedural Rounded-Edge Micro-Bevel Shader",
+      "aliases": [
+        "Ray-Traced / Screen-Space Chamfer Normal Blend"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Blending shading normals across sharp 90° geometric intersections (either via short ray-traced neighborhood probes or baked edge curvature) to create crisp light-catching micro-chamfers on low-poly hard-surface corners.",
+      "formula_or_tool": "Modo / Arnold / Blender Bevel Node; Ray-traced edge-normal smoothing",
+      "tags": [
+        "microgeometry",
+        "bevels",
+        "normal",
+        "hard-surface"
+      ]
+    },
+    {
+      "term": "POM-to-Geometry Silhouette Transition",
+      "aliases": [
+        "Distance-Blended Displacement Fallback"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Smoothly fading geometric tessellation/displacement amplitude down to zero beyond mid-range distances while handing off relief depth seamlessly to cheaper Parallax Occlusion Mapping or normal maps.",
+      "formula_or_tool": "fade = saturate((dist - dStart) / (dEnd - dStart)); lerp(GeomDisp, POM, fade)",
+      "tags": [
+        "displacement",
+        "pom",
+        "lod",
+        "optimization"
+      ]
+    },
+    {
+      "term": "Ray-Traced Micro-Displacement",
+      "aliases": [
+        "Procedural Intersection-Shader Heightfields"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Evaluating exact micro-displacement relief inside custom DXR/Vulkan ray-tracing Intersection Shaders (e.g., prism-bounded heightfields or bilinear patches) without expanding full dense triangle meshes in VRAM.",
+      "formula_or_tool": "DXR [shader(\"intersection\")] Heightfield / Prism Ray Intersection",
+      "tags": [
+        "displacement",
+        "ray-tracing",
+        "heightfield",
+        "dxr"
+      ]
+    },
+    {
+      "term": "Procedural Trim-Decal Panel Lines",
+      "aliases": [
+        "Hard-Surface Floating Seam & Rivet Strips"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Using thin mesh-decal strips mapped to a shared normal/height trim sheet to trace crisp hull plating seams, access hatches, and recessed fastener rows across spacecraft, vehicles, and sci-fi interiors.",
+      "formula_or_tool": "Mesh Decal Strip + Trim Decal Atlas (Normal + AO + Roughness mask)",
+      "tags": [
+        "decals",
+        "hard-surface",
+        "trim-sheet",
+        "detail-geometry"
+      ]
+    },
+    {
+      "term": "Spline-Deformed Detail Meshes",
+      "aliases": [
+        "Procedural Curbs, Cables, Molding & Weld Geometry"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Deforming short modular 3D detail meshes dynamically along world-space cubic splines to build continuous braided cables, roadside curbs, recessed stone gutters, and raised weld seams conforming to terrain and architecture.",
+      "formula_or_tool": "UE5 SplineMeshComponent / Houdini Curve Sweep Detail Asset",
+      "tags": [
+        "detail-geometry",
+        "splines",
+        "environment-art",
+        "procedural"
+      ]
+    },
+    {
+      "term": "Card-Based Micro-Foliage & Hair Geometry",
+      "aliases": [
+        "Anisotropic Alpha-Tested Strand Cards"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Sculpting thousands of tiny intersecting curved alpha cards carrying baked flow, root-to-tip gradient, depth, and normal maps to represent fine hair locks, eyelashes, ferns, and moss tufts with minimal triangle counts.",
+      "formula_or_tool": "Alpha-cutout or OMM-accelerated strand cards + Kajiya/Hair depth offset",
+      "tags": [
+        "detail-geometry",
+        "foliage",
+        "hair",
+        "alpha-test"
+      ]
+    },
+    {
+      "term": "Hybrid Parallax-Displacement Blending",
+      "aliases": [
+        "Macro Displaced Mesh + Micro POM Detail"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Driving coarse silhouette undulations via vertex displacement or Nanite Tessellation while applying a secondary short-march POM pass for razor-sharp mortar gaps and fine pores that would require sub-millimeter triangles.",
+      "formula_or_tool": "Macro Height -> Vertex Offset; Micro Detail Height -> Short-Step POM",
+      "tags": [
+        "displacement",
+        "pom",
+        "microgeometry",
+        "hybrid"
+      ]
+    },
+    {
+      "term": "Cluster-Level Cone Normal Culling",
+      "aliases": [
+        "Meshlet Backface Cone Rejection"
+      ],
+      "subcategory": "Micropolygon, Micro-Mesh & Detail Geometry",
+      "definition": "Storing an axis and cutoff angle bounding all triangle normals inside each meshlet so the GPU discards an entire cluster of 64–128 micro-triangles in a single dot product when viewed entirely from behind.",
+      "formula_or_tool": "cull = dot(normalize(coneApex - camPos), coneAxis) >= coneCutoff",
+      "tags": [
+        "meshlet",
+        "culling",
+        "backface",
+        "gpu-driven"
+      ]
+    },
+    {
+      "term": "Microfacet Theory",
+      "aliases": [
+        "Torrance-Sparrow Framework",
+        "Cook-Torrance Microfacet BRDF"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "The physical optics framework modeling a rough macroscopic surface as a statistical ensemble of microscopic V-shaped mirror facets whose specular reflectance combines Normal Distribution `D`, Masking-Shadowing `G`, and Fresnel `F`.",
+      "formula_or_tool": "f_spec(l, v) = (D(h) * G(l, v, h) * F(v, h)) / (4 * (n·l) * (n·v))",
+      "tags": [
+        "microfacet",
+        "brdf",
+        "pbr",
+        "optics"
+      ]
+    },
+    {
+      "term": "Normal Distribution Function",
+      "aliases": [
+        "NDF",
+        "Microfacet Slope Distribution D(h)"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "A statistical density function describing the relative surface area of microscopic facets oriented precisely along the half-vector `h` so they reflect incoming light `l` toward viewer `v`, governing specular highlight shape and tail falloff.",
+      "formula_or_tool": "integral_{Omega+} D(m) * (m·n) dm = 1",
+      "tags": [
+        "microfacet",
+        "ndf",
+        "brdf",
+        "math"
+      ]
+    },
+    {
+      "term": "GGX / Trowbridge-Reitz NDF",
+      "aliases": [
+        "GGX Distribution",
+        "Trowbridge-Reitz NDF"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "The universal modern PBR microfacet NDF (rediscovered by Walter et al. 2007) characterized by a sharp bright core and long, heavy specular tails that convincingly capture metallic and glossy dielectric highlights.",
+      "formula_or_tool": "D_GGX(h) = alpha^2 / (PI * ((n·h)^2 * (alpha^2 - 1) + 1)^2)",
+      "tags": [
+        "microfacet",
+        "ndf",
+        "ggx",
+        "pbr"
+      ]
+    },
+    {
+      "term": "Anisotropic GGX NDF",
+      "aliases": [
+        "Elliptical GGX",
+        "Directional Microfacet NDF"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "The elliptical generalization of Trowbridge-Reitz NDF parameterized by distinct tangent (`alpha_x`) and bitangent (`alpha_y`) roughnesses to render elongated specular streaks on brushed aluminum, silk, and machined steel.",
+      "formula_or_tool": "D_aniso(h) = 1 / (PI * ax * ay * ((t·h/ax)^2 + (b·h/ay)^2 + (n·h)^2)^2)",
+      "tags": [
+        "microfacet",
+        "ndf",
+        "ggx",
+        "anisotropy"
+      ]
+    },
+    {
+      "term": "Generalized Trowbridge-Reitz NDF",
+      "aliases": [
+        "GTR1 & GTR2",
+        "Disney Berry & GGX NDF"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Brent Burley's variable-tail exponent extension of GGX introducing a shape parameter `gamma`: `GTR2` (`gamma = 2`) equals standard GGX for base lobes, while heavier-tailed `GTR1` (`gamma = 1`, Berry distribution) models broad clearcoat halos.",
+      "formula_or_tool": "D_GTR(h) = c / (1 + (alpha^2 - 1) * (n·h)^2)^gamma",
+      "tags": [
+        "microfacet",
+        "ndf",
+        "gtr",
+        "clearcoat"
+      ]
+    },
+    {
+      "term": "Beckmann-Spizzichino NDF",
+      "aliases": [
+        "Beckmann Distribution",
+        "Gaussian Slope NDF"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "The classic Gaussian microfacet slope distribution derived from rough-surface wave scattering, producing tighter, faster-decaying specular tails than GGX and historically standard in early Cook-Torrance shaders.",
+      "formula_or_tool": "D_Beckmann(h) = exp(-tan^2(theta_h) / alpha^2) / (PI * alpha^2 * cos^4(theta_h))",
+      "tags": [
+        "microfacet",
+        "ndf",
+        "beckmann",
+        "brdf"
+      ]
+    },
+    {
+      "term": "Blinn-Phong NDF",
+      "aliases": [
+        "Normalized Blinn-Phong Microfacet Distribution"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "An energy-normalized cosine-power lobe approximation (`cos^p(theta_h)`) closely matching Beckmann at matching roughness (`p = 2/alpha^2 - 2`), widely used in mobile and legacy real-time shading.",
+      "formula_or_tool": "D_Blinn(h) = ((p + 2) / (2 * PI)) * (n·h)^p; p = 2 / alpha^2 - 2",
+      "tags": [
+        "microfacet",
+        "ndf",
+        "blinn-phong",
+        "legacy"
+      ]
+    },
+    {
+      "term": "Charlie Sheen NDF",
+      "aliases": [
+        "Estevez-Kulla Charlie Distribution",
+        "Inverted-Gaussian Cloth NDF"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "An artist-friendly, invertible grazing-peaked microfacet NDF (`sin^(1/alpha)(theta_h)`) designed by Estevez and Kulla (Sony Imageworks) for velvety microfibers and adopted as the official glTF/Unreal/OpenPBR sheen model.",
+      "formula_or_tool": "D_Charlie(h) = ((2 + 1/alpha) * sin(theta_h)^(1/alpha)) / (2 * PI)",
+      "tags": [
+        "microfacet",
+        "ndf",
+        "sheen",
+        "cloth"
+      ]
+    },
+    {
+      "term": "Student-t Microfacet NDF",
+      "aliases": [
+        "STD Distribution",
+        "Ribardière Student-t NDF"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "An analytical microfacet distribution parameterized by roughness and degrees-of-freedom `gamma` that smoothly bridges GGX (`gamma = 2`), super-heavy tails (`gamma -> 1.5`), and Gaussian Beckmann (`gamma -> infinity`) with exact Smith masking.",
+      "formula_or_tool": "Ribardière et al. (EGSR 2017) STD: Student's t-Distribution of Slopes for Microfacet Based BSDFs",
+      "tags": [
+        "microfacet",
+        "ndf",
+        "student-t",
+        "research"
+      ]
+    },
+    {
+      "term": "Hyper-Cauchy NDF",
+      "aliases": [
+        "Heavy-Tailed Specular Halo NDF"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "A generalized heavy-tailed microfacet slope distribution fitting measured MERL material data (such as chrome, brushed brass, and dusty lacquer) more accurately than single-lobe GGX or Beckmann.",
+      "formula_or_tool": "Ribardière et al. (2019) Hyper-Cauchy NDF family",
+      "tags": [
+        "microfacet",
+        "ndf",
+        "merl",
+        "brdf"
+      ]
+    },
+    {
+      "term": "Ashikhmin-Premoze Velvet NDF",
+      "aliases": [
+        "Inverted Gaussian Cloth NDF"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "An early physically inspired inverted-Gaussian normal distribution concentrating micro-cylinder normals toward grazing angles to reproduce bright satin and velvet rim-sheen silhouettes.",
+      "formula_or_tool": "D_velvet(h) = c * (1 + 4 * exp(-cot^2(theta_h) / sigma^2))",
+      "tags": [
+        "microfacet",
+        "ndf",
+        "cloth",
+        "sheen"
+      ]
+    },
+    {
+      "term": "Geometry Masking-Shadowing Function",
+      "aliases": [
+        "Microfacet Attenuation G1 & G2",
+        "Visibility Term V"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "The statistical fraction of active microfacets oriented toward `h` that are neither blocked from the incoming light (shadowing) nor occluded from the camera (masking) by neighboring micro-peaks.",
+      "formula_or_tool": "Vis(l, v) = G2(l, v, h) / (4 * (n·l) * (n·v))",
+      "tags": [
+        "microfacet",
+        "masking-shadowing",
+        "visibility",
+        "brdf"
+      ]
+    },
+    {
+      "term": "Smith Masking Function",
+      "aliases": [
+        "Smith G1",
+        "Monodirectional Microfacet Masking"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Eric Heitz's exact physically consistent monodirectional masking function derived directly from each NDF's slope distribution via the Lambda auxiliary function, preserving exact projected-area energy normalization.",
+      "formula_or_tool": "G1(v) = 1 / (1 + Lambda(v)); Lambda_GGX(v) = (-1 + sqrt(1 + alpha^2 * tan^2(theta_v))) / 2",
+      "tags": [
+        "microfacet",
+        "smith",
+        "masking-shadowing",
+        "math"
+      ]
+    },
+    {
+      "term": "Separable Smith Masking-Shadowing",
+      "aliases": [
+        "Uncorrelated Smith G2",
+        "G1(l) * G1(v)"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "The simplest Smith bidirectional visibility approximation assuming viewing masking and lighting shadowing are statistically independent events (`G2 = G1(v) * G1(l)`), slightly over-darkening grazing angles.",
+      "formula_or_tool": "G2_sep(l, v) = G1(l) * G1(v) = 1 / ((1 + Lambda(l)) * (1 + Lambda(v)))",
+      "tags": [
+        "microfacet",
+        "smith",
+        "masking-shadowing",
+        "brdf"
+      ]
+    },
+    {
+      "term": "Height-Correlated Smith Masking-Shadowing",
+      "aliases": [
+        "Heitz Joint Visibility G2",
+        "GGX Height-Correlated Vis"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "The physically accurate modern standard (used in Unreal, Filament, Frostbite, and Unity HDRP) accounting for the fact that elevated microfacets are simultaneously more visible to both light and camera.",
+      "formula_or_tool": "G2_height(l, v) = 1 / (1 + Lambda(l) + Lambda(v)); Vis = 0.5 / (NdotL*sqrt(NdotV^2*(1-a2)+a2) + NdotV*sqrt(NdotL^2*(1-a2)+a2))",
+      "tags": [
+        "microfacet",
+        "smith",
+        "masking-shadowing",
+        "pbr"
+      ]
+    },
+    {
+      "term": "Direction-Correlated Smith Masking-Shadowing",
+      "aliases": [
+        "Azimuth-Correlated G2"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Refining height-correlated Smith masking with an angular correlation factor `lambda(phi)` so light and view rays sharing nearly identical backscattering directions (`l ~ v`) do not double-count occlusion.",
+      "formula_or_tool": "G2_dir = 1 / (1 + max(Lambda(l), Lambda(v)) + corr(phi) * min(Lambda(l), Lambda(v)))",
+      "tags": [
+        "microfacet",
+        "smith",
+        "masking-shadowing",
+        "retroreflection"
+      ]
+    },
+    {
+      "term": "Cook-Torrance V-Cavity Masking-Shadowing",
+      "aliases": [
+        "Torrance-Sparrow V-Groove G"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "The classic geometric optics visibility term derived from symmetric V-shaped micro-grooves (`min(1, 2*(n·h)*(n·v)/(v·h), 2*(n·h)*(n·l)/(v·h))`), now largely superseded by Height-Correlated Smith in PBR engines.",
+      "formula_or_tool": "G_CT = min(1.0, min(2 * NdotH * NdotV / VdotH, 2 * NdotH * NdotL / VdotH))",
+      "tags": [
+        "microfacet",
+        "masking-shadowing",
+        "cook-torrance",
+        "legacy"
+      ]
+    },
+    {
+      "term": "Visible Normal Distribution Function",
+      "aliases": [
+        "VNDF",
+        "Heitz Importance Sampling"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "The probability distribution of microfacet normals conditioned on being visible from outgoing direction `v`, enabling dramatically lower-variance Monte Carlo ray-tracing and stochastic reflection sampling at grazing angles.",
+      "formula_or_tool": "D_v(m) = G1(v) * max(0, v·m) * D(m) / (v·n) (Heitz JCGT 2018)",
+      "tags": [
+        "microfacet",
+        "vndf",
+        "importance-sampling",
+        "ray-tracing"
+      ]
+    },
+    {
+      "term": "Bounded VNDF Sampling",
+      "aliases": [
+        "Eto-Tokuyoshi Bounded VNDF",
+        "Tightened Spherical Cap Sampling"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "A 2023–2024 improvement over Heitz/Dupuy VNDF sampling that clips the sampled spherical cap strictly to upper-hemisphere reflection directions, cutting invalid below-horizon shadow rays by up to 50% on rough surfaces.",
+      "formula_or_tool": "Eto & Tokuyoshi (SIGGRAPH Asia 2023) Bounded VNDF Sampling for Smith-GGX Reflections",
+      "tags": [
+        "microfacet",
+        "vndf",
+        "importance-sampling",
+        "cutting-edge"
+      ]
+    },
+    {
+      "term": "Microfacet Slope Space",
+      "aliases": [
+        "P22 Slope Distribution",
+        "Gradient-Space Microsurface"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Parameterizing microfacet orientations by 2D surface height gradients `(x_m, y_m) = (-n_x/n_z, -n_y/n_z)` rather than spherical angles, simplifying linear variance convolution, LEAN filtering, and stretched-hemisphere GGX sampling.",
+      "formula_or_tool": "D(m) = P22(-m.x/m.z, -m.y/m.z) / m.z^4",
+      "tags": [
+        "microfacet",
+        "slope-space",
+        "math",
+        "ndf"
+      ]
+    },
+    {
+      "term": "Single-Scattering Microfacet Energy Loss",
+      "aliases": [
+        "High-Roughness Metal Darkening"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "The systematic energy deficit in standard single-bounce Cook-Torrance microfacet BRDFs—losing up to 40%+ brightness on rough metals and dielectrics—because light masked by neighboring microfacets is discarded instead of bouncing again.",
+      "formula_or_tool": "E(mu_o) = integral f_single(l, v) * (n·l) dl < 1.0 as roughness -> 1.0",
+      "tags": [
+        "microfacet",
+        "energy-conservation",
+        "multiple-scattering",
+        "brdf"
+      ]
+    },
+    {
+      "term": "Multiple-Scattering Microfacet Energy Compensation",
+      "aliases": [
+        "Heitz Stochastic Multi-Bounce Microfacets"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Accounting for secondary and higher-order light inter-reflections between rough microscopic facets (derived via random walks on the Smith microsurface), restoring physically correct white-furnace brightness and richer metallic saturation.",
+      "formula_or_tool": "Heitz, Hanika, d'Eon & Dachsbacher (SIGGRAPH 2016) Multiple-Scattering Microfacet BSDFs",
+      "tags": [
+        "microfacet",
+        "multiple-scattering",
+        "energy-conservation",
+        "pbr"
+      ]
+    },
+    {
+      "term": "Kulla-Conty Multiple-Scattering Energy Compensation",
+      "aliases": [
+        "Kulla-Conty f_ms",
+        "E_avg Multiscatter LUT"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Sony Imageworks' practical reciprocal analytical lobe (`f_ms`) adding lost multi-bounce microfacet energy using a tiny 2D directional-albedo LUT `E(mu, r)` and 1D average-albedo LUT `E_avg(r)` with Fresnel color shift.",
+      "formula_or_tool": "f_ms = ((1 - E(mu_o)) * (1 - E(mu_i))) / (PI * (1 - E_avg)) * F_ms (Kulla & Conty 2017)",
+      "tags": [
+        "microfacet",
+        "multiple-scattering",
+        "energy-conservation",
+        "lut"
+      ]
+    },
+    {
+      "term": "Turquin Multiple-Scattering Compensation",
+      "aliases": [
+        "Analytic Single-LUT Energy Rescaling"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Emmanuel Turquin's ultra-fast real-time approximation restoring rough metallic energy loss by simply scaling the single-scattering GGX lobe by `1 + F0 * (1 / E(mu_o) - 1)` using the already-present Split-Sum EnvBRDF LUT.",
+      "formula_or_tool": "multiscatterScale = 1.0 + F0 * (1.0 / (envBRDF.x + envBRDF.y) - 1.0) (Turquin 2019)",
+      "tags": [
+        "microfacet",
+        "multiple-scattering",
+        "optimization",
+        "pbr"
+      ]
+    },
+    {
+      "term": "Fdez-Agüera Multiscattering Specular-Diffuse Coupling",
+      "aliases": [
+        "Real-Time Multiscatter IBL Energy Split"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "A real-time image-based lighting formulation coupling Kulla-Conty multiple scattering with rough Fresnel attenuation (`F_ssEss` + `F_msEms`) so rough metals stay brightly saturated and rough dielectrics never darken at grazing edges.",
+      "formula_or_tool": "Fdez-Agüera (JCGT 2019) A Multiple-Scattering Microfacet Model for Real-Time Image-Based Lighting",
+      "tags": [
+        "microfacet",
+        "multiple-scattering",
+        "ibl",
+        "energy-conservation"
+      ]
+    },
+    {
+      "term": "Disney Roughness Remapping",
+      "aliases": [
+        "Perceptual Roughness Squaring",
+        "alpha = roughness^2"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Mapping an artist-authored perceptual roughness value `r` quadratically to the GGX microfacet slope parameter `alpha = r²` (clamped above ~0.002 to avoid division-by-zero NaNs) so linear texture gradients look visually uniform.",
+      "formula_or_tool": "alpha = max(0.002, perceptualRoughness * perceptualRoughness)",
+      "tags": [
+        "microfacet",
+        "roughness",
+        "pbr",
+        "disney-brdf"
+      ]
+    },
+    {
+      "term": "Hotness Roughness Remapping",
+      "aliases": [
+        "Direct-Light Roughness Bias",
+        "UE4 Classic k_direct"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Disney/UE4's legacy direct-lighting visibility remapping `k = (r + 1)² / 8` designed to tame excessively hot grazing highlights on smooth surfaces (later deprecated in favor of un-biased Height-Correlated Smith GGX).",
+      "formula_or_tool": "k_direct = (roughness + 1)^2 / 8; G1_Schlick(NdotV) = NdotV / (NdotV*(1-k) + k)",
+      "tags": [
+        "microfacet",
+        "roughness",
+        "smith",
+        "legacy"
+      ]
+    },
+    {
+      "term": "Specular Anti-Aliasing",
+      "aliases": [
+        "Specular AA",
+        "Sub-Pixel Normal Filtering"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "A family of filtering techniques converting sub-pixel geometric curvature and normal-map variance into increased microfacet roughness, suppressing distracting firefly shimmering on glossy curved silhouettes and fine normal details.",
+      "formula_or_tool": "alpha_filtered^2 = alpha_base^2 + sigma_normal^2",
+      "tags": [
+        "specular-aa",
+        "antialiasing",
+        "microfacet",
+        "roughness"
+      ]
+    },
+    {
+      "term": "Toksvig Normal Variance Mapping",
+      "aliases": [
+        "Toksvig Specular AA",
+        "Shortened Mip Normal Roughness"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Michael Toksvig's classic insight that linearly mipmapping unit normal maps shortens the average normal vector length `|N_avg| < 1` proportionally to sub-pixel normal variance, directly supplying a roughness increase term.",
+      "formula_or_tool": "var = (1 - |N_avg|) / |N_avg|; alpha_new = sqrt(alpha^2 + var) (Toksvig 2005)",
+      "tags": [
+        "specular-aa",
+        "toksvig",
+        "mipmaps",
+        "normal-map"
+      ]
+    },
+    {
+      "term": "LEAN Mapping",
+      "aliases": [
+        "Linear Efficient Antialiased Normal Mapping",
+        "Olano-Baker LEAN"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Marc Olano and Dan Baker's anisotropic specular AA representation storing first- and second-order bump slope moments `(B_x, B_y, B_x², B_y², B_x*B_y)` in two linearly mipmapped textures to reconstruct exact anisotropic Beckmann/GGX covariance at every distance.",
+      "formula_or_tool": "Sigma = E[B * B^T] - E[B] * E[B]^T (Olano & Baker, I3D 2010)",
+      "tags": [
+        "specular-aa",
+        "lean-mapping",
+        "anisotropy",
+        "mipmaps"
+      ]
+    },
+    {
+      "term": "CLEAN Mapping",
+      "aliases": [
+        "Compact Isotropic LEAN Mapping"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "A single-texture isotropic simplification of LEAN Mapping packing average slope `(B_x, B_y)` plus trace variance `B_x² + B_y²` into three channels, cutting VRAM overhead in half when directional anisotropy isn't needed.",
+      "formula_or_tool": "var_iso = 0.5 * (M_xx + M_yy - B_x^2 - B_y^2) (Baker & Olano 2010)",
+      "tags": [
+        "specular-aa",
+        "lean-mapping",
+        "optimization",
+        "mipmaps"
+      ]
+    },
+    {
+      "term": "LEADR Mapping",
+      "aliases": [
+        "LEAN + Displacement Horizon Masking"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Extending LEAN Mapping with height-slope covariance moments so displaced micro-heightfields preserve physically accurate self-masking, self-shadowing, and silhouette-dependent mean normals across all mipmap levels.",
+      "formula_or_tool": "Dupuy et al. (SIGGRAPH Asia 2013) Linear Efficient Antialiased Displacement and Reflectance Mapping",
+      "tags": [
+        "specular-aa",
+        "leadr",
+        "displacement",
+        "microfacet"
+      ]
+    },
+    {
+      "term": "Kaplanyan-Hill Geometric Specular AA",
+      "aliases": [
+        "Screen-Space Normal Derivative Specular AA",
+        "Filament Geometric AA"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "An ultra-fast, texture-free runtime specular AA technique evaluating screen-space normal derivatives (`ddx(N)`, `ddy(N)`) to clamp sub-pixel roughness variance across sharp mesh silhouettes and dense specular highlights.",
+      "formula_or_tool": "du = ddx(N); dv = ddy(N); var = variance * (dot(du,du) + dot(dv,dv)); r2 = clamp(r2 + min(2*var, thresh), 0, 1)",
+      "tags": [
+        "specular-aa",
+        "derivatives",
+        "geometric-aa",
+        "shader"
+      ]
+    },
+    {
+      "term": "Vlachos Geometric Specular AA",
+      "aliases": [
+        "Valve Curvature-Derivative Roughness Floor"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Alex Vlachos's Valve VR rendering specular AA pass taking the maximum squared component of screen-space world-normal partial derivatives and mapping it to a minimum roughness floor to suppress VR shimmering.",
+      "formula_or_tool": "delta = max(dot(ddx(N), ddx(N)), dot(ddy(N), ddy(N))); r_min = pow(saturate(delta * scale), 0.333) (Vlachos GDC 2015)",
+      "tags": [
+        "specular-aa",
+        "geometric-aa",
+        "vr",
+        "shader"
+      ]
+    },
+    {
+      "term": "Curvature-Based Roughness Clamping",
+      "aliases": [
+        "Triangle-Edge Variance Roughness Floor"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Enforcing a per-pixel minimum roughness derived from mesh geometric curvature (either baked per-vertex or via screen-space derivatives) so tight beveled edges never alias into blinking 1-pixel specular strobes.",
+      "formula_or_tool": "alpha = max(alpha, sqrt(curvatureVariance * pixelFootprint^2))",
+      "tags": [
+        "specular-aa",
+        "curvature",
+        "roughness",
+        "antialiasing"
+      ]
+    },
+    {
+      "term": "vMF Lobe Normal Distribution Filtering",
+      "aliases": [
+        "von Mises-Fisher Normal Mip Fitting",
+        "Han et al. / Toksvig-vMF"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Modeling each texel's normal + roughness lobe as a spherical von Mises-Fisher (vMF) lobe so mipmap downsampling computes exact closed-form combined mean direction and concentration parameter `kappa` -> filtered roughness.",
+      "formula_or_tool": "r_len = |mean_i(vMF_axis_i * A(kappa_i))|; kappa_new = (3*r_len - r_len^3) / (1 - r_len^2) (Hill / Neubelt 2013)",
+      "tags": [
+        "specular-aa",
+        "vmf",
+        "mipmaps",
+        "prefiltering"
+      ]
+    },
+    {
+      "term": "Composite Mipmap Roughness Baking",
+      "aliases": [
+        "Offline Normal-to-Roughness Baker",
+        "UE5 Composite Texture"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Automatically baking normal-map sub-texel variance directly into each mip level of the asset's Roughness map at asset import time (zero runtime ALU cost!) using Toksvig or vMF lobe convolution.",
+      "formula_or_tool": "UE5 Texture Asset -> Composite Texture (Normal -> Roughness Mips)",
+      "tags": [
+        "specular-aa",
+        "mipmaps",
+        "unreal",
+        "prefiltering"
+      ]
+    },
+    {
+      "term": "Variance-Space Roughness Mip Filtering",
+      "aliases": [
+        "NDF-Preserving Roughness Downsampling"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Converting roughness mip texels into linear microfacet slope variance (`alpha²` or `r⁴`) prior to 2×2 box averaging and converting back afterward, avoiding excessive matte softening during standard mip generation.",
+      "formula_or_tool": "alpha_mip = sqrt(0.25 * sum_{i=1..4} alpha_i^2)",
+      "tags": [
+        "specular-aa",
+        "mipmaps",
+        "roughness",
+        "prefiltering"
+      ]
+    },
+    {
+      "term": "Specular Micro-Glints",
+      "aliases": [
+        "Sub-Pixel Mirror Sparkles",
+        "Discrete Microfacet Glints"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Physically based shading methods resolving discrete, twinkling pinpoint reflections from finite countable populations of tiny mirror-like facets (car-paint flakes, snow crystals, sand, scratched metal) inside a pixel footprint instead of averaging them into a smooth GGX lobe.",
+      "formula_or_tool": "D_P(h) = (1 / |P|) * integral_P D_micro(x, h) dx (pixel footprint spatial-angular query)",
+      "tags": [
+        "glints",
+        "microfacet",
+        "sparkle",
+        "optics"
+      ]
+    },
+    {
+      "term": "Yan et al. High-Resolution Normal Map Glints",
+      "aliases": [
+        "4D Position-Normal Patch Glint Query",
+        "Yan 2014/2016 Glints"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Ling-Qi Yan's seminal glint rendering framework evaluating the exact integral of a gigapixel normal map over each pixel's 2D spatial footprint and 2D directional cone using hierarchical 4D Gaussian or pruning-tree queries.",
+      "formula_or_tool": "Yan et al. (SIGGRAPH 2014 / 2016) Rendering Glints on High-Resolution Normal-Mapped Specular Surfaces",
+      "tags": [
+        "glints",
+        "microfacet",
+        "normal-map",
+        "research"
+      ]
+    },
+    {
+      "term": "Jakob et al. Discrete Stochastic Microfacet Model",
+      "aliases": [
+        "Binomial Microflake Glint Counting"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Wenzel Jakob's procedural glint model replacing an infinite continuous microfacet surface with N discrete random microfacets inside each spatial hierarchy cell, sampling exact facet counts via a hierarchical binomial tree.",
+      "formula_or_tool": "Jakob et al. (SIGGRAPH 2014) Discrete Stochastic Microfacet Models",
+      "tags": [
+        "glints",
+        "microfacet",
+        "stochastic",
+        "research"
+      ]
+    },
+    {
+      "term": "Chermain et al. Procedural Microfacet Glints",
+      "aliases": [
+        "Real-Time Glint Dictionary BRDF"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Xavier Chermain's real-time, energy-conserving procedural glint BRDF encoding precomputed 1D marginal glint slope histograms into a compact GPU texture dictionary so discrete sparkles converge smoothly to exact GGX at distance.",
+      "formula_or_tool": "Chermain et al. (SIGGRAPH 2020 / I3D 2021) Real-Time Geometric Glint Anti-Aliasing with Normal Map Filtering",
+      "tags": [
+        "glints",
+        "microfacet",
+        "real-time",
+        "ggx"
+      ]
+    },
+    {
+      "term": "Zeltner et al. Specular Manifold Glints",
+      "aliases": [
+        "Multi-Scale Glint BRDF & Manifold Sampling"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Tizian Zeltner's physically exact glint path-tracing and multi-scale microsurface methods locating specular chains across displaced microgeometry via Newton-step Specular Manifold Sampling (SMS).",
+      "formula_or_tool": "Zeltner et al. (SIGGRAPH 2020) Specular Manifold Sampling for Rendering High-Frequency Caustics and Glints",
+      "tags": [
+        "glints",
+        "microfacet",
+        "ray-tracing",
+        "research"
+      ]
+    },
+    {
+      "term": "Deliot & Belcour Real-Time Stochastic Glints",
+      "aliases": [
+        "Multiscale Hash-Grid Glint Shader"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "A fast, single-pass game-ready glint shading algorithm (Unity / Intel) partitioning UV space into a mip-matched multiscale grid and analytically drawing binomial glint counts per cell to render metallic paint, snow, and sand at sub-millisecond cost.",
+      "formula_or_tool": "Deliot & Belcour (I3D 2023) Real-Time Rendering of Glinty Appearances using Distributed Binomial Laws",
+      "tags": [
+        "glints",
+        "microfacet",
+        "real-time",
+        "cutting-edge"
+      ]
+    },
+    {
+      "term": "Discrete Stochastic Microflakes",
+      "aliases": [
+        "Particle & Volume Microfacet Orientation"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Representing suspensions of tiny specular flakes suspended inside translucent paint, frost, fabrics, or atmospheric dust as a statistical distribution of microscopic planar scatterers evaluated per spatial cell.",
+      "formula_or_tool": "Jakob et al. (2010) A Radiative Transfer Framework for Rendering Materials with Anisotropic Structure",
+      "tags": [
+        "microflakes",
+        "glints",
+        "microfacet",
+        "volumetric"
+      ]
+    },
+    {
+      "term": "SGGX Microflake Distribution",
+      "aliases": [
+        "Ellipsoidal Microflake Phase Function"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Eric Heitz's compact symmetric 3×3 matrix parameterization of an ellipsoidal microflake distribution capable of representing isotropic, fiber-like (cloth/fur), and surface-like (flakes/foliage) anisotropic volumetric scattering with linear mip filtering.",
+      "formula_or_tool": "Heitz et al. (SIGGRAPH 2015) The SGGX Microflake Distribution (6-float symmetric matrix S)",
+      "tags": [
+        "microflakes",
+        "sggx",
+        "anisotropy",
+        "volumetric"
+      ]
+    },
+    {
+      "term": "Metallic Flake Car Paint BRDF",
+      "aliases": [
+        "Multi-Lobe Base + Sparkle Flake + Clearcoat"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "A specialized multi-layered automotive shader stacking a colored metallic flake base layer (with jittered per-cell Voronoi/hash micro-flake normals catching sparkling sun glints) beneath a tinted binder and high-gloss dielectric clearcoat.",
+      "formula_or_tool": "Clearcoat GGX + Tinted Absorption + Base Diffuse/Metallic + Stochastic Flake Normal Glints",
+      "tags": [
+        "car-paint",
+        "glints",
+        "microflakes",
+        "clearcoat"
+      ]
+    },
+    {
+      "term": "Glitter & Snow Sparkle BRDF",
+      "aliases": [
+        "View-Dependent Voronoi/Hash Micro-Sparkles"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "A real-time shader simulating crisp view-sensitive specular sparkles on fresh snow, glittery cosmetics, or mineral granite by hashing 3D world or UV micro-cells into random crystal normals tested against the half-vector `h`.",
+      "formula_or_tool": "sparkle = step(cosThreshold, dot(RandomNormal(floor(worldPos * density)), H))",
+      "tags": [
+        "glints",
+        "snow",
+        "sparkle",
+        "shader"
+      ]
+    },
+    {
+      "term": "Scratched Metal Bidirectional Glints",
+      "aliases": [
+        "Anisotropic 1D Curve Micro-Scratch Shading"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Evaluating anisotropic glint reflections from explicit collections of microscopic 1D scratch curves on brushed or worn metal, producing realistic moving arc-shaped specular highlights ('bow-tie' reflections) as light rotates.",
+      "formula_or_tool": "Raymond et al. (SIGGRAPH 2016) / Werner et al. (2017) Scratch-Induced Optical Glints",
+      "tags": [
+        "glints",
+        "scratches",
+        "anisotropy",
+        "metal"
+      ]
+    },
+    {
+      "term": "Diffraction Gratings & Micro-Groove Iridescence",
+      "aliases": [
+        "Wave-Optics Structural Color",
+        "Micro-Ruling Diffraction"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Computing wavelength-dependent constructive interference caused by periodic sub-micron surface grooves (such as CD/DVD tracks, machined watch dials, Morpho butterfly wings, and holographic foils) via the grating equation.",
+      "formula_or_tool": "d * (sin(theta_i) + sin(theta_o)) = m * lambda (Stam 1999 / Werner et al. 2017)",
+      "tags": [
+        "optics",
+        "iridescence",
+        "diffraction",
+        "micro-grooves"
+      ]
+    },
+    {
+      "term": "Wave-Optics Microfacet BRDF",
+      "aliases": [
+        "Coherent Diffraction Rough-Surface Scattering"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Generalizing geometric-optics microfacet theory with Kirchhoff/Beckmann physical wave optics (via the Generalized Harvey-Shack or PSD framework) to capture speckle, colored diffraction halos, and sub-wavelength micro-grooves.",
+      "formula_or_tool": "Yan et al. (SIGGRAPH 2018) Rendering Specular Microgeometry with Wave Optics",
+      "tags": [
+        "optics",
+        "wave-optics",
+        "microfacet",
+        "diffraction"
+      ]
+    },
+    {
+      "term": "Dual-Lobe Specular BRDF",
+      "aliases": [
+        "Primary + Secondary Roughness Specular Blend"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Blending two distinct GGX microfacet lobes of different roughnesses (a tight oily or wet micro-lobe atop a broader diffuse-skin or matte-substrate lobe) to capture real measured surface tails that single-lobe GGX misses.",
+      "formula_or_tool": "D_dual = lerp(D_GGX(h, a1), D_GGX(h, a2), lobeMix)",
+      "tags": [
+        "microfacet",
+        "brdf",
+        "skin",
+        "specular"
+      ]
+    },
+    {
+      "term": "Microcylinder Cloth BRDF",
+      "aliases": [
+        "Woven Yarn Grazing Specular Micro-Scattering"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Modeling woven textiles as intersecting perpendicular bundles of cylindrical microfibers with anisotropic specular reflectance along yarn tangents and realistic wrap shadowing between warp and weft threads.",
+      "formula_or_tool": "Sadeghi et al. (TOG 2013) A Practical Microcylinder Appearance Model for Cloth Rendering",
+      "tags": [
+        "microfacet",
+        "cloth",
+        "anisotropy",
+        "brdf"
+      ]
+    },
+    {
+      "term": "Statistical Layered Microfacet BSDF",
+      "aliases": [
+        "Belcour Adding-Doubling Microfacet Layering"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Laurent Belcour's fast real-time framework evaluating arbitrarily stacked microfacet coatings (clearcoat, dielectric dust, thin film, metallic base) by analytically propagating lobe mean, variance, and energy via adding-doubling equations.",
+      "formula_or_tool": "Belcour (SIGGRAPH 2018) Efficient Rendering of Layered Materials using an Atomic Decomposition",
+      "tags": [
+        "microfacet",
+        "layered-material",
+        "adding-doubling",
+        "brdf"
+      ]
+    },
+    {
+      "term": "Ray-Cone Microfacet Footprint Filtering",
+      "aliases": [
+        "Ray Differentials for Specular Roughness Filtering"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Propagating ray-cone spread angles across reflections and primary hits in real-time ray tracing so texture mip selection and microfacet roughness filtering match the exact projected footprint of curved reflections without shimmering.",
+      "formula_or_tool": "Akenine-Möller et al. (RTG 2019 / 2021) Texture Level of Detail Strategies for Real-Time Ray Tracing",
+      "tags": [
+        "specular-aa",
+        "ray-tracing",
+        "filtering",
+        "microfacet"
+      ]
+    },
+    {
+      "term": "Stochastic Texture Filtering for Microfacets",
+      "aliases": [
+        "Blue-Noise Jittered Normal/Roughness Evaluation"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Replacing linear pre-filtering of nonlinearly coupled normal and roughness textures with per-pixel blue-noise stochastic UV jittering inside the pixel footprint—resolved across frames by TAA/DLSS—preserving exact microfacet highlights.",
+      "formula_or_tool": "Pharr et al. (I3D 2024) Filtering After Shading with Stochastic Texture Filtering",
+      "tags": [
+        "specular-aa",
+        "stochastic",
+        "microfacet",
+        "cutting-edge"
+      ]
+    },
+    {
+      "term": "Microfacet Area Normalization Factor",
+      "aliases": [
+        "Cook-Torrance 1 / (4 * NdotV * NdotL) Jacobian"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "The differential solid-angle Jacobian (`d_h / d_i = 1 / (4 * v·h)`) combined with cosine foreshortening projecting microfacet area onto the macroscopic surface plane, mandatory for physically energy-conserving microfacet BRDFs.",
+      "formula_or_tool": "Denominator = max(4.0 * NdotV * NdotL, 1e-5)",
+      "tags": [
+        "microfacet",
+        "math",
+        "brdf",
+        "energy-conservation"
+      ]
+    },
+    {
+      "term": "Microfacet Slope Clamping",
+      "aliases": [
+        "Grazing-Angle Singularity & Firefly Guard"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Bounding minimum GGX roughness (`alpha >= 0.002`) and clamping `NdotV` away from zero in microfacet denominators to eliminate NaN pixels and grazing-angle firefly explosions on razor-smooth metallic edges.",
+      "formula_or_tool": "alpha = max(alpha, 0.002); NdotV = max(abs(dot(N, V)), 1e-4)",
+      "tags": [
+        "microfacet",
+        "artifact-fix",
+        "precision",
+        "shader"
+      ]
+    },
+    {
+      "term": "Sub-Pixel Wire & Thin-Fiber Coverage Shading",
+      "aliases": [
+        "Minimum-Radius Screen-Space Cylinder Expansion"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Clamping thin cables, power lines, and fine hair strands to at least one pixel width during vertex expansion while scaling their alpha coverage (and microfacet specular energy) proportionally so sub-pixel geometry never breaks into dotted aliasing.",
+      "formula_or_tool": "radius_clamped = max(radius, pixelWorldWidth * 0.5); coverage = radius / radius_clamped",
+      "tags": [
+        "antialiasing",
+        "microgeometry",
+        "coverage",
+        "wires"
+      ]
+    },
+    {
+      "term": "Opposition Surge & Micro-Porosity Retroreflection",
+      "aliases": [
+        "Heiligenschein / Seeliger Lunar Micro-Shadowing"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "The sharp brightening surge seen on porous regolith, powdery snow, dusty stone, and velvet when the light source lies nearly behind the viewer (`L ~ V`) because every micro-cavity hides its own shadow behind itself.",
+      "formula_or_tool": "Hapke / Seeliger opposition surge factor B(g) = B0 / (1 + tan(g/2) / h_porosity)",
+      "tags": [
+        "microfacet",
+        "retroreflection",
+        "porosity",
+        "optics"
+      ]
+    },
+    {
+      "term": "Non-Symmetric Microfacet NDF",
+      "aliases": [
+        "Skewed Chisel & Sawtooth Slope Distribution"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Asymmetric microfacet slope distributions modeling directional sawtooth ridges, brushed scales, or angled machining facets where specular highlights shift off the standard symmetric half-vector reflection angle.",
+      "formula_or_tool": "Ribardière et al. / Asymmetric microsurface slope P22(x_m, y_m)",
+      "tags": [
+        "microfacet",
+        "ndf",
+        "anisotropy",
+        "optics"
+      ]
+    },
+    {
+      "term": "Micro-Prismatic Spectral Dispersion",
+      "aliases": [
+        "Faceted Crystal Chromatic Micro-Splitting"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Evaluating wavelength-dependent Snell refraction across sharp microscopic crystal facets (such as frost needles, wet road glass beads, or cut gemstones) to emit discrete RGB chromatic micro-glints.",
+      "formula_or_tool": "Cauchy / Abbe IOR(lambda) per R/G/B channel across micro-prism facets",
+      "tags": [
+        "glints",
+        "optics",
+        "dispersion",
+        "microfacet"
+      ]
+    },
+    {
+      "term": "Roughness-to-Specular Cone Angle Mapping",
+      "aliases": [
+        "Microfacet Lobe Solid-Angle Bound"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Translating GGX roughness `alpha` into an equivalent specular reflection cone half-angle enclosing a chosen energy percentile (e.g., 90%), driving specular bent-normal occlusion, ray-cone spread, and screen-space reflection trace mips.",
+      "formula_or_tool": "theta_cone = atan(alpha * sqrt(xi / (1 - xi)))",
+      "tags": [
+        "microfacet",
+        "ggx",
+        "cone-tracing",
+        "math"
+      ]
+    },
+    {
+      "term": "Micro-Shadowing Cavity Attenuation",
+      "aliases": [
+        "Aperture-Clamped Direct Specular Micro-Shadow"
+      ],
+      "subcategory": "Microfacet Theory, Specular AA & Glints",
+      "definition": "Deriving a fast directional micro-shadow factor directly from the baked AO/cavity map and `NdotL` so small pores, wrinkles, and bricks cast plausible self-shadows from direct dynamic lights without extra shadow maps.",
+      "formula_or_tool": "aperture = 2 * AO^2; microShadow = saturate(NdotL + aperture - 1) (Chan, SIGGRAPH 2018)",
+      "tags": [
+        "microgeometry",
+        "self-shadowing",
+        "occlusion",
+        "shading"
+      ]
+    }
+  ]
+}

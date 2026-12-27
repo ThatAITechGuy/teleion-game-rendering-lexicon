@@ -1,0 +1,4117 @@
+{
+  "domain_id": "09",
+  "domain_name": "Characters, Animation, Facial Rigs, Hair, Cloth, Foliage, Crowds & Physics Rendering",
+  "description": "Comprehensive industry lexicon covering skeletal animation, GPU skinning, procedural locomotion, facial rigging and digital human skin/eye shading, strand and card hair/fur/feather pipelines, XPBD/FEM cloth, soft bodies, real-time destruction, interactive surface deformation, procedural foliage/wind systems, and GPU-driven crowd rendering.",
+  "entries": [
+    {
+      "term": "Skeletal Hierarchy",
+      "aliases": [
+        "Joint Graph",
+        "Bone Tree",
+        "Skeleton DAG"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Directed acyclic tree of transform joints where each child bone stores a local translation, rotation, and scale relative to its parent. World-space or component-space poses are evaluated by forward-kinematic traversal multiplying parent transforms down to leaf joints.",
+      "formula_or_tool": "M_world(i) = M_world(parent(i)) · M_local(i)",
+      "tags": [
+        "skeletal-animation",
+        "rigging",
+        "hierarchy",
+        "transforms"
+      ]
+    },
+    {
+      "term": "Bind Pose",
+      "aliases": [
+        "T-Pose",
+        "A-Pose",
+        "Rest Pose",
+        "Reference Pose"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Canonical neutral posture in which a character's render mesh is initially bound and weight-painted to its skeleton. A-poses relax shoulder geometry at ~45 degrees to reduce deltoid stretching compared to classic horizontal T-poses, while T-poses simplify motion-capture calibration.",
+      "formula_or_tool": "M_bind(i) = M_world,ref(i)",
+      "tags": [
+        "rigging",
+        "skinning",
+        "bind-pose",
+        "characters"
+      ]
+    },
+    {
+      "term": "Inverse Bind Matrix",
+      "aliases": [
+        "IBM",
+        "Bone Offset Matrix",
+        "Inverse Reference Transform"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Precomputed 4×4 inverse of each joint's model-space bind-pose transform, stored once per skeleton. Multiplying a runtime animated joint matrix by its inverse bind matrix yields the skinning delta transform that maps bind-pose vertices into the current animated pose.",
+      "formula_or_tool": "M_skin(i) = M_anim(i) · M_bind(i)⁻¹",
+      "tags": [
+        "skinning",
+        "matrices",
+        "skeletal-animation",
+        "rigging"
+      ]
+    },
+    {
+      "term": "Matrix Palette",
+      "aliases": [
+        "Bone Transform Buffer",
+        "Skinning Palette",
+        "Joint Matrix Array"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Contiguous GPU buffer (structured buffer, SSBO, or constant buffer) holding the current frame's final skinning transforms for every bone in a skeleton, often packed as 3×4 row-major affine matrices to cut bandwidth by 25%. Vertices index into this palette using per-vertex bone indices.",
+      "formula_or_tool": "StructuredBuffer<float3x4> BonePalette; // 48 bytes/bone",
+      "tags": [
+        "skinning",
+        "gpu-buffers",
+        "skeletal-animation",
+        "optimization"
+      ]
+    },
+    {
+      "term": "Linear Blend Skinning",
+      "aliases": [
+        "LBS",
+        "Skeletal Subspace Deformation",
+        "SSD",
+        "Smooth Skinning"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Industry-standard vertex skinning method that computes each deformed vertex position and normal as a normalized weighted linear combination of influencing bone skinning matrices. Extremely fast on GPUs, though linear matrix interpolation shrinks volume under large twist or hinge rotations.",
+      "formula_or_tool": "v' = (Σ w_i · M_skin(i)) · v,  Σ w_i = 1",
+      "tags": [
+        "skinning",
+        "lbs",
+        "vertex-deformation",
+        "skeletal-animation"
+      ]
+    },
+    {
+      "term": "Candy-Wrapper Artifact",
+      "aliases": [
+        "Volume Collapse Artifact",
+        "Bow-Tie Pinching",
+        "LBS Twist Collapse"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Severe geometric pinching and volume loss produced by Linear Blend Skinning when adjacent bones twist beyond 90–180 degrees relative to each other. Because linear interpolation between opposite rotation matrices passes through a singular zero-scale matrix, the limb collapses toward the bone axis.",
+      "formula_or_tool": "det(0.5·R(0) + 0.5·R(π)) = 0 along twist plane",
+      "tags": [
+        "skinning",
+        "artifacts",
+        "lbs",
+        "deformation"
+      ]
+    },
+    {
+      "term": "Dual-Quaternion Skinning",
+      "aliases": [
+        "DQS",
+        "Dual-Quaternion Linear Blending",
+        "DLB"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Rigid-transform skinning algorithm that encodes each bone's rotation and translation as a unit dual quaternion and blends them linearly before re-normalizing. Eliminates candy-wrapper twist collapse and preserves volume, at the cost of slight joint bulging during sharp elbow/knee flexion and antipodal sign checks.",
+      "formula_or_tool": "q̂_blend = (Σ w_i · s_i · q̂_i) / ‖Σ w_i · s_i · q̂_i‖",
+      "tags": [
+        "skinning",
+        "dual-quaternions",
+        "deformation",
+        "volume-preservation"
+      ]
+    },
+    {
+      "term": "Spherical Blend Skinning",
+      "aliases": [
+        "SBS",
+        "Center-of-Rotation Quaternion Skinning"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Skinning method that blends bone rotations using quaternion averaging around a per-vertex pivot center rather than linearly blending 3×3 matrices. Eliminates rotational collapse artifacts of LBS while remaining cheaper than iterative non-linear skinning, though computing optimal pivot centers requires preprocessing.",
+      "formula_or_tool": "Kavan & Žára (I3D 2005): R_blend = QLERP(q_i, w_i) around center c",
+      "tags": [
+        "skinning",
+        "quaternions",
+        "deformation",
+        "skeletal-animation"
+      ]
+    },
+    {
+      "term": "Center-of-Rotation Skinning",
+      "aliases": [
+        "CoR Skinning",
+        "Optimized Center of Rotation Skinning"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Volume-preserving skinning technique that precomputes an optimal local center of rotation for every vertex from its neighborhood weight similarity, applies quaternion-blended rotation around that center, and adds LBS translation. Avoids both LBS candy-wrapper pinching and DQS joint bulging in real time.",
+      "formula_or_tool": "Le & Hodgins (SIGGRAPH 2016): v' = R(q_blend)(v − c) + Σ w_i(R_i c + t_i)",
+      "tags": [
+        "skinning",
+        "deformation",
+        "volume-preservation",
+        "siggraph"
+      ]
+    },
+    {
+      "term": "Implicit Skinning",
+      "aliases": [
+        "Iso-Surface Skinning",
+        "Contact-Aware Implicit Skinning"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Hybrid deformation approach that approximates each body part with an implicit scalar field blended via field composition operators and projects initially skinned vertices back onto their rest iso-value. Prevents self-intersection and produces realistic flesh-on-flesh contact creases at bent joints.",
+      "formula_or_tool": "Vaillant et al. (SIGGRAPH 2013): Newton projection onto F(x) = F_rest",
+      "tags": [
+        "skinning",
+        "implicit-surfaces",
+        "deformation",
+        "self-collision"
+      ]
+    },
+    {
+      "term": "Delta Mush Smoothing",
+      "aliases": [
+        "Delta Mush Deformer",
+        "Laplacian Skinning Smoothing"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Post-skinning corrective deformer that applies iterative Laplacian smoothing to a mesh in both bind pose and animated pose, then reapplies the high-frequency bind-pose geometric deltas in local tangent frames. Dramatically cleans up poor skin weights and elbow/shoulder collapse with minimal manual weight painting.",
+      "formula_or_tool": "Mancewicz et al. (DigiPro 2014): v_final = Smooth(v_lbs) + T_anim · Δ_bind",
+      "tags": [
+        "skinning",
+        "deformer",
+        "laplacian-smoothing",
+        "rigging"
+      ]
+    },
+    {
+      "term": "Direct Delta Mush",
+      "aliases": [
+        "DDM",
+        "Real-Time Direct Delta Mush"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Closed-form reformulation of Delta Mush that precomputes the smoothing operator into per-vertex 4×4 pre-multiplied covariance matrices at asset build time. Delivers Delta Mush deformation quality in a single non-iterative GPU pass suitable for real-time AAA characters.",
+      "formula_or_tool": "Le & Lewis (SIGGRAPH 2019): Σ_i Ω_ij M_j evaluated in O(1) GPU pass",
+      "tags": [
+        "skinning",
+        "deformer",
+        "gpu-skinning",
+        "siggraph"
+      ]
+    },
+    {
+      "term": "GPU Compute Skinning",
+      "aliases": [
+        "Compute Shader Skinning",
+        "CS Skinning",
+        "Async Skinning"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Evaluating skeletal matrix blending, morph targets, and tangent-frame recalculation in a compute shader into a deformed vertex buffer prior to rasterization or ray tracing. Avoids redundant vertex skinning across depth pre-passes, G-buffer, shadow cascades, and BLAS ray-tracing refits.",
+      "formula_or_tool": "Dispatch(ceil(VertexCount / 64), 1, 1) -> RWStructuredBuffer<SkinnedVertex>",
+      "tags": [
+        "skinning",
+        "compute-shader",
+        "gpu-driven",
+        "optimization"
+      ]
+    },
+    {
+      "term": "Vertex-Cache Pre-Skinning",
+      "aliases": [
+        "Skinned Geometry Cache",
+        "GPU Skin Cache",
+        "Transform-Feedback Skinning"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Engine architecture (such as Unreal Engine's GPUSkinCache) that writes deformed current-frame and previous-frame skinned vertex positions to transient GPU buffers once per frame. Supplies exact per-vertex motion vectors for TAA/TSR, velocity buffers, and hardware ray-tracing BLAS updates.",
+      "formula_or_tool": "Unreal Engine r.SkinCache.CompileShaders / PrevPositionBuffer",
+      "tags": [
+        "skinning",
+        "motion-vectors",
+        "ray-tracing-blas",
+        "caching"
+      ]
+    },
+    {
+      "term": "Skinning Weight Normalization & Palette Pruning",
+      "aliases": [
+        "Bone Influence Capping",
+        "4-Bone / 8-Bone Weight Quantization"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Asset conditioning step that caps per-vertex bone influences (typically 4 for crowds/mobile, 8 or 12 for hero characters), prunes negligible weights, re-normalizes remaining weights to sum to 1.0, and quantizes them to UNORM8 or UNORM16 attributes to minimize vertex fetch bandwidth.",
+      "formula_or_tool": "w'_i = w_i / Σ_{k=1..K} w_k,  K ∈ {4, 8}",
+      "tags": [
+        "skinning",
+        "optimization",
+        "vertex-format",
+        "quantization"
+      ]
+    },
+    {
+      "term": "Blend Trees",
+      "aliases": [
+        "Animation Blend Graph",
+        "Layered Pose Graph"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Directed acyclic evaluation graph that combines multiple clip samplers, parametric blend nodes, additive layers, and IK post-processes into a single output skeleton pose each frame. Forms the core runtime evaluation structure of modern character animation blueprints.",
+      "formula_or_tool": "Unreal AnimGraph / Unity Animator BlendTree",
+      "tags": [
+        "animation-graph",
+        "blending",
+        "runtime-animation",
+        "characters"
+      ]
+    },
+    {
+      "term": "1D & 2D Directional Blend Spaces",
+      "aliases": [
+        "Blend Space",
+        "Parametric Locomotion Blending",
+        "Triangulated Blendspace"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Continuous interpolation space that maps gameplay scalar inputs (such as speed and movement direction angle or slope) to Delaunay-triangulated animation samples. Computes barycentric weights across enclosing clips to produce smooth directional transitions without discrete popping.",
+      "formula_or_tool": "w = Barycentric(p_input, triangle(clip_a, clip_b, clip_c))",
+      "tags": [
+        "blending",
+        "locomotion",
+        "barycentric",
+        "animation-graph"
+      ]
+    },
+    {
+      "term": "Animation State Machines",
+      "aliases": [
+        "ASM",
+        "Hierarchical Finite State Machine",
+        "Anim State Graph"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Finite-state transition system controlling discrete character behaviors (idle, sprint, jump, vault, attack) via conditional rules, conduits, and timed cross-fades. Often nested hierarchically and paired with blend spaces or motion matching inside locomotion states.",
+      "formula_or_tool": "State(Idle) --[Speed > 0.1, Blend=0.2s]--> State(Run)",
+      "tags": [
+        "state-machine",
+        "animation-graph",
+        "gameplay-animation",
+        "characters"
+      ]
+    },
+    {
+      "term": "Additive Animation Layering",
+      "aliases": [
+        "Mesh-Space Additive",
+        "Local-Space Additive",
+        "Delta Pose Layering"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Applying difference poses (computed by subtracting a base reference pose from an additive clip) on top of an active underlying animation for recoil, breathing, leaning, or hit flinches. Local-space additives preserve parent-relative joint deltas, whereas mesh-space additives preserve world/character orientation such as aiming.",
+      "formula_or_tool": "q_out = q_base ⊗ (q_add ⊗ q_ref⁻¹)^α",
+      "tags": [
+        "blending",
+        "additive-animation",
+        "layering",
+        "quaternions"
+      ]
+    },
+    {
+      "term": "Per-Bone Blend Masks",
+      "aliases": [
+        "Layered Blend Per Bone",
+        "Skeleton Branch Filter",
+        "Bone Masking"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Per-joint scalar weight table allowing independent animation streams to drive distinct anatomical regions simultaneously, such as upper-body weapon reloading over lower-body running. Supports smooth weight falloff along spine chains and optional mesh-space rotation blending.",
+      "formula_or_tool": "Pose_out(i) = Lerp(Pose_A(i), Pose_B(i), MaskWeight[i])",
+      "tags": [
+        "blending",
+        "layering",
+        "skeletal-animation",
+        "masks"
+      ]
+    },
+    {
+      "term": "Animation Compression & Curve Quantization",
+      "aliases": [
+        "ACL",
+        "Animation Compression Library",
+        "Smallest-Three Quaternion Packing"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Lossy keyframe and track compression minimizing animation memory footprint and CPU cache misses while bounding world-space bone error below sub-millimeter thresholds. Uses smallest-three quaternion packing (48-bit or variable bit-rate), constant/default track removal, and segment-based curve fitting.",
+      "formula_or_tool": "ACL (Nicholas Frechette) / Smallest-Three: 2-bit index + 3×15-bit components",
+      "tags": [
+        "animation-compression",
+        "quaternions",
+        "memory-optimization",
+        "acl"
+      ]
+    },
+    {
+      "term": "Keyframe Interpolation & Hermite Curve Sampling",
+      "aliases": [
+        "Cubic Hermite Track",
+        "Animation Curve Evaluation",
+        "Track Sampling"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Evaluating continuous joint translations, rotations, scales, and float metadata curves between discrete authored keyframes using linear, SLERP/NLERP, or tangent-controlled cubic Hermite splines. Production runtimes cache segment cursor indices to achieve O(1) amortized track lookup.",
+      "formula_or_tool": "h(t) = (2t³−3t²+1)p₀ + (t³−2t²+t)m₀ + (−2t³+3t²)p₁ + (t³−t²)m₁",
+      "tags": [
+        "animation-curves",
+        "interpolation",
+        "keyframes",
+        "runtime-animation"
+      ]
+    },
+    {
+      "term": "Inertialization Blending",
+      "aliases": [
+        "Inertial Blending",
+        "Offset-Decay Transition Blending"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "High-performance transition technique that instantaneously switches to the destination animation and smoothly decays the initial pose and angular-velocity offset to zero using a C²-continuous quintic polynomial or critically damped spring. Requires evaluating only one pose per frame after transition start, avoiding multi-pose crossfade cost.",
+      "formula_or_tool": "David Bollo (GDC 2018, Gears of War): x(t) = A·t⁵ + B·t⁴ + C·t³ + D·t² + v₀·t + x₀",
+      "tags": [
+        "blending",
+        "inertialization",
+        "transitions",
+        "gdc"
+      ]
+    },
+    {
+      "term": "Dead Blending",
+      "aliases": [
+        "Extrapolated Inertialization",
+        "Velocity-Decay Inertial Blending"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Improved inertial transition method that extrapolates the outgoing animation forward using its joint velocities with exponential decay (half-life) and cross-fades it into the incoming animation. Eliminates the unnatural joint acceleration spikes and limb snapping that standard offset-based inertialization suffers during rapid gameplay interrupts.",
+      "formula_or_tool": "Daniel Holden (2024) / Unreal Engine 5.4+ Inertialization Dead Blending",
+      "tags": [
+        "blending",
+        "inertialization",
+        "dead-blending",
+        "unreal-engine"
+      ]
+    },
+    {
+      "term": "Motion Matching",
+      "aliases": [
+        "Pose-Feature K-NN Search",
+        "Kinematic Motion Matching"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Data-driven animation architecture that continuously searches a large motion-capture database every few frames for the clip frame minimizing a weighted distance across current joint positions/velocities and desired future root trajectory. Replaces fragile combinatorial locomotion state machines with fluid, responsive movement.",
+      "formula_or_tool": "Cost = Σ w_p‖f_pose − f'_pose‖² + Σ w_t‖f_traj − f'_traj‖² (Clavet, GDC 2016)",
+      "tags": [
+        "motion-matching",
+        "locomotion",
+        "data-driven-animation",
+        "k-nn"
+      ]
+    },
+    {
+      "term": "Learned Motion Matching",
+      "aliases": [
+        "LMM",
+        "Neural Motion Matching"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Neural extension of Motion Matching that replaces multi-gigabyte raw motion-capture databases and runtime KD-tree searches with three compact neural networks: a Decompressor, a Stepper, and a Projector operating on a compressed latent pose space. Reduces memory footprint by over 10× while retaining motion-matching responsiveness.",
+      "formula_or_tool": "Holden et al. (SIGGRAPH 2020, Ubisoft La Forge): Decompressor + Stepper + Projector MLPs",
+      "tags": [
+        "motion-matching",
+        "neural-animation",
+        "compression",
+        "siggraph"
+      ]
+    },
+    {
+      "term": "Phase-Functioned Neural Networks",
+      "aliases": [
+        "PFNN",
+        "Phase-Conditioned Locomotion Network"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Real-time neural character controller whose MLP weights are continuously synthesized each frame as a cyclic cubic Catmull-Rom spline evaluated at the character's locomotion gait phase. Produces high-quality terrain-adaptive locomotion over uneven slopes and obstacles with low inference latency.",
+      "formula_or_tool": "Holden, Komura & Saito (SIGGRAPH 2017): θ(p) = CatmullRom(α₀, α₁, α₂, α₃, p)",
+      "tags": [
+        "neural-animation",
+        "locomotion",
+        "pfnn",
+        "siggraph"
+      ]
+    },
+    {
+      "term": "Neural State Machines",
+      "aliases": [
+        "NSM",
+        "Gating-Network Character Controller"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Neural animation architecture that blends multiple expert motion networks via a learned gating network driven by local environment geometry, goal actions, and phase features. Enables seamless continuous object interactions—such as sitting, carrying, and opening doors—without discrete scripted triggers.",
+      "formula_or_tool": "Starke et al. (SIGGRAPH Asia 2019): W = Σ g_k(x_gate) · W_k",
+      "tags": [
+        "neural-animation",
+        "interaction",
+        "mixture-of-experts",
+        "siggraph"
+      ]
+    },
+    {
+      "term": "Mode-Adaptive Neural Networks",
+      "aliases": [
+        "MANN",
+        "Quadruped Neural Locomotion Controller"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Generalization of PFNN that eliminates manual phase labeling by using a gating network to dynamically blend expert weight tensors based on joint velocities and control signals. Excels at multi-gait quadrupeds (dogs, horses) whose footfall phases vary continuously between walk, trot, canter, and gallop.",
+      "formula_or_tool": "Zhang et al. (SIGGRAPH 2018): Mixture-of-Experts weight blending",
+      "tags": [
+        "neural-animation",
+        "quadruped",
+        "locomotion",
+        "mixture-of-experts"
+      ]
+    },
+    {
+      "term": "Pose Warping",
+      "aliases": [
+        "Runtime Pose Adjustment",
+        "Procedural Animation Warping"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Umbrella suite of post-evaluation procedural pose modifiers—including stride, orientation, and slope warping—that adapt authored locomotion clips to exact gameplay velocities, facing angles, and terrain geometry. Dramatically reduces the number of motion-capture clips required to cover movement space.",
+      "formula_or_tool": "Unreal Engine 5 Animation Warping Plugin",
+      "tags": [
+        "pose-warping",
+        "procedural-animation",
+        "locomotion",
+        "ik"
+      ]
+    },
+    {
+      "term": "Stride Warping",
+      "aliases": [
+        "Dynamic Stride Length Scaling",
+        "Foot-Slide Prevention Warping"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Runtime procedural adjustment that dynamically scales horizontal leg stride displacement around the pelvis along the movement direction so foot speed matches actual gameplay ground speed. Eliminates foot-skating artifacts without speeding up animation playback unnaturally.",
+      "formula_or_tool": "p'_foot = p_hip + s_stride · proj_dir(p_foot − p_hip),  s_stride = v_actual / v_clip",
+      "tags": [
+        "pose-warping",
+        "locomotion",
+        "foot-sliding",
+        "procedural-animation"
+      ]
+    },
+    {
+      "term": "Orientation Warping",
+      "aliases": [
+        "Lower-Body Heading Warping",
+        "Pivot-Direction Warping"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Procedural animation node that rotates the pelvis and lower-body legs toward the locomotion travel vector while counter-rotating the spine joints to preserve upper-body aim direction. Enables smooth 360-degree strafing from only 4 or 8 cardinal locomotion clips.",
+      "formula_or_tool": "θ_pelvis = clamp(∠move − ∠aim),  θ_spine(i) = −w_i · θ_pelvis",
+      "tags": [
+        "pose-warping",
+        "locomotion",
+        "strafing",
+        "spine-counter-rotation"
+      ]
+    },
+    {
+      "term": "Slope Warping",
+      "aliases": [
+        "Terrain Incline Warping",
+        "Uphill/Downhill Pose Alignment"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Runtime pose adaptation that tilts the pelvis, offsets foot heights via ground raycasts, and shifts the center of mass forward or backward to match underlying terrain inclination. Keeps uphill and downhill gaits physically grounded without dedicated slope mocap banks.",
+      "formula_or_tool": "Unreal SlopeWarping Node / Ground Normal Pitch-Roll Alignment",
+      "tags": [
+        "pose-warping",
+        "terrain-adaptation",
+        "locomotion",
+        "ik"
+      ]
+    },
+    {
+      "term": "Foot Locking",
+      "aliases": [
+        "Foot Planting",
+        "Foot Contact Pinning",
+        "IK Foot Pinning"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Post-process constraint that detects stance phases via authored foot-lock curves or ground-velocity thresholds and pins the foot's world-space transform until swing lift-off, resolving leg reach via IK. Eliminates micro-sliding during blends, transitions, and idle turns.",
+      "formula_or_tool": "if (FootLockWeight > τ) LockWorldTransform(Foot) -> SolveLegIK()",
+      "tags": [
+        "ik",
+        "foot-sliding",
+        "locomotion",
+        "constraints"
+      ]
+    },
+    {
+      "term": "Foot-Placement Inverse Kinematics",
+      "aliases": [
+        "Foot IK",
+        "Ground-Conforming Leg IK"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Runtime raycast or capsule-sweep solver that lowers the character pelvis to accommodate the lowest foot contact and solves per-leg IK plus ankle surface-normal alignment for stairs, rocks, and slopes. Incorporates hip-height smoothing to prevent jitter over noisy collision geometry.",
+      "formula_or_tool": "Δz_pelvis = min(z_hit,L, z_hit,R) − z_root; TwoBoneIK(Hip, Knee, Ankle)",
+      "tags": [
+        "ik",
+        "foot-placement",
+        "terrain-adaptation",
+        "locomotion"
+      ]
+    },
+    {
+      "term": "Two-Bone Analytic Inverse Kinematics",
+      "aliases": [
+        "Analytic Limb IK",
+        "Law-of-Cosines IK"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Closed-form exact IK solver for two-segment limbs (hip-knee-ankle or shoulder-elbow-wrist) using the law of cosines to compute hinge bend angles and a pole vector to control the bend plane. Executes in constant microsecond time with zero iteration drift, making it ubiquitous in game limbs.",
+      "formula_or_tool": "cos(θ_knee) = (L₁² + L₂² − d²) / (2·L₁·L₂)",
+      "tags": [
+        "ik",
+        "analytic-solver",
+        "limbs",
+        "skeletal-animation"
+      ]
+    },
+    {
+      "term": "FABRIK",
+      "aliases": [
+        "Forward And Backward Reaching Inverse Kinematics"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Heuristic iterative IK solver that moves joints directly along line segments connecting consecutive positions in alternating end-to-root (forward) and root-to-end (backward) passes. Converges rapidly with smooth, natural-looking multi-bone chains and low per-iteration cost without matrix inversions.",
+      "formula_or_tool": "Aristidou & Lasenby (2011): p'_i = p'_{i+1} + L_i · normalize(p_i − p'_{i+1})",
+      "tags": [
+        "ik",
+        "fabrik",
+        "iterative-solver",
+        "chains"
+      ]
+    },
+    {
+      "term": "Cyclic Coordinate Descent IK",
+      "aliases": [
+        "CCD IK",
+        "Cyclic Coordinate Descent"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Iterative IK algorithm that traverses a bone chain from the end-effector back to the root, rotating each single joint in turn to align the vector toward the effector with the target position. Simple to constrain per-joint angular limits, though prone to over-rotating distal joints without damping.",
+      "formula_or_tool": "θ_i = angle(e − p_i, t − p_i) applied sequentially i = N−1 .. 0",
+      "tags": [
+        "ik",
+        "ccd",
+        "iterative-solver",
+        "constraints"
+      ]
+    },
+    {
+      "term": "Jacobian Transpose Inverse Kinematics",
+      "aliases": [
+        "JT-IK",
+        "Gradient-Descent Jacobian IK"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Differential IK method that maps end-effector position error back into joint-angle updates using the transpose of the geometric Jacobian matrix `Jᵀ` scaled by a step coefficient `α`. Avoids costly matrix inversion and stays numerically stable near singularities, though convergence is slower than damped least-squares.",
+      "formula_or_tool": "Δθ = α · Jᵀ · e,  α = ⟨e, J Jᵀ e⟩ / ⟨J Jᵀ e, J Jᵀ e⟩",
+      "tags": [
+        "ik",
+        "jacobian",
+        "differential-kinematics",
+        "robotics"
+      ]
+    },
+    {
+      "term": "Damped Least-Squares Inverse Kinematics",
+      "aliases": [
+        "DLS IK",
+        "Levenberg-Marquardt IK",
+        "Selectively Damped Least Squares"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Regularized pseudoinverse Jacobian IK solver that adds a damping factor `λ²I` to the normal equations before inversion to prevent wild joint oscillations near kinematic singularities or unreachable targets. Widely used in multi-effector articulated character rigs.",
+      "formula_or_tool": "Δθ = Jᵀ (J Jᵀ + λ² I)⁻¹ · e",
+      "tags": [
+        "ik",
+        "jacobian",
+        "damped-least-squares",
+        "numerical-solver"
+      ]
+    },
+    {
+      "term": "Full-Body Inverse Kinematics",
+      "aliases": [
+        "FBIK",
+        "Power IK",
+        "Multi-Effector Whole-Body IK"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Whole-body kinematic solver that simultaneously satisfies multiple effector goals (hands, feet, head, chest) while propagating natural counter-motion through the spine, hips, and center of mass with per-joint stiffness weights and angular limits. Powers climbing, recoil absorption, and uneven-terrain posing.",
+      "formula_or_tool": "Unreal Engine PBIK (Position-Based IK) / Power IK / IKinema",
+      "tags": [
+        "ik",
+        "full-body-ik",
+        "procedural-animation",
+        "rigging"
+      ]
+    },
+    {
+      "term": "Control Rig",
+      "aliases": [
+        "Runtime Procedural Rig",
+        "Engine-Native Rigging Graph"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "In-engine node-based rigging and procedural animation system that executes custom bone math, constraints, IK/FK chains, and secondary dynamics directly inside the game runtime without exporting back to external DCC tools. Enables both in-editor keyframe authoring and gameplay-driven procedural deformation.",
+      "formula_or_tool": "Unreal Engine 5 Control Rig / Unity Animation Rigging Package",
+      "tags": [
+        "rigging",
+        "control-rig",
+        "procedural-animation",
+        "unreal-engine"
+      ]
+    },
+    {
+      "term": "Look-At & Aim Constraints",
+      "aliases": [
+        "Aim Offset",
+        "Head/Eye Tracking Constraint",
+        "Look-At Solver"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Procedural orientation solver that rotates spine, neck, head, and eye bones with distributed weight curves, angular clamp cones, and up-vector stabilization so a character naturally tracks targets of interest. Often combined with authored 2D Aim Offset additive poses for realistic shoulder posture.",
+      "formula_or_tool": "q_joint = Slerp(q_anim, LookRotation(dir, up), w_joint)",
+      "tags": [
+        "constraints",
+        "aim-offset",
+        "procedural-animation",
+        "characters"
+      ]
+    },
+    {
+      "term": "Twist Bones",
+      "aliases": [
+        "Roll Distribution Bones",
+        "Forearm/Upper-Arm Twist Helpers"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Auxiliary non-hierarchical or parallel helper joints placed along limbs (such as forearm radius/ulna and upper-arm deltoid segments) that receive fractional percentages of the distal joint's longitudinal twist rotation. Distributes twist smoothly along the limb mesh to prevent LBS candy-wrapper collapse.",
+      "formula_or_tool": "θ_twist(k) = (k / N) · θ_wrist_roll",
+      "tags": [
+        "rigging",
+        "skinning",
+        "twist-bones",
+        "volume-preservation"
+      ]
+    },
+    {
+      "term": "Swing-Twist Decomposition",
+      "aliases": [
+        "Quaternion Twist Extraction",
+        "Twist-Swing Factorization"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Algebraic factorization of any unit rotation quaternion into a twist rotation strictly around a chosen bone axis followed by a perpendicular swing rotation. Essential for driving twist bones cleanly without Euler gimbal lock and enforcing anatomical cone-plus-twist joint limits.",
+      "formula_or_tool": "q = q_swing ⊗ q_twist,  q_twist = normalize((q_w, proj_axis(q_xyz)))",
+      "tags": [
+        "quaternions",
+        "rigging",
+        "constraints",
+        "twist-bones"
+      ]
+    },
+    {
+      "term": "Root Motion Extraction",
+      "aliases": [
+        "Root-Driven Locomotion",
+        "Authored Root Velocity Extraction"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Animation playback mode that strips translation and yaw rotation deltas from the root bone each frame and forwards them to the gameplay character movement controller for collision-checked displacement. Guarantees 1:1 visual-to-physical foot contact for complex attacks, climbs, and dodges.",
+      "formula_or_tool": "ΔT_capsule = T_root(t) · T_root(t − Δt)⁻¹",
+      "tags": [
+        "root-motion",
+        "locomotion",
+        "gameplay-animation",
+        "skeletal-animation"
+      ]
+    },
+    {
+      "term": "Motion Retargeting",
+      "aliases": [
+        "Skeleton-to-Skeleton Retargeting",
+        "Animation Transfer"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Process of adapting animation data authored for a source skeleton onto a target skeleton with differing limb lengths, proportions, bind poses, or bone hierarchies. Preserves key spatial invariants like foot-ground contact and hand interaction targets while normalizing local joint orientations.",
+      "formula_or_tool": "q_tgt = q_bind,tgt ⊗ (q_bind,src⁻¹ ⊗ q_src) mapped across canonical rig axes",
+      "tags": [
+        "retargeting",
+        "skeletal-animation",
+        "rigging",
+        "pipelines"
+      ]
+    },
+    {
+      "term": "IK Rig Retargeting",
+      "aliases": [
+        "Cross-Proportion Chain Retargeting",
+        "Runtime IK Retargeter"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Modern retargeting pipeline that maps semantic bone chains (spine, arms, legs, fingers) between disparate skeletons and solves target limb poses via IK goals scaled by limb-length ratios or pinned to world contact points. Enables sharing a single animation library across tall, short, or stylized character bodies at runtime.",
+      "formula_or_tool": "Unreal Engine 5 IK Rig & IK Retargeter",
+      "tags": [
+        "retargeting",
+        "ik",
+        "pipelines",
+        "unreal-engine"
+      ]
+    },
+    {
+      "term": "Secondary Motion & Spring-Damper Jiggle Bones",
+      "aliases": [
+        "Jiggle Bones",
+        "Spring Controller",
+        "Dynamic Bone Chains"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Lightweight second-order spring-damper simulation applied to non-essential character appendages—such as pouches, antennas, ponytails, capes, or fatty tissue—driven by parent bone acceleration. Adds lifelike follow-through and overlap at negligible CPU cost compared to full cloth or rigid-body physics.",
+      "formula_or_tool": "a = k·(x_target − x) − c·v,  with cone-angle and capsule clamps",
+      "tags": [
+        "secondary-motion",
+        "spring-dynamics",
+        "procedural-animation",
+        "characters"
+      ]
+    },
+    {
+      "term": "AnimDynamics",
+      "aliases": [
+        "Lightweight Skeletal Rigid-Body Solver",
+        "Animation-Space Physics Node"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Fast per-bone angular and linear constraint solver running directly inside the animation evaluation thread rather than the main physics world. Simulates hanging chains, straps, and armor plates in component or local simulation space with deterministic wind and inertia scaling.",
+      "formula_or_tool": "Unreal Engine AnimNode_AnimDynamics (PBD angular/planar/spherical limits)",
+      "tags": [
+        "secondary-motion",
+        "physics-animation",
+        "unreal-engine",
+        "constraints"
+      ]
+    },
+    {
+      "term": "Procedural Locomotion",
+      "aliases": [
+        "Procedural Gait Synthesis",
+        "Footstep-Raycast Locomotion"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Keyframe-free locomotion system that generates stepping trajectories, swing-arc curves, torso bob, and banking dynamically from terrain raycasts and target velocity. Widely used for multi-legged creatures (spiders, mechs) and stylized physics characters where authored clips cannot cover all terrain configurations.",
+      "formula_or_tool": "SwingArc(t) = Lerp(p_start, p_next, t) + h_step · sin(π·t) · N_up",
+      "tags": [
+        "procedural-animation",
+        "locomotion",
+        "ik",
+        "creatures"
+      ]
+    },
+    {
+      "term": "Animation Sync Groups & Foot-Phase Markers",
+      "aliases": [
+        "Sync Markers",
+        "Phase-Locked Clip Blending"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Metadata markers placed at left/right foot-plant and lift-off events across locomotion clips so a sync group leader drives follower clips to matching normalized gait phases. Prevents leg tangling and double-stepping when blending between walk, jog, and sprint speeds.",
+      "formula_or_tool": "Phase_follower = MatchSyncMarker(LeaderMarker, FollowerTrack)",
+      "tags": [
+        "blending",
+        "locomotion",
+        "sync-markers",
+        "runtime-animation"
+      ]
+    },
+    {
+      "term": "Motion Warping",
+      "aliases": [
+        "Traversal Target Alignment",
+        "Dynamic Root-Motion Warping"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Runtime adjustment of root-motion translation and rotation over tagged animation windows so a character precisely lands on dynamic gameplay targets such as ledges, vault surfaces, or combat finishers. Scales root deltas smoothly across the warp window without distorting pose silhouettes.",
+      "formula_or_tool": "Unreal Engine 5 Motion Warping Component / SyncPoint Alignment",
+      "tags": [
+        "motion-warping",
+        "root-motion",
+        "traversal",
+        "gameplay-animation"
+      ]
+    },
+    {
+      "term": "Pose Search Database & Trajectory Matching",
+      "aliases": [
+        "Motion Matching Schema",
+        "Pose Feature Indexing"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Precomputed acceleration structure storing normalized pose feature vectors (foot positions/velocities, hip velocity, future root trajectory points) alongside KD-tree or PCA-compressed search tables. Enables sub-0.1 ms nearest-neighbor clip queries for real-time motion matching across hundreds of characters.",
+      "formula_or_tool": "Unreal Engine 5 PoseSearchDatabase / VP-Tree / KD-Tree Index",
+      "tags": [
+        "motion-matching",
+        "data-structures",
+        "locomotion",
+        "unreal-engine"
+      ]
+    },
+    {
+      "term": "Animation Montage & Slot Layering",
+      "aliases": [
+        "Slot Override Blending",
+        "Montage Section Sequencer"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Event-driven animation playback container that interrupts or layers one-shot authored sequences (attacks, combos, reloads, emotes) into designated slots within the base AnimGraph. Supports branching combo sections, notify callbacks, and partial-body masking.",
+      "formula_or_tool": "Unreal AnimMontage / Unity Animator Override Layer",
+      "tags": [
+        "animation-graph",
+        "gameplay-animation",
+        "layering",
+        "montage"
+      ]
+    },
+    {
+      "term": "Bone Socket Attachment",
+      "aliases": [
+        "Equipment Sockets",
+        "Transform Attachment Points"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Named local transform offsets parented to specific skeleton joints (e.g., `hand_r_weapon`, `spine_holster`) used to attach weapons, armor, VFX emitters, or cameras to animated characters. Evaluated after post-process IK and physics ticks to avoid one-frame attachment lag.",
+      "formula_or_tool": "M_socket_world = M_bone_world · M_socket_offset",
+      "tags": [
+        "rigging",
+        "skeletal-animation",
+        "attachments",
+        "gameplay"
+      ]
+    },
+    {
+      "term": "Quaternion Neighborhooding",
+      "aliases": [
+        "Antipodal Flip Prevention",
+        "Hemisphere Alignment"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Mandatory sign-alignment step before blending quaternions (or dual quaternions) that negates `q_b` whenever `dot(q_a, q_b) < 0` because `q` and `-q` represent the identical 3D rotation. Prevents blended joints from taking the long >180-degree path and flipping violently during animation cross-fades.",
+      "formula_or_tool": "if (dot(q_a, q_b) < 0) q_b = -q_b;  q = normalize(lerp(q_a, q_b, α))",
+      "tags": [
+        "quaternions",
+        "blending",
+        "skeletal-animation",
+        "bug-prevention"
+      ]
+    },
+    {
+      "term": "Animation Update Rate Optimization",
+      "aliases": [
+        "URO",
+        "Animation Tick Throttling",
+        "LOD Animation Budget"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Distance- and screen-size-driven scheduling system that steps distant characters' animation evaluation at reduced frame rates (e.g., 30 Hz or 15 Hz) while interpolating poses between ticks. Reclaims substantial CPU animation budget in dense scenes without noticeable visual stutter.",
+      "formula_or_tool": "Unreal Engine AnimationBudgetAllocator / AnimUpdateRateParams",
+      "tags": [
+        "optimization",
+        "lod",
+        "skeletal-animation",
+        "cpu-budget"
+      ]
+    },
+    {
+      "term": "Pose Snapshot Blending",
+      "aliases": [
+        "Ragdoll-to-Animation Recovery",
+        "Captured Pose Cache"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Capturing a live skeleton's world-space bone transforms from an active ragdoll or physics state into a static pose snapshot, then smoothly blending from that snapshot into a face-up or face-down get-up animation clip. Guarantees pop-free transitions from physics simulation back to authored animation.",
+      "formula_or_tool": "SnapshotPose(Mesh) -> InertialBlend(Snapshot, GetUpClip, 0.35s)",
+      "tags": [
+        "ragdoll",
+        "blending",
+        "physics-animation",
+        "transitions"
+      ]
+    },
+    {
+      "term": "Machine Learning Deformer",
+      "aliases": [
+        "ML Deformer",
+        "Neural Pose-Space Skinning",
+        "Neural Morph Model"
+      ],
+      "subcategory": "Skeletal Animation, Skinning & Procedural Motion",
+      "definition": "Runtime GPU neural network trained offline on high-resolution finite-element muscle, fat, or cloth simulations to predict per-vertex corrective displacements directly from runtime bone transforms. Achieves film-grade anatomical sliding and garment folds at sub-millisecond game frame budgets.",
+      "formula_or_tool": "Unreal Engine 5 ML Deformer (Neural Morph Model / Vertex Delta Model)",
+      "tags": [
+        "neural-animation",
+        "skinning",
+        "deformation",
+        "ml-deformer"
+      ]
+    },
+    {
+      "term": "Blendshapes",
+      "aliases": [
+        "Morph Targets",
+        "Shape Keys",
+        "Blendshape Deformation"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Linear per-vertex delta deformation technique that adds weighted position (and optionally normal/tangent) offsets from authored target meshes onto a neutral base head mesh. Serves as the foundational mechanism for expressive facial animation and stylized shape transitions.",
+      "formula_or_tool": "v' = v_base + Σ w_k · Δv_k,  w_k ∈ [0, 1]",
+      "tags": [
+        "facial-animation",
+        "blendshapes",
+        "morph-targets",
+        "deformation"
+      ]
+    },
+    {
+      "term": "Sparse Delta Blendshapes",
+      "aliases": [
+        "Compressed GPU Morph Buffers",
+        "Sparse Morph Target Packing"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "GPU memory optimization that stores only non-zero vertex deltas (with vertex indices and quantized 16-bit offsets) for each facial blendshape rather than full dense head meshes. Reduces VRAM footprint and compute-shader scatter bandwidth by 5–20× on high-resolution digital human rigs with hundreds of shapes.",
+      "formula_or_tool": "struct SparseDelta { uint VertexId; half3 PosDelta; half3 NormDelta; };",
+      "tags": [
+        "blendshapes",
+        "gpu-optimization",
+        "facial-animation",
+        "memory"
+      ]
+    },
+    {
+      "term": "FACS",
+      "aliases": [
+        "Facial Action Coding System",
+        "Ekman Action Units"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Anatomically grounded taxonomy decomposing human facial expressions into independent muscular Action Units (e.g., AU1 Inner Brow Raiser, AU12 Lip Corner Puller, AU26 Jaw Drop). Forms the universal rigging vocabulary connecting facial scan libraries, performance capture solvers, and runtime rigs.",
+      "formula_or_tool": "Ekman & Friesen (1978): AU1..AU46 + combination corrective shapes",
+      "tags": [
+        "facial-rigging",
+        "facs",
+        "digital-humans",
+        "anatomy"
+      ]
+    },
+    {
+      "term": "RigLogic & DNA Behavioral Facial Rig",
+      "aliases": [
+        "MetaHuman RigLogic",
+        "DNA Rig File",
+        "Behavioral Facial Solver"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Deterministic runtime evaluation library (developed by 3Lateral/Epic) that translates high-level FACS control curves into hundreds of coupled bone transforms, corrective blendshape weights, and animated wrinkle map masks encoded in a compact `.dna` file. Evaluates across LOD tiers with SIMD acceleration.",
+      "formula_or_tool": "Epic Games RigLogic SDK (.dna binary behavior + geometry archive)",
+      "tags": [
+        "facial-rigging",
+        "riglogic",
+        "metahuman",
+        "digital-humans"
+      ]
+    },
+    {
+      "term": "Corrective Blendshapes",
+      "aliases": [
+        "Pose-Space Deformation",
+        "PSD",
+        "Combo Shapes"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Non-linear corrective vertex deltas sculpted to fix volume loss, skin intersection, or unnatural silhouettes when multiple Action Units or skeletal joints activate simultaneously (such as smiling while squinting or raising an arm). Driven automatically by multiplicative combo logic or pose-space RBF solvers.",
+      "formula_or_tool": "Lewis, Cordner & Fong (SIGGRAPH 2000): Δv_combo = f(AU_a, AU_b) · Δv_sculpt",
+      "tags": [
+        "blendshapes",
+        "pose-space-deformation",
+        "facial-rigging",
+        "correctives"
+      ]
+    },
+    {
+      "term": "Radial Basis Function Pose Solvers",
+      "aliases": [
+        "RBF Solver",
+        "Pose-Space RBF Interpolation"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Scattered-data interpolation solver that measures quaternion or Euler geodesic distance from the current joint pose to authored example poses and outputs smooth corrective blendshape or helper-bone weights via radial basis kernels (Gaussian, multiquadric, or thin-plate spline). Standard for shoulders, hips, neck, and complex facial combos.",
+      "formula_or_tool": "w(x) = Σ c_i · φ(‖x − x_i‖),  e.g. φ(r) = exp(−(εr)²)",
+      "tags": [
+        "rigging",
+        "rbf-solver",
+        "pose-space-deformation",
+        "correctives"
+      ]
+    },
+    {
+      "term": "Dynamic Wrinkle Maps",
+      "aliases": [
+        "Tension-Driven Normal Maps",
+        "Animated Facial Wrinkle Masks"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Regional normal-map and cavity-map blending technique where FACS control weights or mesh edge-compression tension values dynamically cross-fade between neutral, compressed (frown/squint), and stretched facial detail textures. Captures realistic forehead furrows, crow's feet, and nasolabial folds without extreme polygon counts.",
+      "formula_or_tool": "N_detail = normalize(N_neutral + Σ mask_k(uv) · w_AU(k) · (N_wrinkle,k − N_neutral))",
+      "tags": [
+        "facial-rendering",
+        "wrinkle-maps",
+        "normal-maps",
+        "digital-humans"
+      ]
+    },
+    {
+      "term": "Micro-Normal Pore Maps",
+      "aliases": [
+        "Tiled Skin Detail Normals",
+        "Pore-Scale Micro-Geometry"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "High-frequency tileable skin pore and micro-crease normal/roughness maps blended over macro facial scan normals using regional zone masks (cheeks, nose, forehead, lips) to preserve crisp skin texture in extreme close-up cinematics without 16K UDIM budgets.",
+      "formula_or_tool": "N_skin = RNM_Blend(N_macro(uv), N_pore(uv · scale_region))",
+      "tags": [
+        "skin-shading",
+        "micro-normals",
+        "detail-maps",
+        "digital-humans"
+      ]
+    },
+    {
+      "term": "Blood-Flow & Hemoglobin Flushing Maps",
+      "aliases": [
+        "Vascular Albedo Modulation",
+        "Dynamic Skin Blushing & Blanching"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Dynamic shader modulation of skin albedo and subsurface tint driven by facial tension masks, exertion, or emotional state to simulate increased capillary blood volume (blushing/flushing) or reduced perfusion (stretching/blanching). Adds critical lifelike vitality to close-up digital human performances.",
+      "formula_or_tool": "Albedo' = Albedo · lerp(1.0, Tint_hemoglobin, clamp(BloodFlowWeight · Mask(uv)))",
+      "tags": [
+        "skin-shading",
+        "facial-rendering",
+        "digital-humans",
+        "chromophores"
+      ]
+    },
+    {
+      "term": "Dual-Layer Eye Shader",
+      "aliases": [
+        "Physically Based Eye Shading",
+        "Cornea-Iris Layered Shader"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Specialized ocular shader separating the transparent, sharply glossy outer cornea dome (IOR ~1.376) from the recessed, diffuse-shaded concave iris plane and translucent sclera behind it. Essential for believable catchlights, realistic off-axis gaze depth, and elimination of dead plastic-sphere eyes.",
+      "formula_or_tool": "L_eye = L_spec,cornea(IOR=1.376) + T_cornea · L_iris(uv_refracted)",
+      "tags": [
+        "eye-rendering",
+        "digital-humans",
+        "shading",
+        "refraction"
+      ]
+    },
+    {
+      "term": "Cornea Refraction & Caustic Iris Projection",
+      "aliases": [
+        "Ocular Refraction",
+        "Iris Caustic Illumination"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Ray-refraction approximation inside eye shaders that bends both view rays (shifting apparent iris position via Snell's law) and incoming light rays across the curved corneal lens to project a bright crescent caustic across the opposite side of the concave iris.",
+      "formula_or_tool": "Unreal Digital Humans Eye Shader / Jimenez (SIGGRAPH 2012 Eye Rendering)",
+      "tags": [
+        "eye-rendering",
+        "refraction",
+        "caustics",
+        "digital-humans"
+      ]
+    },
+    {
+      "term": "Limbus Ring Darkening",
+      "aliases": [
+        "Corneoscleral Transition",
+        "Limbal Ring Shading"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Subtle dark radial attenuation ring around the outer perimeter of the iris where the opaque sclera transitions into the transparent corneal dome, caused by internal light trapping and grazing Fresnel darkening. Crucial for visual realism and youth/age character cues.",
+      "formula_or_tool": "IrisColor *= smoothstep(r_limbus_outer, r_limbus_inner, r_iris) · FresnelDarken",
+      "tags": [
+        "eye-rendering",
+        "digital-humans",
+        "iris",
+        "shading"
+      ]
+    },
+    {
+      "term": "Sclera Vein & Subsurface Shading",
+      "aliases": [
+        "Ocular Sclera Rendering",
+        "Eye Subsurface Scattering"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Dedicated shading treatment for the fibrous white sclera combining subtle reddish vascular vein textures, smooth scattering transition near the eyelid shadow, and warm subsurface scattering to prevent chalky, harsh-edged eyeball silhouettes.",
+      "formula_or_tool": "SSS_profile(Sclera) + AO_eyelid_shadow_tint",
+      "tags": [
+        "eye-rendering",
+        "subsurface-scattering",
+        "digital-humans",
+        "shading"
+      ]
+    },
+    {
+      "term": "Tear-Line Meniscus Mesh",
+      "aliases": [
+        "Eye Wet Bridge",
+        "Lacrimal Meniscus & Caruncle Mesh"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Thin, curved translucent geometry ribbon sitting along the lower eyelid margin and inner caruncle that conforms dynamically to eyelid blink shapes and renders a crisp grazing specular reflection line. Eliminates the dry geometric seam where eyeball meets lower lid.",
+      "formula_or_tool": "Thin translucent specular-only ribbon deformed with eyelid FACS shapes",
+      "tags": [
+        "eye-rendering",
+        "digital-humans",
+        "tear-line",
+        "facial-rigging"
+      ]
+    },
+    {
+      "term": "Eye Wetness & Specular Coat",
+      "aliases": [
+        "Ocular Tear Film",
+        "Eye Clearcoat Layer"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Ultra-low-roughness (`roughness ≈ 0.02–0.05`) specular layer covering the cornea, sclera, and lid margin to represent the continuous pre-corneal tear film. Modulated by blink state or emotional watering to heighten specular glint intensity.",
+      "formula_or_tool": "F₀ = ((1.376 − 1)/(1.376 + 1))² ≈ 0.025,  α_tear ≈ 0.03",
+      "tags": [
+        "eye-rendering",
+        "specular",
+        "wetness",
+        "digital-humans"
+      ]
+    },
+    {
+      "term": "Eye Micro-Saccades & Vergence Control",
+      "aliases": [
+        "Saccadic Eye Motion",
+        "Binocular Convergence Solver"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Procedural ocular animation layer adding rapid involuntary ballistic eye darts (micro-saccades, 20–40 ms) and distance-accurate binocular convergence (vergence) onto target gaze vectors. Prevents the uncanny thousand-yard stare common in linearly interpolated eye animation.",
+      "formula_or_tool": "θ_vergence = atan(IPD / (2 · d_target))",
+      "tags": [
+        "eye-rendering",
+        "procedural-animation",
+        "digital-humans",
+        "uncanny-valley"
+      ]
+    },
+    {
+      "term": "Pupil Dilation Shader",
+      "aliases": [
+        "Radial Iris UV Contraction",
+        "Dynamic Pupillary Light Reflex"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Non-linear radial UV warp applied inside the eye shader to expand or contract the black pupil aperture while radially compressing or stretching the surrounding iris stroma fibers. Driven dynamically by scene luminance exposure or narrative emotional cues.",
+      "formula_or_tool": "r' = lerp(r_min, r_max, pow((r − r_pupil)/(1 − r_pupil), k_dilation))",
+      "tags": [
+        "eye-rendering",
+        "uv-warping",
+        "digital-humans",
+        "shaders"
+      ]
+    },
+    {
+      "term": "Eye Parallax Occlusion Mapping",
+      "aliases": [
+        "Corneal Depth Offset",
+        "Flat-Iris Parallax Refraction"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Single-mesh eye rendering optimization that refracts the view vector through the spherical cornea normal and intersects an implicit planar or concave iris surface inside the fragment shader. Delivers realistic parallax depth on a single low-poly eyeball sphere without dual-layer alpha sorting.",
+      "formula_or_tool": "uv_iris = uv + (V_refracted.xy / max(V_refracted.z, ε)) · h_iris(uv)",
+      "tags": [
+        "eye-rendering",
+        "parallax",
+        "refraction",
+        "optimization"
+      ]
+    },
+    {
+      "term": "Subsurface Teeth & Gum Shading",
+      "aliases": [
+        "Oral Cavity Shading",
+        "Dental Enamel & Gingiva Material"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Multi-zone oral shading model pairing thin translucent dental enamel (sharp wet specular coat, slight blue-white incisal transmission) with vascular pink gingiva subsurface scattering and deep intra-oral ambient occlusion darkening toward the rear molars.",
+      "formula_or_tool": "OralAO · (L_enamel_spec + L_dentin_SSS)",
+      "tags": [
+        "digital-humans",
+        "facial-rendering",
+        "teeth",
+        "subsurface-scattering"
+      ]
+    },
+    {
+      "term": "Lip-Sync Visemes",
+      "aliases": [
+        "Phoneme-to-Viseme Coarticulation",
+        "Speech Mouth Shapes"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Compact visual alphabet of mouth postures (typically 12–16 canonical visemes such as MBP, FV, OO, EE, TH) blended over time with anticipation, coarticulation overlap, and energy scaling from speech audio or phoneme transcripts to synchronize dialogue.",
+      "formula_or_tool": "Oculus/Meta LipSync / JALI / Speech-to-Viseme Dominance Curves",
+      "tags": [
+        "facial-animation",
+        "lip-sync",
+        "visemes",
+        "dialogue"
+      ]
+    },
+    {
+      "term": "Audio2Face & Neural Speech-Driven Facial Animation",
+      "aliases": [
+        "Neural Audio-to-Face",
+        "Speech-to-FACS Inference"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Deep-learning inference pipeline that converts raw microphone or voice-over audio waveforms directly into synchronized FACS blendshape curves, jaw motion, and subtle brow/cheek emotion weights in real time or batch production. Dramatically accelerates multilingual NPC dialogue production.",
+      "formula_or_tool": "NVIDIA Audio2Face-3D / MetaHuman Audio-Driven Animator",
+      "tags": [
+        "facial-animation",
+        "neural-animation",
+        "lip-sync",
+        "audio2face"
+      ]
+    },
+    {
+      "term": "Live Link & Real-Time Facial Performance Capture",
+      "aliases": [
+        "HMC Performance Capture",
+        "Markerless Depth-Camera MoCap"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Streaming capture pipeline using helmet-mounted cameras (HMC), structured-light depth sensors (TrueDepth), or stereo rigs to solve actor facial landmarks into runtime RigLogic/FACS animation curves live in the game viewport. Bridges on-set acting directly to in-engine digital doubles.",
+      "formula_or_tool": "Unreal Live Link Face / MetaHuman Animator / Cubic Motion",
+      "tags": [
+        "facial-animation",
+        "mocap",
+        "performance-capture",
+        "metahuman"
+      ]
+    },
+    {
+      "term": "4D Photogrammetry Dynamic Facial Scans",
+      "aliases": [
+        "4D Performance Capture",
+        "Topology-Tracked Dynamic Scans"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "High-speed synchronized multi-camera photogrammetry capturing dense 3D head meshes and albedo/pore textures at 30–120 FPS, subsequently registered onto a single consistent game-ready facial topology via optical flow. Provides ground-truth training data for FACS rigs, wrinkle maps, and neural facial codecs.",
+      "formula_or_tool": "DI4D / Clear Angle / Light Stage 4D Mesh-Tracked Pipeline",
+      "tags": [
+        "photogrammetry",
+        "4d-capture",
+        "digital-humans",
+        "facial-rigging"
+      ]
+    },
+    {
+      "term": "MetaHuman Framework",
+      "aliases": [
+        "Epic MetaHuman",
+        "Digital Human Assembly Pipeline"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "End-to-end digital human authoring and runtime ecosystem integrating scan-derived head/body parametric sculpting, RigLogic DNA facial rigs, multi-LOD strand/card grooms, dual-lobe skin/eye shaders, and unified Unreal Engine performance-capture pipelines.",
+      "formula_or_tool": "Epic Games MetaHuman Creator / MetaHuman DNA Calibration",
+      "tags": [
+        "digital-humans",
+        "metahuman",
+        "unreal-engine",
+        "pipelines"
+      ]
+    },
+    {
+      "term": "Skin Dual-Lobe Specular Roughness",
+      "aliases": [
+        "Dual-Lobe Skin BRDF",
+        "Epidermal Oil-Film Specular"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Skin reflection model combining two GGX specular lobes of identical Fresnel F₀ (~0.028): a sharper lobe representing surface sebum/oil film (`roughness ≈ 0.25–0.35`) and a broader lobe representing micro-rough epidermal texture (`roughness ≈ 0.55–0.75`). Reproduces authentic soft skin sheen without plastic highlights.",
+      "formula_or_tool": "f_spec = (1 − w) · GGX(α₁) + w · GGX(α₂),  w ≈ 0.15–0.25",
+      "tags": [
+        "skin-shading",
+        "dual-lobe",
+        "brdf",
+        "digital-humans"
+      ]
+    },
+    {
+      "term": "Peach-Fuzz & Vellus Hair Sheen",
+      "aliases": [
+        "Micro-Fiber Skin Sheen",
+        "Grazing Vellus Scattering"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Backlit grazing-angle rim scattering layer simulating translucent microscopic vellus hairs (peach fuzz) across cheeks, jawline, and ears using an inverted Gaussian or Charlie-sheen micro-fiber lobe. Adds delicate golden backlighting crucial for photorealistic portraits.",
+      "formula_or_tool": "L_fuzz = k_fuzz · (1 − N·V)^p · SheenD(N·H, α_fuzz)",
+      "tags": [
+        "skin-shading",
+        "sheen",
+        "vellus-hair",
+        "digital-humans"
+      ]
+    },
+    {
+      "term": "Ear & Nose Thin-Region Translucency",
+      "aliases": [
+        "Thickness-Map Backlighting",
+        "Transmitted Skin Subsurface"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Transmission term evaluating deep red hemoglobin-filtered light passing straight through thin anatomical structures (ears, nostrils, eyelids, finger webbing) using inverted ambient-occlusion thickness maps or shadow-map depth thickness.",
+      "formula_or_tool": "L_trans = T_profile(d_thickness) · max(0, −N·L + s_wrap) · L_light",
+      "tags": [
+        "skin-shading",
+        "translucency",
+        "thickness-map",
+        "digital-humans"
+      ]
+    },
+    {
+      "term": "Pre-Integrated Skin Shading",
+      "aliases": [
+        "Curvature-LUT Skin SSS",
+        "Penner Pre-Integrated Diffusion"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Single-pass real-time skin subsurface approximation that pre-integrates a multi-Gaussian dipole diffusion profile over spheres of varying curvature into a 2D lookup table indexed by `(N·L, curvature)`. Delivers convincing warm terminator bleeding on mobile, VR, and forward renderers without screen-space blur passes.",
+      "formula_or_tool": "Eric Penner (GPU Pro 2, 2011): LUT(0.5·(N·L) + 0.5, 1 / r_curvature)",
+      "tags": [
+        "skin-shading",
+        "subsurface-scattering",
+        "lut",
+        "forward-rendering"
+      ]
+    },
+    {
+      "term": "Cavity & Micro-Occlusion Maps for Skin",
+      "aliases": [
+        "Pore Cavity Attenuation",
+        "Micro-Specular Occlusion"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Baked high-frequency skin cavity masks derived from Light Stage or photogrammetry scans that attenuate specular reflection inside deep pores, fine wrinkles, and lip creases. Prevents unrealistic glossy reflection pooling inside concave micro-geometry.",
+      "formula_or_tool": "SpecIntensity *= lerp(1.0, CavityMap(uv), k_cavity)",
+      "tags": [
+        "skin-shading",
+        "cavity-map",
+        "micro-occlusion",
+        "digital-humans"
+      ]
+    },
+    {
+      "term": "Eyelash & Eyebrow Groom Transition Cards",
+      "aliases": [
+        "Ocular Hair Cards & Strands",
+        "Eyelid-Bound Lash Rig"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Specialized fine hair cards or strand grooms bound directly to eyelid-margin mesh triangles and brow skin clusters so eyelashes follow blinking and squints without intersecting the cornea. Typically shaded with masked shadow casting onto the sclera for strong eye framing.",
+      "formula_or_tool": "Triangle-UV Surface Binding + Alpha-Hashed / Strand Eyelash Groom",
+      "tags": [
+        "eye-rendering",
+        "eyelashes",
+        "facial-rigging",
+        "hair-cards"
+      ]
+    },
+    {
+      "term": "Jaw-Driven Joint + Blendshape Hybrid Facial Rig",
+      "aliases": [
+        "Hybrid Facial Rig",
+        "Joint-Plus-Morph Face Pipeline"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Production character face architecture combining skeletal joints for rotational arcs (jaw hinge, eyelids rolling over eyeball spheres, neck, tongue) with corrective FACS blendshapes for linear skin sliding and micro-creasing. Avoids linear blendshape arc-collapse during wide mouth opening and blinking.",
+      "formula_or_tool": "v_face = Skin(v_base + Σ w_k Δv_k, M_facial_joints)",
+      "tags": [
+        "facial-rigging",
+        "hybrid-rig",
+        "blendshapes",
+        "skeletal-animation"
+      ]
+    },
+    {
+      "term": "Joint-Based Facial Rigging",
+      "aliases": [
+        "Bone-Driven Face Rig",
+        "Ribbon Facial Rig"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Purely skeletal facial animation system driving brows, cheeks, lips, and eyelids with 80–250 surface-placed joints instead of dense vertex morph targets. Offers superior memory efficiency, scalable LOD bone pruning, and seamless cross-character animation retargeting in open-world games.",
+      "formula_or_tool": "100–250 Facial Joints evaluated in standard GPU Skinning Matrix Palette",
+      "tags": [
+        "facial-rigging",
+        "skeletal-animation",
+        "optimization",
+        "lod"
+      ]
+    },
+    {
+      "term": "Facial Action Unit Weight Solver",
+      "aliases": [
+        "AU Decomposition Solver",
+        "Landmark-to-FACS Retargeting"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Constrained non-negative least-squares or neural solver that maps tracked 2D/3D facial contours and landmarks from video capture onto anatomically valid, sparse FACS Action Unit weights. Enforces mutual exclusion rules (e.g., lip funneler vs stretch) to prevent noisy double-deformations.",
+      "formula_or_tool": "min_w ‖B·w − Δx_tracked‖² + λ‖w‖₁,  s.t. 0 ≤ w ≤ 1",
+      "tags": [
+        "facial-animation",
+        "facs",
+        "mocap",
+        "optimization"
+      ]
+    },
+    {
+      "term": "Sticky Lips & Lip-Zipper Rigging",
+      "aliases": [
+        "Lip Seal Rig",
+        "Progressive Lip Zipper Constraint"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Facial rig behavior that progressively seals upper and lower lip control points together from the mouth corners inward along an adjustable zipper parameter as the jaw closes or pronounces bilabial phonemes. Prevents unnatural rigid gaping and simulates cohesive wet lip adhesion.",
+      "formula_or_tool": "z_lip(u) = smoothstep(zip_pos − w, zip_pos + w, |u − 0.5|)",
+      "tags": [
+        "facial-rigging",
+        "lip-sync",
+        "digital-humans",
+        "rigging"
+      ]
+    },
+    {
+      "term": "Eyelid Fleshy-Eye Tracking",
+      "aliases": [
+        "Saccadic Lid Follow",
+        "Automated Eyelid-Gaze Coupling"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Anatomical rigging coupling where upper and lower eyelids automatically translate and deform proportionally to eyeball pitch and yaw rotation as the cornea bulges underneath the skin. Adds critical subconscious realism whenever a character glances up, down, or sideways.",
+      "formula_or_tool": "w_lid_follow = k_pitch · θ_eye_pitch + k_yaw · θ_eye_yaw",
+      "tags": [
+        "facial-rigging",
+        "eye-rendering",
+        "digital-humans",
+        "procedural-animation"
+      ]
+    },
+    {
+      "term": "Cheek & Neck Platysma Tension Deformation",
+      "aliases": [
+        "Sternocleidomastoid & Platysma Rig",
+        "Neck Muscle Corrective Rig"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Anatomical helper joints and RBF-driven tension morphs simulating neck sternocleidomastoid tendons and platysma muscle cords pulling taut during head turns, shouting, or strain. Bridges facial rigs seamlessly into torso anatomy.",
+      "formula_or_tool": "RBF(q_head, q_neck, w_jaw) -> PlatysmaMorph + NeckWrinkleMask",
+      "tags": [
+        "facial-rigging",
+        "anatomy",
+        "correctives",
+        "digital-humans"
+      ]
+    },
+    {
+      "term": "Melanin & Hemoglobin Chromophore Skin Parameterization",
+      "aliases": [
+        "Biophysical Skin Color Model",
+        "Donner-Jensen Chromophore Model"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Physically motivated skin albedo parameterization that derives diverse skin tones and scattering spectra from continuous concentrations of epidermal melanin (`C_m`) and dermal hemoglobin (`C_h`) rather than arbitrary RGB tint sliders. Guarantees physiologically plausible hue shifts across lighting temperatures.",
+      "formula_or_tool": "Donner & Jensen (EGSR 2006): σ_a(λ) = C_m·σ_mel(λ) + C_h·σ_hem(λ) + σ_base(λ)",
+      "tags": [
+        "skin-shading",
+        "chromophores",
+        "biophysical-rendering",
+        "digital-humans"
+      ]
+    },
+    {
+      "term": "Sweat Droplet & Perspiration Flow Maps",
+      "aliases": [
+        "Dynamic Skin Wetness",
+        "Animated Sweat Shader"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Runtime shader layer combining broad wetness roughness lowering with UV-advected normal-mapped sweat bead trails sliding downward along facial gravity flow maps. Driven by stamina, heat, or combat exertion parameters.",
+      "formula_or_tool": "Roughness' = lerp(Roughness, 0.08, WetMask); N += AdvectBeads(FlowMap, t)",
+      "tags": [
+        "skin-shading",
+        "wetness",
+        "flow-maps",
+        "digital-humans"
+      ]
+    },
+    {
+      "term": "Head-to-Body Neck Seam Blending",
+      "aliases": [
+        "Character Neck Seam Welding",
+        "Normal-Locked Modular Seams"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Pipeline technique locking vertex positions, averaged boundary normals, skinning weights, and texture border colors across modular head and torso meshes so interchangeable characters exhibit zero visible shading seams at the neck collar.",
+      "formula_or_tool": "Locked Boundary Normal Transfer + Shared Neck Joint Skin Weights",
+      "tags": [
+        "digital-humans",
+        "modular-characters",
+        "normals",
+        "pipelines"
+      ]
+    },
+    {
+      "term": "Oral Cavity Ambient Occlusion Masking",
+      "aliases": [
+        "Mouth Interior Shadowing",
+        "Dynamic Jaw-Aperture AO"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Baked and jaw-opening-modulated ambient occlusion weighting applied to the tongue, inner cheeks, gums, and rear teeth so light falls off rapidly inside the mouth cavity without leaking bright indirect GI or environment specular onto rear teeth.",
+      "formula_or_tool": "AO_oral = BakedMouthAO · lerp(0.15, 1.0, JawOpenFactor)",
+      "tags": [
+        "facial-rendering",
+        "ambient-occlusion",
+        "teeth",
+        "digital-humans"
+      ]
+    },
+    {
+      "term": "Eyeball Specular Catchlight & Corneal Reflection Card",
+      "aliases": [
+        "Art-Directed Eye Catchlight",
+        "Synthetic Ocular Highlight"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Art-directable virtual specular reflection disk or localized cubemap highlight injected onto the cornea layer during dialogue cutscenes to ensure eyes remain vivid and readable even in dim or overcast environments.",
+      "formula_or_tool": "L_catchlight = GGX(N_cornea, V, L_virtual_key, α_catch) · Intensity_cinematic",
+      "tags": [
+        "eye-rendering",
+        "cinematics",
+        "lighting",
+        "digital-humans"
+      ]
+    },
+    {
+      "term": "Facial Rig LOD & Joint-Pruning Hierarchy",
+      "aliases": [
+        "Scalable Face LODs",
+        "Progressive Facial Complexity"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Multi-tier facial optimization strategy that strips corrective blendshapes, micro-wrinkle masks, tear-line meshes, and secondary facial joints across distance LODs (e.g., 800+ joints/shapes at LOD0 down to 15 basic jaw/brow joints at LOD3). Preserves frame budget in crowd dialogues.",
+      "formula_or_tool": "MetaHuman LOD0 (Full RigLogic + Strands) -> LOD3 (Reduced Joints, No Morphs)",
+      "tags": [
+        "facial-rigging",
+        "lod",
+        "optimization",
+        "metahuman"
+      ]
+    },
+    {
+      "term": "Neural Facial Rig Compression",
+      "aliases": [
+        "PCA Blendshape Basis",
+        "Autoencoder Facial Deformation"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Compressing hundreds of sparse or dense facial blendshapes and 4D scan frames into an orthogonal Principal Component Analysis (PCA) basis or compact neural decoder evaluated in vertex/compute shaders. Cuts facial rig memory while preserving nonlinear skin folding.",
+      "formula_or_tool": "Δv ≈ Σ_{k=1..M} z_k · U_k (Truncated SVD / PCA Basis, M ≪ K)",
+      "tags": [
+        "facial-rigging",
+        "compression",
+        "pca",
+        "neural-animation"
+      ]
+    },
+    {
+      "term": "Character Makeup, Tattoo & Scar Layered Blending",
+      "aliases": [
+        "Runtime Character Customization Layers",
+        "Multi-Layer Skin Compositor"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Non-destructive shader or bake-on-equip compositing stack that blends lipstick, eyeshadow, grime, tattoos, and raised/indented scar normal maps over base skin albedo, roughness, and subsurface scattering masks for player character creators.",
+      "formula_or_tool": "Albedo/Roughness/Normal Composite Stack with Subsurface Mask Override",
+      "tags": [
+        "skin-shading",
+        "character-customization",
+        "decals",
+        "digital-humans"
+      ]
+    },
+    {
+      "term": "MetaHuman Animator Expression Solving",
+      "aliases": [
+        "Per-Frame Mesh-Tracked Facial Solve",
+        "Identity-Calibrated Capture"
+      ],
+      "subcategory": "Facial Rigging, Skin, Eyes & Digital Humans",
+      "definition": "Performance-capture solving workflow that builds an actor-specific neutral and extreme-expression calibration profile to solve raw monocular or stereo video into high-fidelity RigLogic curves—including subtle tongue motion and asymmetric eye squints—transferable to any MetaHuman identity.",
+      "formula_or_tool": "Unreal Engine MetaHuman Animator (Mesh-to-MetaHuman + Depth Solver)",
+      "tags": [
+        "facial-animation",
+        "metahuman",
+        "performance-capture",
+        "riglogic"
+      ]
+    },
+    {
+      "term": "Alpha-Tested Hair Cards",
+      "aliases": [
+        "Hair Polystrips",
+        "Clipped Hair Cards",
+        "Polygon Hair Strips"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Layered low-to-medium-polygon ribbons mapped with pre-baked strand opacity, depth, ID, and root-to-tip textures rendered via alpha testing or dithered alpha-to-coverage. Remains the workhorse hair representation for mid-range hardware, stylized characters, and mid-distance LODs.",
+      "formula_or_tool": "clip(OpacityMap(uv) − (Threshold + DitherOffset))",
+      "tags": [
+        "hair-rendering",
+        "hair-cards",
+        "alpha-testing",
+        "characters"
+      ]
+    },
+    {
+      "term": "Anisotropic Flow-Mapped Hair Cards",
+      "aliases": [
+        "Hair Direction Maps",
+        "Comb-Tangent Hair Cards"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Hair card shading workflow storing per-texel 2D tangent comb-direction vectors in a flow map so anisotropic highlights follow individual painted strand curves rather than coarse polygon UV axes. Essential for natural braided, wavy, and swept hair cards.",
+      "formula_or_tool": "T_strand = normalize(T · flow.x + B · flow.y)",
+      "tags": [
+        "hair-rendering",
+        "flow-maps",
+        "anisotropy",
+        "hair-cards"
+      ]
+    },
+    {
+      "term": "Strand-Based Hair & Groom Assets",
+      "aliases": [
+        "Per-Curve Real-Time Hair",
+        "Groom Strands",
+        "Alembic Hair Groom"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Direct real-time rendering and simulation of tens to hundreds of thousands of individual 3D hair curves imported from DCC groom tools (XGen, Ornatrix, Yeti, Houdini). Delivers lifelike silhouette breakup, per-strand flyaways, and physically accurate light transmission across the hairstyle.",
+      "formula_or_tool": "Unreal Engine Groom System (.abc GroomAsset) / Frostbite Strand Hair / TressFX",
+      "tags": [
+        "hair-rendering",
+        "strand-hair",
+        "groom",
+        "digital-humans"
+      ]
+    },
+    {
+      "term": "Guide-Curve Interpolation",
+      "aliases": [
+        "Simulation-to-Render Strand Skinning",
+        "Barycentric Strand Interpolation"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Hair deformation architecture where physics simulation runs on a sparse subset of 2–5% guide strands, and dense render strands are interpolated each frame on the GPU using barycentric or radial weights from their nearest guide curves. Scales strand rendering to 100k+ curves at real-time budgets.",
+      "formula_or_tool": "p_render(s) = Σ_{k=1..3} w_k · (p_guide,k(s) + R_k(s) · Δ_rest,k(s))",
+      "tags": [
+        "hair-rendering",
+        "hair-simulation",
+        "gpu-compute",
+        "interpolation"
+      ]
+    },
+    {
+      "term": "Hair Clumping, Frizz & Stray Modifiers",
+      "aliases": [
+        "Procedural Groom Deformers",
+        "Strand Breakup Modifiers"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Procedural curve-shaping operators that pull interpolated render strands toward local clump centers, inject high-frequency sinusoidal/Perlin frizz noise, and detach random stray flyaways. Breaks up uniform tube-like strand bundles for natural organic volume.",
+      "formula_or_tool": "p'_strand(s) = lerp(p_strand, p_clump, c(s)) + A_frizz(s) · Noise3D(s, id)",
+      "tags": [
+        "hair-rendering",
+        "groom",
+        "procedural-hair",
+        "strand-hair"
+      ]
+    },
+    {
+      "term": "Marschner Hair Scattering Model",
+      "aliases": [
+        "Marschner BCSDF",
+        "R / TT / TRT Hair Lobes"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Physically based cylindrical fiber scattering model decomposing light interaction with hair into three distinct paths: primary cuticle reflection (`R`), direct transmission through the fiber (`TT`), and internal reflection-transmission (`TRT`) responsible for colored secondary highlights and caustic glints.",
+      "formula_or_tool": "Marschner et al. (SIGGRAPH 2003): S = M_R·N_R + M_TT·N_TT + M_TRT·N_TRT",
+      "tags": [
+        "hair-rendering",
+        "bcsdf",
+        "marschner",
+        "pbr"
+      ]
+    },
+    {
+      "term": "Chiang Physically Based Hair BSDF",
+      "aliases": [
+        "Chiang Hair Model",
+        "Energy-Conserving Hair BCSDF"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Art-directable, energy-conserving improvement on Marschner hair shading introduced by Disney that replaces discrete azimuthal caustics with analytic logistic distributions and parameterizes fiber absorption directly from perceptual diffuse hair color and roughness. Widely adopted in Unreal Engine and offline path tracers.",
+      "formula_or_tool": "Chiang et al. (EGSR 2016): σ_a = (ln(C) / (5.969 − 0.215β + 2.532β² − 10.73β³ + 5.574β⁴ + 0.245β⁵))²",
+      "tags": [
+        "hair-rendering",
+        "bcsdf",
+        "chiang",
+        "pbr"
+      ]
+    },
+    {
+      "term": "Dual-Scattering Hair Approximation",
+      "aliases": [
+        "Zinke Dual Scattering",
+        "Multiple-Scattering Hair Approximation"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Real-time approximation for multiple light bounces inside dense hair volumes (critical for bright blonde, ginger, or white hair) that separates illumination into global forward transmittance through the volume and local back-scattering within neighboring strands.",
+      "formula_or_tool": "Zinke et al. (SIGGRAPH 2008): f_scatter = f_direct + f_global · f_local",
+      "tags": [
+        "hair-rendering",
+        "multiple-scattering",
+        "bcsdf",
+        "real-time-hair"
+      ]
+    },
+    {
+      "term": "Kajiya-Kay Shifted Specular Highlight",
+      "aliases": [
+        "Kajiya-Kay Hair Shading",
+        "Scheuermann Dual-Shift Hair"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Classic empirical strand shading model computing diffuse and anisotropic specular highlights from the hair tangent vector `T` rather than surface normal, extended by Scheuermann with tangent-shifted primary and colored secondary specular bands driven by a shift texture.",
+      "formula_or_tool": "T' = normalize(T + shift · N);  I_spec = pow(sqrt(1 − (T'·H)²), p)",
+      "tags": [
+        "hair-rendering",
+        "kajiya-kay",
+        "anisotropy",
+        "hair-cards"
+      ]
+    },
+    {
+      "term": "Deep Opacity Maps",
+      "aliases": [
+        "DOM",
+        "Layered Hair Opacity Shadow Maps"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Hair self-shadowing algorithm that first renders a standard closest-depth map from the light, then partitions depth behind the frontmost hair surface into four RGBA opacity accumulation layers in a single additive pass. Delivers smooth volumetric hair shadows without full per-pixel linked-list sorting.",
+      "formula_or_tool": "Yuksel & Keyser (I3D 2008): DepthMap + 4-slice RGBA Opacity Accumulation",
+      "tags": [
+        "hair-rendering",
+        "self-shadowing",
+        "deep-opacity",
+        "shadows"
+      ]
+    },
+    {
+      "term": "Deep Shadow Maps for Hair",
+      "aliases": [
+        "DSM Hair Transmittance",
+        "Fourier Opacity Mapping"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Shadow representation storing a compressed per-texel visibility/transmittance curve `T(z)` along each light ray (often via piecewise-linear slabs or Fourier/exponential opacity expansions) to evaluate smooth translucent shadowing across semi-opaque hair bundles.",
+      "formula_or_tool": "Lokovic & Veach (SIGGRAPH 2000): T(z) = exp(−∫_{z₀}^{z} σ_t(s) ds)",
+      "tags": [
+        "hair-rendering",
+        "self-shadowing",
+        "deep-shadows",
+        "transmittance"
+      ]
+    },
+    {
+      "term": "Hair Voxel Self-Shadowing",
+      "aliases": [
+        "3D Hair Density Grid Shadowing",
+        "Voxelized Hair Transmittance"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Modern strand-hair shadowing method (used in Unreal Engine 5) that injects hair strand segments into a tight character-local 3D virtual voxel density grid and ray-marches short transmittance rays toward lights and environment probes. Supports arbitrary dynamic lights, area lights, and indirect GI self-occlusion.",
+      "formula_or_tool": "Unreal Engine HairStrands Voxelization: T = exp(−σ · Σ DensityVoxel(p_i) Δs)",
+      "tags": [
+        "hair-rendering",
+        "self-shadowing",
+        "voxels",
+        "unreal-engine"
+      ]
+    },
+    {
+      "term": "Hair MSAA & Coverage-Based Anti-Aliasing",
+      "aliases": [
+        "Sub-Pixel Hair MSAA",
+        "Analytical Strand Coverage"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Anti-aliasing strategies for sub-pixel-thin hair geometry combining 4×/8× MSAA sample coverage masks or analytical distance-to-ribbon coverage attenuation so strands remain silky smooth without severe temporal shimmering or disappearing into aliasing gaps.",
+      "formula_or_tool": "α_cov = clamp(w_screen_px, 0, 1);  w_clamped = max(w_strand, 1px)",
+      "tags": [
+        "hair-rendering",
+        "anti-aliasing",
+        "msaa",
+        "strand-hair"
+      ]
+    },
+    {
+      "term": "Visibility-Buffer Strand Rasterization",
+      "aliases": [
+        "Compute Hair Visibility Buffer",
+        "Sub-Pixel Hair PPLL / Visibility"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Deferred strand rendering pipeline that rasterizes hair ribbons (via hardware MSAA or software 64-bit atomic compute rasterization) into a compact visibility buffer storing primitive/strand ID, depth, and coverage, deferring expensive Chiang/Dual-Scattering BSDF evaluation strictly to visible samples.",
+      "formula_or_tool": "Unreal Engine 5 HairStrands Visibility Buffer (Packed Node List / Compaction)",
+      "tags": [
+        "hair-rendering",
+        "visibility-buffer",
+        "strand-hair",
+        "deferred-shading"
+      ]
+    },
+    {
+      "term": "Tessellated Hair Ribbons",
+      "aliases": [
+        "Dynamic Curve Subdivision",
+        "GPU Hair Tessellation"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Adaptive subdivision of sparse hair spline control points on the GPU (via compute shaders, mesh shaders, or hardware tessellation) into smooth Catmull-Rom or B-spline segments proportional to camera distance and curvature. Keeps memory and physics budgets low while eliminating faceted bends up close.",
+      "formula_or_tool": "Segments = clamp(ceil(ScreenArcLen / TargetPxPerSeg), 2, MaxSubdiv)",
+      "tags": [
+        "hair-rendering",
+        "tessellation",
+        "splines",
+        "strand-hair"
+      ]
+    },
+    {
+      "term": "Camera-Facing Ribbon Expansion",
+      "aliases": [
+        "Billboarded Hair Quads",
+        "View-Aligned Strand Extrusion"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Vertex or compute shader step that expands 1D hair polyline control points into 2D triangle-strip ribbons oriented perpendicular to both the strand tangent `T` and the camera view vector `V`. Maximizes perceived volume using minimal geometry while enforcing a minimum pixel width to avoid aliasing.",
+      "formula_or_tool": "Side = normalize(cross(T_strand, V_cam));  v_± = p ± 0.5 · w · Side",
+      "tags": [
+        "hair-rendering",
+        "strand-hair",
+        "billboarding",
+        "vertex-shader"
+      ]
+    },
+    {
+      "term": "Hair Root-to-Tip UV & Melanin Parameterization",
+      "aliases": [
+        "Biophysical Hair Dye",
+        "Eumelanin & Pheomelanin Hair Shading"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Physically based hair coloration driven by biological eumelanin (brown/black) and pheomelanin (red/blonde) concentrations combined with a normalized `[0, 1]` root-to-tip coordinate for natural root darkening, sun-bleached tips, and aging gray/white strand mixtures.",
+      "formula_or_tool": "σ_a = C_eu · (0.419, 0.697, 1.37) + C_pheo · (0.187, 0.4, 1.05)",
+      "tags": [
+        "hair-rendering",
+        "melanin",
+        "pbr",
+        "digital-humans"
+      ]
+    },
+    {
+      "term": "Hair Scalp Cap & Transition Fuzz Blending",
+      "aliases": [
+        "Hairline Scalp Blending",
+        "Baby-Hair Transition Cap"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Tightly fitted underlying scalp mesh painted with matching root density, ambient occlusion darkening, and fine baby-hair transition cards along the forehead hairline and temples. Prevents harsh bald gaps from showing through parted hair cards or lower-LOD grooms.",
+      "formula_or_tool": "Scalp Cap AO Mask + Hairline Alpha-Blended Transition Strip",
+      "tags": [
+        "hair-rendering",
+        "hair-cards",
+        "digital-humans",
+        "groom"
+      ]
+    },
+    {
+      "term": "Hair LOD Switching",
+      "aliases": [
+        "Strands-to-Cards-to-Helmet Fallback",
+        "Progressive Groom LOD"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Multi-representation hair LOD system that progressively reduces strand count while thickening surviving strands to preserve total screen coverage, then transitions seamlessly to baked alpha-tested hair cards at mid-distance and solid sculpted helmet meshes at far distances.",
+      "formula_or_tool": "LOD0 (100% Strands) -> LOD1 (25% Strands, 2× Width) -> LOD2 (Cards) -> LOD3 (Mesh)",
+      "tags": [
+        "hair-rendering",
+        "lod",
+        "optimization",
+        "strand-hair"
+      ]
+    },
+    {
+      "term": "Shell-and-Fin Fur Rendering",
+      "aliases": [
+        "Layered Fur Shells",
+        "Multi-Shell Fur Shader"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Classic real-time fur rendering method that extrudes multiple concentric offset copies (typically 8–32 shells) of a creature's skin mesh outward along surface normals, progressively clipping each layer with a 3D strand noise texture and darkening lower shells for self-shadowing.",
+      "formula_or_tool": "v_shell(k) = v_base + (k / N_shells) · L_fur · (N + GravityBend · (k/N)²)",
+      "tags": [
+        "fur-rendering",
+        "shells-and-fins",
+        "creatures",
+        "real-time-fur"
+      ]
+    },
+    {
+      "term": "Volumetric Fur Fin Extrusion",
+      "aliases": [
+        "Silhouette Fur Fins",
+        "Grazing-Angle Fur Quads"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Companion technique to fur shells that extrudes textured transparent quad fins along silhouette-facing mesh edges (`|N·V| < τ`) to hide the visible pancake-like stepping gaps between parallel shells at grazing viewing angles.",
+      "formula_or_tool": "Emit Fin Quad where |N_edge · V| < threshold, opacity ∝ (1 − |N·V|)",
+      "tags": [
+        "fur-rendering",
+        "shells-and-fins",
+        "silhouettes",
+        "creatures"
+      ]
+    },
+    {
+      "term": "Fur Comb Maps & Length/Direction Vector Fields",
+      "aliases": [
+        "Tangent-Space Fur Groom Maps",
+        "Painted Fur Flow Maps"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Texture maps painted onto creature UVs encoding fur growth length, local tangent-space comb direction, density clumps, and stiffness for driving shell offset curvature, anisotropic shading, and interactive wind or water parting.",
+      "formula_or_tool": "Dir_fur = T · (2·Comb.r − 1) + B · (2·Comb.g − 1) + N · Comb.b",
+      "tags": [
+        "fur-rendering",
+        "flow-maps",
+        "groom",
+        "creatures"
+      ]
+    },
+    {
+      "term": "Instanced Feather Cards & Barbule Anisotropy",
+      "aliases": [
+        "Plumage Card Instancing",
+        "Anisotropic Feather Shading"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Avian rendering pipeline instancing overlapping vane-shaped feather cards across wing and body surface guides, shaded with split left/right barbule normal/tangent maps that produce characteristic V-shaped anisotropic sheen and structural iridescence.",
+      "formula_or_tool": "T_barbule = sign(u − 0.5) · R_vane(±θ_barb) · T_rachis",
+      "tags": [
+        "feathers",
+        "anisotropy",
+        "creatures",
+        "instancing"
+      ]
+    },
+    {
+      "term": "Procedural Feather Rachis & Plumage Layering",
+      "aliases": [
+        "Articulated Wing Plumage",
+        "Hierarchical Feather Rig"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Rigging and shader system aligning primary, secondary, and covert feather rows along curved wing splines so overlapping feathers fan smoothly apart during wing extension and fold cleanly without interpenetration.",
+      "formula_or_tool": "Spline-Distributed Wing Feather Aim + Layer-Order Z-Offset",
+      "tags": [
+        "feathers",
+        "rigging",
+        "creatures",
+        "procedural-animation"
+      ]
+    },
+    {
+      "term": "Hair XPBD Strand Simulation",
+      "aliases": [
+        "Cosserat Rod Hair Physics",
+        "XPBD Curve Solver"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Extended Position-Based Dynamics solver tailored for hair strands using distance constraints paired with Cosserat-rod bend-twist quaternion constraints to preserve curl helicity and springy bounce without length stretching under rapid character head motion.",
+      "formula_or_tool": "Niagara Hair XPBD / Cosserat Rod Constraints (Kugelstadt & Schömer, SCA 2016)",
+      "tags": [
+        "hair-simulation",
+        "xpbd",
+        "cosserat-rods",
+        "physics"
+      ]
+    },
+    {
+      "term": "Verlet Chain Hair Simulation",
+      "aliases": [
+        "GPU Verlet Strand Physics",
+        "TressFX Strand Solver"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Fast GPU compute hair simulation integrating strand particle positions via Verlet stepping followed by iterative length constraints, local/global shape-matching stiffness, and head-capsule collision projection. Popularized by AMD TressFX for real-time action games.",
+      "formula_or_tool": "x_{t+1} = x_t + (1 − d)(x_t − x_{t-1}) + a·Δt² + k_local(x_rest − x_t)",
+      "tags": [
+        "hair-simulation",
+        "verlet",
+        "gpu-compute",
+        "tressfx"
+      ]
+    },
+    {
+      "term": "Collision Capsules & SDF Head Colliders for Hair",
+      "aliases": [
+        "Hair Body Collision Volumes",
+        "Head SDF Penetration Resolution"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Lightweight proxy geometry—combining tapered capsules for shoulders/neck with a rigid-attached 3D Signed Distance Field around the head and face—used to push simulated hair particles outward and prevent strands from clipping through cheeks, ears, or armor.",
+      "formula_or_tool": "if (SDF_head(p) < r) p += (r − SDF_head(p)) · ∇SDF_head(p)",
+      "tags": [
+        "hair-simulation",
+        "collision",
+        "sdf",
+        "capsules"
+      ]
+    },
+    {
+      "term": "Follow-the-Leader Hair Constraints",
+      "aliases": [
+        "FTL Hair Solver",
+        "Unidirectional Strand Projection"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Single-pass root-to-tip distance constraint projection for hair chains that enforces exact inextensibility without requiring dozens of Gauss-Seidel iterations, applying a damped velocity correction term to prevent artificial root stiffness.",
+      "formula_or_tool": "Müller et al. (VRIPHYS 2012): p_{i+1} = p_i + L_i · normalize(p_{i+1} − p_i)",
+      "tags": [
+        "hair-simulation",
+        "constraints",
+        "physics",
+        "optimization"
+      ]
+    },
+    {
+      "term": "Hair Strands Velocity & Motion Vector Generation",
+      "aliases": [
+        "Per-Strand Velocity Buffer",
+        "Anti-Ghosting Hair Motion Vectors"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Writing exact current-minus-previous screen-space displacement vectors per hair strand vertex into the engine velocity buffer so temporal anti-aliasing (TAA/TSR/DLSS) tracks fast-moving simulated strands accurately without smearing or ghosting trails.",
+      "formula_or_tool": "v_screen = NDC(p_curr) − NDC(p_prev) written into Hair Velocity Pass",
+      "tags": [
+        "hair-rendering",
+        "motion-vectors",
+        "taa",
+        "strand-hair"
+      ]
+    },
+    {
+      "term": "Hair Cuticle Tilt Angle",
+      "aliases": [
+        "Longitudinal Highlight Shift",
+        "Hair Scale Tilt Parameter"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Microscopic overlap angle (`α ≈ 2°–5°`) of outer hair cuticle scales pointing from root toward tip, which shifts the primary `R` specular highlight toward the root and the secondary `TRT` highlight toward the tip in Marschner and Chiang shading models.",
+      "formula_or_tool": "θ_h,R = θ_h − α,  θ_h,TT = θ_h + α/2,  θ_h,TRT = θ_h + 3α/2",
+      "tags": [
+        "hair-rendering",
+        "bcsdf",
+        "marschner",
+        "micro-geometry"
+      ]
+    },
+    {
+      "term": "Hair Azimuthal Roughness & Glint Scattering",
+      "aliases": [
+        "Cross-Sectional Hair Roughness",
+        "Azimuthal Glint Control"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Independent azimuthal roughness parameter (`β_N`) controlling how widely light scatters around a fiber's circular or elliptical cross-section, governing the sharpness of secondary `TRT` colored glints and backlit halo glow.",
+      "formula_or_tool": "Chiang (2016) Azimuthal Logistic Scale s(β_N) = √(π/8)·(0.265β_N + 1.194β_N² + ...)",
+      "tags": [
+        "hair-rendering",
+        "bcsdf",
+        "chiang",
+        "glints"
+      ]
+    },
+    {
+      "term": "Hair Card Depth Pre-Pass & Dithered Transparency Sorting",
+      "aliases": [
+        "Two-Pass Hair Card Rendering",
+        "Alpha-Clip + Alpha-Blend Hair"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Classic hair-card sorting mitigation that writes hard opaque core pixels to the depth buffer in an initial alpha-tested pass, then renders soft feathered card edges in a depth-tested, depth-write-disabled alpha-blended pass (or stochastic TAA dither pass) to avoid back-to-front sorting pops.",
+      "formula_or_tool": "Pass 1: AlphaTest(α > 0.7) ZWrite=On; Pass 2: AlphaBlend ZWrite=Off",
+      "tags": [
+        "hair-rendering",
+        "hair-cards",
+        "transparency",
+        "depth-sorting"
+      ]
+    },
+    {
+      "term": "Per-Strand ID & Randomization Map",
+      "aliases": [
+        "Hair Breakup Mask",
+        "Strand Variation Texture"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Grayscale texture or per-curve attribute assigning a random scalar seed to every individual strand or clump to vary melanin tint, roughness, highlight shift, and gray-hair percentage across the groom.",
+      "formula_or_tool": "Melanin_strand = Melanin_base + (Hash(StrandID) − 0.5) · Variance",
+      "tags": [
+        "hair-rendering",
+        "variation",
+        "groom",
+        "hair-cards"
+      ]
+    },
+    {
+      "term": "Braid, Dreadlock & Tube-Mesh Groom Representation",
+      "aliases": [
+        "Thick-Strand Tube Hair",
+        "Braided Geo + Flyaway Strands"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Hybrid hair authoring approach combining sculpted or spline-extruded tube geometry for dense braids, locs, and coils with a lightweight overlay of loose simulated flyaway strands. Avoids the prohibitive curve count needed to simulate tightly braided geometry purely as individual hairs.",
+      "formula_or_tool": "Baked Normal-Mapped Braid Tubes + Sparse Flyaway Groom Strands",
+      "tags": [
+        "hair-rendering",
+        "groom",
+        "characters",
+        "optimization"
+      ]
+    },
+    {
+      "term": "Groom Binding Asset",
+      "aliases": [
+        "Skeletal Mesh Groom Transfer",
+        "Root Triangle UV Binding"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Precomputed binding table mapping every hair strand root onto its closest triangle and barycentric coordinates on a rigged character's head mesh (supporting both skinning and facial morph targets). Allows one hairstyle groom to attach dynamically onto multiple differently shaped character heads.",
+      "formula_or_tool": "Unreal Engine GroomBindingAsset (RBF Head Morph + Triangle Root Projection)",
+      "tags": [
+        "hair-rendering",
+        "groom",
+        "rigging",
+        "unreal-engine"
+      ]
+    },
+    {
+      "term": "Wet Hair Clumping & Specular Darkening Shader",
+      "aliases": [
+        "Rain/Water Hair Response",
+        "Wet-Fiber Clump Cohesion"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Dynamic hair state driven by wetness parameters that increases strand clump attraction via capillary surface tension, darkens diffuse/multiple-scattering albedo due to internal reflection trapping, and tightens primary specular roughness.",
+      "formula_or_tool": "ClumpWeight += 0.6·Wet;  Albedo *= lerp(1, 0.45, Wet);  Roughness *= lerp(1, 0.4, Wet)",
+      "tags": [
+        "hair-rendering",
+        "wetness",
+        "groom",
+        "shaders"
+      ]
+    },
+    {
+      "term": "Hair Pixel-Projected Coverage Attenuation",
+      "aliases": [
+        "Sub-Pixel Strand Thickening",
+        "Energy-Conserving Thin Hair AA"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Screen-space strand rendering rule that clamps ribbon width to at least one full pixel to prevent sub-pixel rasterization dropouts while scaling fragment opacity proportionally by `actual_width / clamped_width` to preserve exact visual thickness and energy.",
+      "formula_or_tool": "w_render = max(w_proj, w_1px);  α_final = α_base · (w_proj / w_render)",
+      "tags": [
+        "hair-rendering",
+        "anti-aliasing",
+        "strand-hair",
+        "rasterization"
+      ]
+    },
+    {
+      "term": "GPU Hair Strand Frustum & Cluster Culling",
+      "aliases": [
+        "Curve-Cluster GPU Culling",
+        "Indirect Strand Draw Culling"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Compute culling pass grouping hair curve segments into compact spatial clusters (e.g., 64-segment bounds) and rejecting off-screen, back-head-occluded, or sub-threshold clusters before indirect rasterization dispatch.",
+      "formula_or_tool": "Compute Cluster Cull (Frustum + Hi-Z) -> ExecuteIndirect / DrawIndirect",
+      "tags": [
+        "hair-rendering",
+        "gpu-culling",
+        "strand-hair",
+        "optimization"
+      ]
+    },
+    {
+      "term": "Real-Time Beard & Facial Hair Groom Integration",
+      "aliases": [
+        "Facial Morph-Deformed Beard Groom",
+        "FACS-Bound Facial Hair"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Binding dense short beard, mustache, and stubble grooms onto high-deformation lower-face triangles driven by RigLogic jaw and lip FACS shapes so follicles track smiling, speech, and cheek puffing without detaching or clipping into lips.",
+      "formula_or_tool": "Skinned + Morph-Target Triangle Deformation -> Strand Root Frame Update",
+      "tags": [
+        "hair-rendering",
+        "facial-rigging",
+        "groom",
+        "digital-humans"
+      ]
+    },
+    {
+      "term": "Animal Coat Multi-Layer Undercoat & Guard-Hair Shading",
+      "aliases": [
+        "Dual-Layer Creature Fur",
+        "Guard Hair + Downy Undercoat"
+      ],
+      "subcategory": "Hair, Fur & Feathers",
+      "definition": "Biologically accurate animal fur rendering separating a dense, matte, high-multiple-scattering woolly undercoat from longer, coarser, glossy guard hairs with distinct tip color banding (agouti patterns). Crucial for photorealistic wolves, bears, and big cats.",
+      "formula_or_tool": "Two-Population Groom: Undercoat(high β, soft clump) + GuardHair(low β, specular)",
+      "tags": [
+        "fur-rendering",
+        "creatures",
+        "groom",
+        "bcsdf"
+      ]
+    },
+    {
+      "term": "Verlet Integration",
+      "aliases": [
+        "Position-Verlet Stepping",
+        "Symplectic Verlet Integrator"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Time-integration scheme that computes next particle positions directly from current and previous positions (`x_t`, `x_{t-1}`) and acceleration without storing explicit velocities. Offers superior energy stability and trivial direct position projection for real-time cloth, ropes, and hair.",
+      "formula_or_tool": "x_{t+1} = 2x_t − x_{t-1} + a_t · Δt²",
+      "tags": [
+        "physics-simulation",
+        "verlet",
+        "cloth",
+        "integration"
+      ]
+    },
+    {
+      "term": "Position-Based Dynamics",
+      "aliases": [
+        "PBD",
+        "Constraint-Projection Physics"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Unconditionally stable simulation framework that predicts unconstrained particle positions, iteratively projects them directly onto geometric constraint manifolds (distance, bending, volume, collision), and derives updated velocities from the corrected displacements. Dominates real-time game cloth and soft-body engines.",
+      "formula_or_tool": "Müller et al. (VRIPHYS 2007): Δx_i = −(w_i / Σ w_j‖∇C_j‖²) · C(x) · ∇C_i",
+      "tags": [
+        "physics-simulation",
+        "pbd",
+        "cloth",
+        "constraints"
+      ]
+    },
+    {
+      "term": "Extended Position-Based Dynamics",
+      "aliases": [
+        "XPBD",
+        "Compliant Position-Based Dynamics"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Physically grounded extension of PBD introducing an inverse-stiffness compliance parameter `α̃ = α / Δt²` and Lagrange multiplier accumulation so material elasticity becomes completely independent of solver iteration count and timestep size. Industry standard in Unreal Chaos Cloth and NVIDIA PhysX/FleX.",
+      "formula_or_tool": "Macklin, Müller & Chentanez (MIG 2016): Δλ = (−C − α̃λ) / (∇C M⁻¹ ∇Cᵀ + α̃)",
+      "tags": [
+        "physics-simulation",
+        "xpbd",
+        "cloth",
+        "soft-bodies"
+      ]
+    },
+    {
+      "term": "Mass-Spring-Damper Cloth",
+      "aliases": [
+        "Spring-Mesh Cloth",
+        "Force-Based Cloth Model"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Classical cloth model connecting mesh vertices with structural (edge), shear (diagonal), and flexion (2-hop) Hookean springs plus velocity dampers integrated via semi-implicit Euler or implicit backward Euler solvers. Simple to implement, though stiff fabrics require implicit integration or tiny substeps to avoid explosion.",
+      "formula_or_tool": "F_ij = −k_s(‖x_ij‖ − L₀)x̂_ij − k_d(v_ij · x̂_ij)x̂_ij",
+      "tags": [
+        "cloth",
+        "mass-spring",
+        "physics-simulation",
+        "integration"
+      ]
+    },
+    {
+      "term": "Cloth Bending Constraints",
+      "aliases": [
+        "Dihedral Angle Bending",
+        "Isometric Bending Constraint"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Constraint acting across adjacent cloth triangles sharing an edge to resist folding by penalizing deviations from the rest dihedral angle `φ₀` (or via precomputed quadratic isometric bending matrices). Governs the characteristic drape stiffness distinguishing silk, denim, and stiff leather.",
+      "formula_or_tool": "C_bend = arccos(n₁ · n₂) − φ₀",
+      "tags": [
+        "cloth",
+        "xpbd",
+        "bending-constraints",
+        "physics-simulation"
+      ]
+    },
+    {
+      "term": "Cloth Stretch & Shear Stiffness",
+      "aliases": [
+        "Warp/Weft Anisotropic Elasticity",
+        "In-Plane Membrane Constraints"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "In-plane triangular or edge constraints modeling fabric resistance to elongation along orthogonal warp and weft thread directions as well as diagonal bias shear. Separate warp/weft/bias compliance parameters in XPBD reproduce authentic woven garment tailoring behavior.",
+      "formula_or_tool": "Green-Lagrange Strain Tensor E = ½(FᵀF − I) with anisotropic (k_warp, k_weft, k_shear)",
+      "tags": [
+        "cloth",
+        "xpbd",
+        "anisotropy",
+        "garments"
+      ]
+    },
+    {
+      "term": "Cloth Aerodynamic Drag & Lift Forces",
+      "aliases": [
+        "Triangle Wind Flux Model",
+        "Cloth Air Resistance"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Per-triangle aerodynamic force calculation decomposing relative air velocity `v_rel = v_wind − v_tri` into normal drag (pushing cloth perpendicular to its surface) and tangential lift/flutter forces. Produces realistic billowing capes, flags, and wind-whipped coats.",
+      "formula_or_tool": "F_aero = ½ρ A [c_drag (v_rel·n)‖v_rel‖ n + c_lift (v_rel − (v_rel·n)n)]",
+      "tags": [
+        "cloth",
+        "aerodynamics",
+        "wind",
+        "physics-simulation"
+      ]
+    },
+    {
+      "term": "Cloth Self-Collision",
+      "aliases": [
+        "Triangle-Vertex Cloth Self-Intersection",
+        "Spatial-Hash Cloth Contact"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Detection and repulsive projection preventing folds of a garment from passing through themselves using spatial hashing or dynamic BVHs over cloth particles and triangles. Essential for multi-pleat skirts, loose robes, and layered coats despite higher solver cost.",
+      "formula_or_tool": "Spatial Hash Broadphase + Point-Triangle Thickness Constraint C = (p − q)·n − h ≥ 0",
+      "tags": [
+        "cloth",
+        "self-collision",
+        "spatial-hashing",
+        "physics-simulation"
+      ]
+    },
+    {
+      "term": "Capsule & Tapered-Capsule Body Colliders",
+      "aliases": [
+        "Sphyl & Tapered Capsule Proxies",
+        "Character Cloth Physics Asset"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Analytical proxy primitives (spheres, capsules, tapered capsules, and convex hulls) bound to character skeleton bones to resolve cloth and hair collisions in microseconds via closed-form closest-point-on-segment math rather than expensive triangle-mesh queries.",
+      "formula_or_tool": "d = ‖p − ClosestPointOnSegment(a, b)‖ − lerp(r_a, r_b, t)",
+      "tags": [
+        "cloth",
+        "collision",
+        "capsules",
+        "physics-assets"
+      ]
+    },
+    {
+      "term": "Cloth Backstop & Max-Distance Paint Maps",
+      "aliases": [
+        "Kinematic Cloth Envelope",
+        "Painted Cloth Constraint Masks"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Per-vertex authored scalar weight maps constraining how far each simulated cloth vertex may travel from its skinned animation position (`MaxDistance`) and defining a spherical exclusion offset behind the skin (`Backstop`) to guarantee zero body-mesh poke-through during extreme poses.",
+      "formula_or_tool": "‖x_sim − x_anim‖ ≤ MaxDist(v);  (x_sim − (x_anim − d_back·N)) · N ≥ r_back",
+      "tags": [
+        "cloth",
+        "constraints",
+        "skinning",
+        "authoring"
+      ]
+    },
+    {
+      "term": "Anim-Drive Cloth Blending",
+      "aliases": [
+        "Animated Goal Stiffness",
+        "Kinematic-to-Simulated Cloth Blend"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Per-vertex spring stiffness and damping parameters pulling simulated cloth vertices gently toward their artist-animated skinned target poses. Allows directors to retain clean authored silhouette timing during high-speed combat while preserving lively secondary cloth ripple.",
+      "formula_or_tool": "x_sim += k_animDrive · (x_skinned − x_sim) under XPBD tether compliance",
+      "tags": [
+        "cloth",
+        "anim-drive",
+        "blending",
+        "chaos-cloth"
+      ]
+    },
+    {
+      "term": "Chaos Cloth Simulation",
+      "aliases": [
+        "Panel-Based Cloth Solver",
+        "Unreal Chaos Cloth"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Modern XPBD-based production cloth solver supporting 2D tailored garment panel imports, anisotropic warp/weft elasticity, long-range tethers, aerodynamic wind, velocity-field interaction, and skinned-proxy wrapping inside Unreal Engine 5.",
+      "formula_or_tool": "Unreal Engine 5 Chaos Cloth Asset & Dataflow Graph",
+      "tags": [
+        "cloth",
+        "chaos-cloth",
+        "xpbd",
+        "unreal-engine"
+      ]
+    },
+    {
+      "term": "Pattern-Based Garment Cloth Simulation",
+      "aliases": [
+        "2D-to-3D Sewing Panel Simulation",
+        "Tailored Garment Physics"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Workflow that preserves flat 2D tailor pattern rest lengths, dart seams, and stitch tensions directly inside the 3D simulation mesh so simulated garments exhibit authentic seam puckering, bias drape, and structural hang rather than uniform isotropic stretching.",
+      "formula_or_tool": "Rest Triangle Edge Lengths L₀ derived from 2D UV Tailoring Patterns",
+      "tags": [
+        "cloth",
+        "garments",
+        "tailoring",
+        "physics-simulation"
+      ]
+    },
+    {
+      "term": "Cloth Simulation Proxy Mesh & Render-Mesh Wrap",
+      "aliases": [
+        "Cloth Cage Deformer",
+        "Multi-Res Cloth Proxy Skinning"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Decoupling physics resolution from visual detail by simulating a clean, single-layer 1k–4k-triangle proxy mesh and deforming a detailed multi-layer render mesh (with buttons, zippers, thickness, and trim) via barycentric surface-frame wrapping.",
+      "formula_or_tool": "v_render = Bary(t_proxy) + h · N_proxy + Δu · T_proxy + Δv · B_proxy",
+      "tags": [
+        "cloth",
+        "proxy-mesh",
+        "optimization",
+        "deformation"
+      ]
+    },
+    {
+      "term": "Cloth Substepping & Solver Iteration Scheduling",
+      "aliases": [
+        "Small-Step XPBD",
+        "Temporal Cloth Substepping"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Dividing each frame's simulation step into multiple smaller substeps (`Δt / N_sub`) with 1–2 constraint iterations per substep rather than many iterations at full frame `Δt`. Greatly improves stiffness convergence, fast-motion collision capture, and cloth stability at identical compute cost.",
+      "formula_or_tool": "Macklin et al. (SCA 2019 Small Steps): 4–8 Substeps × 1 XPBD Iteration",
+      "tags": [
+        "cloth",
+        "xpbd",
+        "substepping",
+        "physics-simulation"
+      ]
+    },
+    {
+      "term": "Cloth Velocity Damping & Local-Space Simulation Transfer",
+      "aliases": [
+        "Fictitious-Force Scaled Cloth",
+        "Reference-Space Cloth Damping"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Simulating character cloth in the character root's moving reference frame while scaling transferred linear and angular inertia by tunable `[0, 1]` factors. Prevents capes and coats from flying straight backward or exploding during teleportation, fast dashes, or vehicle travel.",
+      "formula_or_tool": "a_fict = −α_lin · a_root − α_ang · (ω × (ω × r) + ω̇ × r)",
+      "tags": [
+        "cloth",
+        "local-space",
+        "stability",
+        "gameplay-physics"
+      ]
+    },
+    {
+      "term": "Cloth Tearing & Runtime Edge Splitting",
+      "aliases": [
+        "Dynamic Fabric Ripping",
+        "Strain-Threshold Cloth Splitting"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Runtime topology modification that monitors per-edge stretch strain on a cloth mesh and splits vertices and triangles along overloaded seams or projectile paths when tension exceeds a tear threshold, updating GPU index and vertex buffers dynamically.",
+      "formula_or_tool": "if (‖x_i − x_j‖ / L₀ > ε_tear) SplitVertexAndDuplicateEdge()",
+      "tags": [
+        "cloth",
+        "tearing",
+        "dynamic-topology",
+        "destruction"
+      ]
+    },
+    {
+      "term": "Long-Range Attachments",
+      "aliases": [
+        "LRA Tether Constraints",
+        "Inextensible Cloth Tethers"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Unilateral distance constraints linking every free cloth vertex directly to its nearest fixed/pinned attachment vertices along geodesic rest lengths. Instantly eliminates rubbery over-stretching on long capes and heavy banners without requiring high iteration counts.",
+      "formula_or_tool": "Kim, Chentanez & Müller (SCA 2012): ‖x_i − x_anchor‖ ≤ L_geodesic · s_scale",
+      "tags": [
+        "cloth",
+        "tethers",
+        "constraints",
+        "pbd"
+      ]
+    },
+    {
+      "term": "Finite Element Method Soft Bodies",
+      "aliases": [
+        "FEM Volumetric Elasticity",
+        "Continuum Soft-Body Physics"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Continuum-mechanics simulation discretizing deformable solid volumes into tetrahedral or hexahedral elements and computing internal restoring forces from strain-energy density gradients of the deformation gradient `F`. Delivers physically accurate squash, stretch, and volume preservation for flesh, rubber, and tires.",
+      "formula_or_tool": "F = D_s · D_m⁻¹,  P = ∂Ψ(F)/∂F,  H = −V₀ · P · D_m⁻ᵀ",
+      "tags": [
+        "soft-bodies",
+        "fem",
+        "continuum-mechanics",
+        "physics-simulation"
+      ]
+    },
+    {
+      "term": "Tetrahedral Mesh Embedding",
+      "aliases": [
+        "Tet-Mesh Cage Deformation",
+        "Embedded Soft-Body Skinning"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Simulating volumetric FEM or XPBD soft-body physics on a coarse tetrahedral mesh enclosing a high-resolution surface render mesh, then interpolating render vertices each frame using precomputed barycentric coordinates inside their containing tetrahedron.",
+      "formula_or_tool": "v_render = Σ_{k=1..4} β_k · p_tet(k),  Σ β_k = 1",
+      "tags": [
+        "soft-bodies",
+        "tetrahedral-mesh",
+        "embedding",
+        "deformation"
+      ]
+    },
+    {
+      "term": "Corotational Linear FEM",
+      "aliases": [
+        "Warped Stiffness FEM",
+        "Rotation-Invariant Linear Elasticity"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Real-time FEM formulation that extracts each tetrahedral element's rigid rotation `R` via polar decomposition before applying linear Hookean elasticity, then rotates forces back into world space. Eliminates the massive inflation artifacts of standard linear FEM under large rotations.",
+      "formula_or_tool": "Müller & Gross (2004): f_e = −R · K_e · (Rᵀ x_e − x₀)",
+      "tags": [
+        "soft-bodies",
+        "fem",
+        "corotational",
+        "physics-simulation"
+      ]
+    },
+    {
+      "term": "Neo-Hookean Hyperelastic Material Model",
+      "aliases": [
+        "XPBD Neo-Hookean Soft Bodies",
+        "Volume-Preserving Hyperelasticity"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Non-linear isotropic hyperelastic energy model accurately capturing large-strain deformations and strict volume preservation (`det(F) = 1`), adapted cleanly into XPBD as coupled hydrostatic (volume) and deviatoric (shape) constraints for real-time flesh and soft props.",
+      "formula_or_tool": "Macklin & Müller (SIGGRAPH 2021): Ψ = ½μ(tr(FᵀF) − 3) + ½λ(det(F) − 1)²",
+      "tags": [
+        "soft-bodies",
+        "xpbd",
+        "neo-hookean",
+        "hyperelasticity"
+      ]
+    },
+    {
+      "term": "Muscle & Fat Sliding Simulation",
+      "aliases": [
+        "Anatomical Tissue & Fascia Sim",
+        "Character Flesh Dynamics"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Multi-layer anatomical soft-body simulation coupling contracting skeletal muscles, sliding subcutaneous fat tetrahedra, and an outer elastic skin fascia shell. Used offline to train real-time ML Deformers or directly on hero cinematic creatures.",
+      "formula_or_tool": "Ziva VFX / Unreal Engine Chaos Flesh (Tetrahedral Muscle + Fascia Sim)",
+      "tags": [
+        "soft-bodies",
+        "muscle-simulation",
+        "anatomy",
+        "digital-humans"
+      ]
+    },
+    {
+      "term": "Shape Matching & Lattice Deformers",
+      "aliases": [
+        "Meshless Soft Bodies",
+        "Oriented Particle Shape Matching"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Fast, unconditionally stable meshless soft-body technique that finds the optimal rigid (or linear/quadratic) goal transformation aligning rest particle clusters to their deformed positions and pulls particles toward those goal coordinates each step. Ideal for jellies, stylized dents, and destructible vehicles.",
+      "formula_or_tool": "Müller et al. (SIGGRAPH 2005): A_pq = Σ m_i (x_i − x_cm)(x⁰_i − x⁰_cm)ᵀ -> Polar(A_pq)",
+      "tags": [
+        "soft-bodies",
+        "shape-matching",
+        "meshless-physics",
+        "deformation"
+      ]
+    },
+    {
+      "term": "Vertex Animation Textures",
+      "aliases": [
+        "VAT",
+        "Baked GPU Simulation Textures"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Technique that bakes complex offline Houdini/DCC physics simulations (destruction, cloth, fluids, crowds) into 2D floating-point or quantized textures sampled directly inside the vertex shader each frame. Eliminates runtime CPU physics overhead and scales to thousands of simultaneous hero effects.",
+      "formula_or_tool": "SideFX Labs VAT 3.0 -> PositionTex(u_vert, v_frame) + Normal/RotTex",
+      "tags": [
+        "vat",
+        "vertex-shader",
+        "baked-simulation",
+        "houdini"
+      ]
+    },
+    {
+      "term": "Rigid-Body VAT",
+      "aliases": [
+        "Pivot-Quaternion Fracture VAT",
+        "Baked Rigid Destruction Texture"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "VAT encoding mode for fractured rigid-body destruction where every vertex of a shard shares a single pixel row storing its shard pivot position and animated quaternion rotation across frames. Minimizes texture size while preserving crisp sharp shard edges and accurate normals.",
+      "formula_or_tool": "v' = RotateByQuat(v_local − pivot, q_tex(id, t)) + pos_tex(id, t)",
+      "tags": [
+        "vat",
+        "destruction",
+        "rigid-body",
+        "vertex-shader"
+      ]
+    },
+    {
+      "term": "Soft-Body VAT",
+      "aliases": [
+        "Baked Per-Vertex Displacement VAT",
+        "Deformable Cloth/Flesh VAT"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "VAT encoding mode storing per-vertex 3D displacement deltas (and packed normals) across animation frames for constant-topology soft bodies, tearing banners, or organic deformations. Trades higher texture width for arbitrary non-rigid vertex trajectories at fixed vertex-shader cost.",
+      "formula_or_tool": "v' = v_rest + decode(PosDeltaTex.SampleLevel(uv_vert, frame))",
+      "tags": [
+        "vat",
+        "soft-bodies",
+        "cloth",
+        "vertex-shader"
+      ]
+    },
+    {
+      "term": "Fluid & Dynamic Remesh VAT",
+      "aliases": [
+        "Topology-Changing VAT",
+        "Dynamic Remesh Lookup Texture"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Specialized VAT mode for topology-changing liquid splashes, melting meshes, and variable-triangle simulations that allocates a fixed maximum triangle pool and reads per-frame triangle vertex positions and collapsed-degenerate masks from a 2D lookup table.",
+      "formula_or_tool": "SideFX Labs VAT Dynamic Remesh Mode (Collapsed Unused Tris to NaN/Zero)",
+      "tags": [
+        "vat",
+        "fluids",
+        "dynamic-topology",
+        "houdini"
+      ]
+    },
+    {
+      "term": "Rigid-Body Destruction Simulation",
+      "aliases": [
+        "Real-Time Destructible Debris",
+        "Articulated Fracture Physics"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Physics-driven breakage of structures into independent rigid collision shards upon exceeding impact impulse or damage thresholds, governed by sleeping thresholds, debris budgets, and hierarchical LOD culling to maintain 60 FPS during collapses.",
+      "formula_or_tool": "Chaos Physics / NVIDIA Blast / Havok Destruction",
+      "tags": [
+        "destruction",
+        "rigid-body",
+        "physics-simulation",
+        "debris"
+      ]
+    },
+    {
+      "term": "Pre-Fractured Voronoi & Convex Hull Shards",
+      "aliases": [
+        "Voronoi Shatter Assets",
+        "Author-Time Convex Fracture"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Author-time destruction preparation partitioning solid meshes into watertight convex shards via 3D Voronoi diagrams (often clustered or stretched for wood splinters and concrete chunks), with matching convex collision hulls and interior UVs baked cleanly prior to runtime.",
+      "formula_or_tool": "Voronoi Cell V_i = {x : ‖x − s_i‖ ≤ ‖x − s_j‖ ∀ j} clipped by Source Mesh",
+      "tags": [
+        "destruction",
+        "voronoi",
+        "convex-hulls",
+        "pipelines"
+      ]
+    },
+    {
+      "term": "Dynamic Runtime Fracture",
+      "aliases": [
+        "On-the-Fly Boolean Splitting",
+        "Procedural Impact Fracturing"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Real-time mesh slicing and boolean intersection generating unique fracture geometry localized directly around the exact bullet, sword, or explosion impact point rather than pre-authored break seams. Typically restricted to low-poly or convex-sliced props due to real-time CSG and collider-rebuilding cost.",
+      "formula_or_tool": "Runtime Plane/Voronoi Clipping + Interior Cap Triangulation + Async Collider Cook",
+      "tags": [
+        "destruction",
+        "dynamic-fracture",
+        "csg",
+        "runtime-geometry"
+      ]
+    },
+    {
+      "term": "Chaos Destruction Geometry Collections",
+      "aliases": [
+        "Clustered Fracture Hierarchy",
+        "Multi-Level Destruction Tree"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Hierarchical asset representation in Unreal Engine grouping pre-fractured shards into nested parent clusters that initially simulate as one rigid body and progressively break into sub-clusters and leaf fragments only where localized strain exceeds cluster damage thresholds.",
+      "formula_or_tool": "Unreal Engine 5 Chaos GeometryCollection (Cluster -> SubCluster -> Leaf Shards)",
+      "tags": [
+        "destruction",
+        "chaos-destruction",
+        "unreal-engine",
+        "hierarchy"
+      ]
+    },
+    {
+      "term": "Stress-Graph Connectivity",
+      "aliases": [
+        "Structural Integrity Graph",
+        "Support-Anchored Fracture Graph"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Graph connecting adjacent fractured shards with edge break strengths and world-anchored foundation nodes; whenever an explosion severs edges, connected-component traversal detects unsupported islands and transitions them from kinematic static geometry into falling dynamic rigid bodies.",
+      "formula_or_tool": "BFS/Union-Find over Shard Connectivity Graph from Anchored Root Nodes",
+      "tags": [
+        "destruction",
+        "stress-graph",
+        "connectivity",
+        "physics-simulation"
+      ]
+    },
+    {
+      "term": "Strain Fields & Impulse Damage Thresholds",
+      "aliases": [
+        "Destruction Field System",
+        "Spatial Damage Falloff"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Spatial force and strain-evaluation volumes spawned by explosions, impacts, or projectiles that query overlapping fracture clusters, apply radial or directional strain exceeding internal bond thresholds, and impart radial linear/angular impulses to liberated debris.",
+      "formula_or_tool": "Unreal Chaos FieldSystem (ExternalStrain + RadialVector Impulse)",
+      "tags": [
+        "destruction",
+        "strain-fields",
+        "chaos-destruction",
+        "physics-simulation"
+      ]
+    },
+    {
+      "term": "Sleeping Islands & Debris Pool Culling",
+      "aliases": [
+        "Physics Island Deactivation",
+        "Debris Budget Management"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Performance safeguard that freezes stationary debris shards into zero-cost sleeping physics islands once linear/angular kinetic energy falls below threshold, while shrinking, sinking, or LRU-recycling excess old debris shards to cap active rigid-body counts.",
+      "formula_or_tool": "if (‖v‖² < ε_v && ‖ω‖² < ε_ω for t > t_sleep) SleepIsland();",
+      "tags": [
+        "destruction",
+        "optimization",
+        "rigid-body",
+        "physics-simulation"
+      ]
+    },
+    {
+      "term": "Fracture Interior Material UV & Triplanar Seam Projection",
+      "aliases": [
+        "Internal Break-Surface Shading",
+        "Procedural Cross-Section Texturing"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Material pipeline assigning a distinct sub-material ID (exposed rebar, splintered wood, raw plaster) and box/triplanar UV projection to newly exposed interior faces of fractured shards while hiding exterior crack seams before breakage via shared welded normals.",
+      "formula_or_tool": "InteriorFaceID -> Triplanar Cross-Section Material; Pre-Break Seamless Proxy",
+      "tags": [
+        "destruction",
+        "uv-projection",
+        "materials",
+        "fracture"
+      ]
+    },
+    {
+      "term": "Ragdoll Physics",
+      "aliases": [
+        "Articulated Multi-Body Constraints",
+        "Skeletal Ragdoll"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Replacing keyframe skeletal animation with an articulated chain of rigid body shapes linked by swing-twist cone and hinge joint constraints so defeated or knocked-down characters collapse and tumble realistically over environment geometry.",
+      "formula_or_tool": "PhysX / Chaos / Jolt Articulated Rigid Bodies + Swing-Twist Joint Limits",
+      "tags": [
+        "ragdoll",
+        "physics-animation",
+        "rigid-body",
+        "characters"
+      ]
+    },
+    {
+      "term": "Physical Animation & Active Ragdoll PD Controllers",
+      "aliases": [
+        "Motorized Active Ragdoll",
+        "Proportional-Derivative Joint Drives"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Hybrid animation-physics system applying Proportional-Derivative (PD) spring torques at every ragdoll joint to continuously drive the physics skeleton toward an underlying animated target pose. Enables characters to stumble, brace impacts, carry heavy objects, and react dynamically to collisions without going limp.",
+      "formula_or_tool": "τ = k_p · (θ_target − θ) + k_d · (ω_target − ω) (Euphoria / UE PhysicalAnimation)",
+      "tags": [
+        "active-ragdoll",
+        "pd-controller",
+        "physics-animation",
+        "characters"
+      ]
+    },
+    {
+      "term": "Hit-Reaction Physics Blending",
+      "aliases": [
+        "Localized Impulse Recoil",
+        "Partial-Body Physics Blend"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Temporarily blending a localized limb or upper-body joint chain (e.g., hit arm or shoulder) toward physics simulation for 0.2–0.5 seconds upon receiving a bullet or melee impulse while lower-body locomotion continues uninterrupted. Produces visceral, non-repetitive combat feedback.",
+      "formula_or_tool": "PhysicsBlendWeight[branch] = decay(1.0 -> 0.0) + AddImpulseAtBone(F, bone)",
+      "tags": [
+        "physics-animation",
+        "hit-reaction",
+        "ragdoll",
+        "gameplay"
+      ]
+    },
+    {
+      "term": "Cuttable & Slicable Meshes",
+      "aliases": [
+        "Runtime Plane-Mesh Clipping",
+        "Dynamic Sword-Slice Geometry"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Real-time geometry splitting algorithm that classifies mesh vertices against a cut plane, clips straddling triangles into two watertight halves, triangulates the open cross-section polygon with interior UVs, and spawns separate rigid bodies for each severed piece.",
+      "formula_or_tool": "Plane Side Classification + Ear-Clipping Cross-Section Cap + Dual Rigid Bodies",
+      "tags": [
+        "destruction",
+        "mesh-slicing",
+        "dynamic-topology",
+        "gameplay"
+      ]
+    },
+    {
+      "term": "Shattering Glass Voronoi & Dynamic Refraction Shards",
+      "aliases": [
+        "Procedural Glass Fracture",
+        "Refractive Shatter Shards"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Specialized thin-surface fracture system radiating spiderweb Voronoi cracks outward from the impact point on tempered or laminated panes, rendering falling shards with thin-glass Fresnel reflection, screen-space refraction offsets, and bright fractured-edge highlights.",
+      "formula_or_tool": "Radial Polar Voronoi Seeds at Impact + Refractive Edge-Normal Glass Shader",
+      "tags": [
+        "destruction",
+        "glass",
+        "voronoi",
+        "refraction"
+      ]
+    },
+    {
+      "term": "Deformable Snow, Mud & Sand Render-Target Heightfields",
+      "aliases": [
+        "Interactive Ground Deformation RT",
+        "Displacement-Trail Heightfield"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "World-aligned orthographic depth/height render target centered around the player that stamps character footfalls, crawling bodies, and tires into a dynamic heightfield used for tessellated vertex displacement, raised side rims, and perturbed normal maps.",
+      "formula_or_tool": "h_final = h_base − DepthStamp(uv_world) + RimBump(∇DepthStamp)",
+      "tags": [
+        "interactive-surfaces",
+        "render-targets",
+        "snow-deformation",
+        "displacement"
+      ]
+    },
+    {
+      "term": "Dynamic Tire & Footprint Displacement Trails",
+      "aliases": [
+        "Persistent World-Space Trail Buffer",
+        "Scrolling Clipmap Deformation RT"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Ring-buffered or scrolling world-space render target (often multi-cascade around the camera) that captures bottom-up orthographic scene captures or analytical stamp quads for vehicles and boots, preserving deep recessed tracks with compacted wet shading in the trough.",
+      "formula_or_tool": "UV_scroll = frac((WorldPos.xy − SnapOrigin.xy) / TrailBounds)",
+      "tags": [
+        "interactive-surfaces",
+        "trails",
+        "render-targets",
+        "terrain"
+      ]
+    },
+    {
+      "term": "Interactive Surface Trail Persistence & Recovery Decay",
+      "aliases": [
+        "Temporal Snow-Fill & Mud Refill",
+        "Ping-Pong Trail Decay Shader"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Ping-pong render-target update step that gradually relaxes stamped deformation heights back toward undisturbed ground over time to simulate falling snow refilling footprints, water seeping into sand tracks, or wet mud slumping.",
+      "formula_or_tool": "h(t + Δt) = lerp(h(t), 0, 1 − exp(−k_decay · Δt)) + BlurNeighborSlump",
+      "tags": [
+        "interactive-surfaces",
+        "render-targets",
+        "temporal-decay",
+        "shaders"
+      ]
+    },
+    {
+      "term": "Wet, Blood & Scorch Surface Mask Painting",
+      "aliases": [
+        "Hit-Mask Render Targets",
+        "Character Damage-Mask Unwrapping"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Runtime UV-space render-target painting where impact spheres or directional splatters are rasterized into a character's unwrapped UV texture (using world-position-in-UV lookup) to permanently accumulate blood, burns, mud, snow, or rain wetness across animated deforming skin and clothing.",
+      "formula_or_tool": "Rasterize Impact Sphere in UV Space: Mask(uv) = max(Mask, Falloff(‖P_ref(uv) − P_hit‖))",
+      "tags": [
+        "interactive-surfaces",
+        "hit-masks",
+        "character-damage",
+        "render-targets"
+      ]
+    },
+    {
+      "term": "Hit-Reaction Mesh Deformation",
+      "aliases": [
+        "World-Space Impact Denting",
+        "Runtime Damage Morphing"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Real-time permanent or elastic denting of armor, shields, or organic flesh by recording localized impact vectors into a compact per-actor dent buffer or UV displacement map evaluated in the vertex shader to push vertices inward and wrinkle normals.",
+      "formula_or_tool": "v' = v − Σ d_i · smoothstep(r_i, 0, ‖v − p_hit,i‖) · dir_i",
+      "tags": [
+        "interactive-surfaces",
+        "deformation",
+        "damage",
+        "vertex-shader"
+      ]
+    },
+    {
+      "term": "Vehicle Soft-Body Chassis Denting & Panel Detachment",
+      "aliases": [
+        "Beam-Node & Lattice Vehicle Deformation",
+        "Procedural Car Crumple"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Real-time vehicle damage modeling using spring-beam lattices (as in BeamNG) or coarse control-cage impact offsets coupled with breakable hinge constraints on bumpers, doors, and hoods so crashes crumple fenders while preserving wheel-suspension alignment.",
+      "formula_or_tool": "Impulse-Driven Control Lattice Displacement + Breakable Joint Panel Detachment",
+      "tags": [
+        "soft-bodies",
+        "vehicles",
+        "destruction",
+        "deformation"
+      ]
+    },
+    {
+      "term": "Rope, Chain & Cable Constraint Simulation",
+      "aliases": [
+        "PBD Rod & Spline Cables",
+        "Verlet Cable Physics"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "1D chain of distance and bend-stiffness particles integrated via Verlet or XPBD with environment raycast/capsule collisions, rendered as a camera-facing tube or procedural swept cylinder mesh with catenary sag and dynamic attachment forces.",
+      "formula_or_tool": "Unreal CableComponent / XPBD Distance + Bending Chain Solver",
+      "tags": [
+        "physics-simulation",
+        "ropes-cables",
+        "xpbd",
+        "verlet"
+      ]
+    },
+    {
+      "term": "Character-Water Surface Ripple & Buoyancy Coupling",
+      "aliases": [
+        "Interactive Shallow-Water Wave RT",
+        "Character Wake Heightfield"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Real-time 2D damped wave-equation heightfield simulation around wading characters and floating debris that injects foot/body velocity impulses into a scrolling render target to generate concentric ripples, trailing wakes, and foam masks on water shaders.",
+      "formula_or_tool": "h_{t+1} = (2 − d)·h_t − (1 − d)·h_{t-1} + c²∇²h_t + Stamp(v_char)",
+      "tags": [
+        "interactive-surfaces",
+        "water-ripples",
+        "wave-equation",
+        "render-targets"
+      ]
+    },
+    {
+      "term": "Cloth Wrinkle Normal-Map Synthesis",
+      "aliases": [
+        "Strain-Driven Micro-Fold Shading",
+        "Dynamic Cloth Tension Normals"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Shader-level micro-detail enhancement comparing current deformed triangle edge lengths against rest lengths to compute per-vertex compression/stretch strain, blending fine directional cloth fold normal maps without increasing simulation mesh tessellation.",
+      "formula_or_tool": "ε_comp = clamp(1 − L_curr / L_rest, 0, 1);  N = Blend(N_base, N_fold, ε_comp)",
+      "tags": [
+        "cloth",
+        "wrinkle-maps",
+        "strain",
+        "normal-maps"
+      ]
+    },
+    {
+      "term": "Skeletal Mesh Morph-Target Damage & Gore Dismemberment",
+      "aliases": [
+        "Bone-Severing & Cap Swapping",
+        "Skeletal Limb Detachment"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Combat feedback pipeline that hides severed child bone hierarchies via zero-scale bone transforms or material mask alpha clipping, reveals pre-authored cross-section stump caps, and spawns physics-driven severed limb actors seamlessly matched to the current pose.",
+      "formula_or_tool": "HideChildBones(BoneMask) + EnableStumpCap + SpawnSeveredRagdoll(SnapshotPose)",
+      "tags": [
+        "characters",
+        "destruction",
+        "skeletal-animation",
+        "gameplay"
+      ]
+    },
+    {
+      "term": "Contact-Driven Skinned Character Decals",
+      "aliases": [
+        "Bind-Pose Projected Decals",
+        "UV-Baked Character Scars/Wounds"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Applying persistent bullet holes, slash marks, or mud decals onto animated skinned characters without swimming by transforming the world-space impact projector back into bind-pose space (or baking into a character UV hit-mask) so decals deform cleanly with skinning.",
+      "formula_or_tool": "p_decal = M_proj · v_bind_pose  (evaluated in bind-pose space prior to skinning)",
+      "tags": [
+        "characters",
+        "decals",
+        "skinning",
+        "interactive-surfaces"
+      ]
+    },
+    {
+      "term": "Breakable Constraint Joints",
+      "aliases": [
+        "Shearable Hinges & Fasteners",
+        "Force-Threshold Physics Joints"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Rigid-body physics constraints (hinges, sliders, fixed welds) configured with maximum linear force and angular torque impulse limits so doors blow off hinges, signs snap off poles, and chain links sever dynamically under excessive load.",
+      "formula_or_tool": "if (‖F_constraint‖ > F_break || ‖τ_constraint‖ > τ_break) BreakJoint()",
+      "tags": [
+        "destruction",
+        "constraints",
+        "rigid-body",
+        "physics-simulation"
+      ]
+    },
+    {
+      "term": "Convex Decomposition for Collision Hulls",
+      "aliases": [
+        "V-HACD",
+        "CoACD",
+        "Approximate Convex Hull Generation"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Automated geometry preprocessing that partitions concave static or destructible meshes into a minimal union of watertight convex hulls for fast GJK/EPA physics collision detection without blocking doorways or concave alcoves.",
+      "formula_or_tool": "V-HACD (Volumetric Hierarchical Approximate Convex Decomposition) / CoACD",
+      "tags": [
+        "collision",
+        "convex-hulls",
+        "physics-assets",
+        "geometry-processing"
+      ]
+    },
+    {
+      "term": "SDF Collision Meshes for Cloth & Debris",
+      "aliases": [
+        "Signed Distance Field Physics Colliders",
+        "Discrete Mesh SDF Collision"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Precomputed sparse 3D Signed Distance Field grids representing complex concave environment or armor geometry, enabling O(1) trilinear penetration depth and normal lookups for thousands of GPU cloth particles and destruction debris shards.",
+      "formula_or_tool": "d = Sample3D(SDF, p_local);  if (d < r) p += (r − d) · normalize(∇SDF)",
+      "tags": [
+        "collision",
+        "sdf",
+        "cloth",
+        "destruction"
+      ]
+    },
+    {
+      "term": "Swept Continuous Collision Detection",
+      "aliases": [
+        "Swept CCD",
+        "Time-of-Impact Collision"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Collision resolution technique that sweeps fast-moving projectiles, ragdoll limbs, or thin cloth particles along their full frame-to-frame motion segment to compute exact Time of Impact (`t ∈ [0, 1]`), eliminating tunneling through thin walls or body shields.",
+      "formula_or_tool": "TOI = min t ∈ [0, 1] : dist(A(t), B(t)) ≤ ε_contact",
+      "tags": [
+        "collision",
+        "ccd",
+        "physics-simulation",
+        "stability"
+      ]
+    },
+    {
+      "term": "Multi-Layer Garment Collision Ordering",
+      "aliases": [
+        "Cloth Layer-ID Priority",
+        "Layered Clothing Interpenetration"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Assigning explicit outward anatomical layer indices (e.g., Layer 0 skin, Layer 1 shirt, Layer 2 vest, Layer 3 coat) so cloth self-collision solvers push higher-indexed garments strictly outward along lower-layer surface normals, preventing inner shirts from poking through outer jackets.",
+      "formula_or_tool": "if (Layer(A) > Layer(B)) Project A along +N_B by thickness h_AB",
+      "tags": [
+        "cloth",
+        "self-collision",
+        "garments",
+        "characters"
+      ]
+    },
+    {
+      "term": "Fabric Micro-Cylinder & Woven Thread Cloth Shading",
+      "aliases": [
+        "Anisotropic Weave BRDF",
+        "Sadeghi / Estevez-Kulla Cloth Shading"
+      ],
+      "subcategory": "Cloth, Soft Bodies, Destruction & Interactive Surfaces",
+      "definition": "Physically based textile shading modeling woven warp and weft yarns as orthogonal micro-cylinders paired with grazing micro-fiber Charlie/Ashikhmin sheen and view-dependent velvet retroreflection, capturing realistic satin, silk, cotton, and denim sheen.",
+      "formula_or_tool": "Estevez & Kulla (SIGGRAPH 2017 Charlie Sheen) + Dual-Axis Tangent Weave Specular",
+      "tags": [
+        "cloth",
+        "shading",
+        "sheen",
+        "anisotropy"
+      ]
+    },
+    {
+      "term": "Vertex-Shader Wind Deformation",
+      "aliases": [
+        "Procedural Foliage Wind",
+        "WPO Foliage Animation"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Stateless, zero-CPU-cost vegetation animation evaluating deterministic sinusoidal, Gerstner, or noise-driven World Position Offsets (WPO) inside the vertex shader to bend trunks, sway branches, and flutter leaves across tens of thousands of instanced plants.",
+      "formula_or_tool": "p_world += WindDir · A · sin(ω·t + φ(p_world)) · Mask_height",
+      "tags": [
+        "foliage",
+        "wind",
+        "vertex-shader",
+        "wpo"
+      ]
+    },
+    {
+      "term": "Multi-Frequency Trunk, Branch & Leaf Wind",
+      "aliases": [
+        "Hierarchical Vegetation Wind",
+        "Three-Tier Foliage Sway"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Layered wind deformation combining a low-frequency primary trunk sway (`0.2–0.5 Hz`), mid-frequency secondary branch oscillation (`1–2 Hz`), and high-frequency tertiary leaf edge flutter (`4–8 Hz`) weighted by vertex color or baked hierarchy masks to prevent robotic uniform swaying.",
+      "formula_or_tool": "Δp = W_trunk(t) + W_branch(t, id_b) + W_leaf(t, id_l)",
+      "tags": [
+        "foliage",
+        "wind",
+        "hierarchy",
+        "vertex-shader"
+      ]
+    },
+    {
+      "term": "Pivot Painter & Baked Hierarchy Pivot Textures",
+      "aliases": [
+        "Pivot Painter 2.0",
+        "Hierarchical Pivot Texture Encoding"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Authoring and shader technique encoding each trunk, branch, and twig's local pivot position, rotation axis, parent index, and branch extent into 16-bit floating-point UV2 textures. Enables mathematically rigid, non-stretching hierarchical branch rotation around true parent attachment joints entirely on the GPU.",
+      "formula_or_tool": "Unreal Engine Pivot Painter 2.0 (X-Axis Extent + Parent Pivot UV2 Textures)",
+      "tags": [
+        "foliage",
+        "pivot-painter",
+        "wind",
+        "unreal-engine"
+      ]
+    },
+    {
+      "term": "Branch Bending & Leaf Flutter Phase Offsets",
+      "aliases": [
+        "Vertex-Color Wind Masks",
+        "Foliage Phase Desynchronization"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Encoding per-branch random phase seeds, edge flutter stiffness, and branch sway weights into mesh vertex RGBA channels (typically Red = trunk bend, Green = branch phase, Blue = leaf edge flutter) so neighboring branches oscillate asynchronously in wind gusts.",
+      "formula_or_tool": "Phase = dot(WorldPos, WindDir) · k_wave + VertexColor.g · 2π",
+      "tags": [
+        "foliage",
+        "wind",
+        "vertex-colors",
+        "authoring"
+      ]
+    },
+    {
+      "term": "Global Wind Vector Fields",
+      "aliases": [
+        "2D/3D Directional Wind Textures",
+        "World-Space Wind Maps"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Scene-wide 2D or 3D floating-point textures storing spatially varying wind velocity, turbulence, and local rotor/explosion vortex impulses sampled simultaneously by vegetation shaders, cloth, hair, and GPU particle systems for cohesive environmental weather.",
+      "formula_or_tool": "WindVec = GlobalWindTex.SampleLevel(WorldPos.xy / WorldBounds, 0)",
+      "tags": [
+        "foliage",
+        "wind",
+        "vector-fields",
+        "weather"
+      ]
+    },
+    {
+      "term": "Gust Noise Textures & Scrolling Wind Waves",
+      "aliases": [
+        "World-Space Wind Gust Maps",
+        "Rolling Grass Wind Waves"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Tileable low-frequency curl or simplex noise textures scrolled across world XZ coordinates along the prevailing wind vector to modulate local wind amplitude, creating iconic rolling waves of shimmering light across open meadows and forest canopies.",
+      "formula_or_tool": "Gust = GustTex.SampleLevel(WorldPos.xz · scale − WindVel · t, 0).r",
+      "tags": [
+        "foliage",
+        "wind",
+        "noise",
+        "grass"
+      ]
+    },
+    {
+      "term": "Interactive Foliage Bend Fields",
+      "aliases": [
+        "Player/Vehicle Foliage Trails",
+        "Render-Target Vegetation Bending"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "World-aligned orthographic render target (or actor capsule buffer) recording radial push vectors from walking characters, rolling vehicles, and shockwaves so grass blades, ferns, and bushes bend away smoothly along exact contact trajectories.",
+      "formula_or_tool": "BendVec = BendFieldRT.SampleLevel(UV_world).xy;  p_w += RotateAway(BendVec, h)",
+      "tags": [
+        "foliage",
+        "interactive-surfaces",
+        "render-targets",
+        "grass"
+      ]
+    },
+    {
+      "term": "Spring-Back Foliage Bend Recovery",
+      "aliases": [
+        "Velocity-Damped Plant Recovery",
+        "Ping-Pong Foliage Spring RT"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Stateful render-target update storing both current bend displacement and angular velocity per texel so trampled grass and bushes oscillate with damped harmonic spring-back rather than snapping linearly upright after a character walks past.",
+      "formula_or_tool": "v_{t+1} = (v_t − k·x_t·Δt) · exp(−c·Δt);  x_{t+1} = x_t + v_{t+1}·Δt",
+      "tags": [
+        "foliage",
+        "interactive-surfaces",
+        "spring-dynamics",
+        "render-targets"
+      ]
+    },
+    {
+      "term": "Instanced Grass Blades & GPU Grass Clumps",
+      "aliases": [
+        "Procedural Indirect Grass",
+        "Individual-Blade GPU Grass"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Modern AAA meadow rendering pipeline that generates millions of individual tapered 3D grass blades or small non-alpha-tested blade clumps via compute shaders and `DrawIndexedInstancedIndirect`, eliminating alpha-test overdraw while capturing razor-sharp backlit silhouettes.",
+      "formula_or_tool": "Compute Scatter + Cull -> DrawIndexedInstancedIndirect (3–7 tris/blade)",
+      "tags": [
+        "foliage",
+        "grass",
+        "gpu-instancing",
+        "indirect-draw"
+      ]
+    },
+    {
+      "term": "Procedural Grass Density Placement",
+      "aliases": [
+        "GPU Compute Foliage Scattering",
+        "Biome-Mask Grass Placement"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "On-the-fly compute-shader placement sampling terrain heightmaps, slope normals, splatmap biome masks, and road exclusion splines inside a tiled ring around the camera to scatter millions of grass instances with zero stored scene placement memory.",
+      "formula_or_tool": "Ghost of Tsushima / Horizon Zero Dawn GPU Procedural Foliage Tile Scatter",
+      "tags": [
+        "foliage",
+        "grass",
+        "procedural-generation",
+        "compute-shader"
+      ]
+    },
+    {
+      "term": "Billboard & Cross-Card Grass",
+      "aliases": [
+        "Alpha-Tested Grass Cards",
+        "Crossed-Quad Vegetation"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Low-polygon grass representation built from 2–3 intersecting textured quads painted with tufted blade clusters and masked opacity. Offers minimal vertex count for mobile or distant grass tiers at the cost of alpha-test overdraw and visible card intersections at steep top-down angles.",
+      "formula_or_tool": "2–3 Intersecting Quads × Alpha-Clipped Grass Tuft Atlas",
+      "tags": [
+        "foliage",
+        "grass",
+        "billboards",
+        "optimization"
+      ]
+    },
+    {
+      "term": "Distance-Faded Grass Culling",
+      "aliases": [
+        "Horizon Grass Scale-Down",
+        "Stochastic Grass Density Fade"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Smooth far-distance culling transition that progressively shrinks grass blade height into the terrain surface and stochastically drops instances as distance approaches the grass draw horizon, avoiding an abrupt geometric pop-in ring across open plains.",
+      "formula_or_tool": "Scale_z *= 1 − smoothstep(d_fade_start, d_fade_end, dist);  Keep if Hash(id) > fade",
+      "tags": [
+        "foliage",
+        "grass",
+        "culling",
+        "lod"
+      ]
+    },
+    {
+      "term": "Two-Sided Foliage Subsurface Transmission",
+      "aliases": [
+        "View-Dependent Leaf Translucency",
+        "Backlit Foliage SSS"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Specialized thin-surface shading model transmitting direct sunlight through thin leaves and grass blades using a Henyey-Greenstein-like view-dependent backscatter lobe (`pow(saturate(dot(V, -L)), p)`) modulated by a leaf-vein opacity/thickness mask.",
+      "formula_or_tool": "L_trans = C_sss · (pow(saturate(dot(V, -(L + N·δ))), p) + k_amb) · Thickness(uv)",
+      "tags": [
+        "foliage",
+        "subsurface-scattering",
+        "translucency",
+        "shading"
+      ]
+    },
+    {
+      "term": "Foliage Backlit Wrap Lighting",
+      "aliases": [
+        "Wrapped Diffuse Canopy Lighting",
+        "Soft Leaf Shading"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Diffuse lighting modification wrapping the `N·L` cosine term past the 90-degree terminator (`(N·L + w) / (1 + w)`) across dense canopies and grass fields to mimic warm inter-leaf diffuse bounce and soften harsh polygon card faceting.",
+      "formula_or_tool": "Diffuse_wrap = saturate((dot(N, L) + w_wrap) / (1 + w_wrap))",
+      "tags": [
+        "foliage",
+        "lighting",
+        "wrap-lighting",
+        "shading"
+      ]
+    },
+    {
+      "term": "Alpha-Hashed & Dithered Foliage Opacity",
+      "aliases": [
+        "Stochastic TAA Foliage Clipping",
+        "Screen-Door Dithered Leaves"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Replacing semi-transparent sorted leaf blending with screen-space blue-noise or interleaved-gradient-noise stochastic alpha clipping resolved over multiple frames by TAA/TSR. Eliminates transparency sorting errors and supports full deferred G-buffer lighting.",
+      "formula_or_tool": "clip(Opacity − InterleavedGradientNoise(ScreenPos, FrameIdx))",
+      "tags": [
+        "foliage",
+        "alpha-hashed",
+        "dithering",
+        "taa"
+      ]
+    },
+    {
+      "term": "Tree Impostors & Octahedral Tree Cards",
+      "aliases": [
+        "Hemi-Octahedral Impostors",
+        "Baked Multi-View Tree Sprites"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Ultra-low-cost far-LOD tree representation baking albedo, world-space normal, depth, and subsurface masks of a full 3D tree from an `N×N` grid of hemi-octahedral camera viewpoints into a texture atlas rendered onto a single camera-facing quad.",
+      "formula_or_tool": "Ryan Brucks Octahedral Impostors: 8×8 or 12×12 Hemi-Octahedral Atlas",
+      "tags": [
+        "foliage",
+        "impostors",
+        "octahedral",
+        "lod"
+      ]
+    },
+    {
+      "term": "Octahedral Impostor Parallax Blending & Frame Interpolation",
+      "aliases": [
+        "Parallax-Corrected Impostor Morphing",
+        "Depth-Warped Tree Atlas"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Fragment-shader enhancement for octahedral tree impostors that blends the three nearest barycentric baked view cells while applying per-pixel depth-map parallax ray-offsets to eliminate popping during camera orbit and maintain crisp shadow-map depth.",
+      "formula_or_tool": "Color = Σ_{k=1..3} w_k · SampleAtlas(cell_k, uv + ParallaxOffset(depth_k, ΔV_k))",
+      "tags": [
+        "foliage",
+        "impostors",
+        "parallax",
+        "octahedral"
+      ]
+    },
+    {
+      "term": "SpeedTree Procedural Wind & Smooth LOD Morphing",
+      "aliases": [
+        "SpeedTree Runtime Wind",
+        "Vertex-Interpolated Foliage LOD"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Runtime vertex shader pipeline implementing SpeedTree's physically inspired directional gust-and-ripple wind alongside smooth vertex-position morphing between discrete tree LOD tiers (`LOD_prev -> LOD_next`) so branches and leaf cards collapse smoothly without popping.",
+      "formula_or_tool": "v_morphed = lerp(v_high, v_low_target, LODTransitionAlpha)",
+      "tags": [
+        "foliage",
+        "speedtree",
+        "lod",
+        "wind"
+      ]
+    },
+    {
+      "term": "Procedural Bark & Branch Blending",
+      "aliases": [
+        "Trunk-to-Limb Seam Transition",
+        "Vertex-Blend Bark Continuity"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Shading and geometry transition technique that softly blends UV seams, normals, and moss/lichen masks where secondary branches emerge from main tree trunks using vertex-painted blend rings or world-aligned triplanar bark detail.",
+      "formula_or_tool": "Albedo/Normal = lerp(BranchMat, TrunkMat, CollarBlendWeight · HeightMask)",
+      "tags": [
+        "foliage",
+        "bark",
+        "material-blending",
+        "trees"
+      ]
+    },
+    {
+      "term": "Root-to-Ground Terrain Blending",
+      "aliases": [
+        "RVT Terrain-Foliage Blend",
+        "Runtime Virtual Texture Root Blending"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Sampling the underlying terrain's Runtime Virtual Texture (RVT) albedo, roughness, and world-space normal inside tree-root, rock, and grass-base shaders to seamlessly feather the bottom 20–50 cm of foliage meshes into soil, moss, or snow without hard intersection seams.",
+      "formula_or_tool": "Blend = saturate((WorldZ − RVT_TerrainHeight) / BlendHeight);  Mat = lerp(RVT, Bark, Blend)",
+      "tags": [
+        "foliage",
+        "rvt",
+        "terrain-blending",
+        "trees"
+      ]
+    },
+    {
+      "term": "Canopy Ambient Occlusion & Bent-Normal Tree Shading",
+      "aliases": [
+        "Baked Canopy AO",
+        "Inner-Crown Darkening"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Precomputed volumetric ambient occlusion and average unoccluded sky bent-normals baked per-vertex across a tree's foliage crown so dense inner branches read richly shadowed while outer sunlit tips catch crisp sky light and directional contrast.",
+      "formula_or_tool": "IndirectSky *= CanopyAO(v);  SpecDir = reflect(−V, BentNormal(v))",
+      "tags": [
+        "foliage",
+        "ambient-occlusion",
+        "bent-normals",
+        "trees"
+      ]
+    },
+    {
+      "term": "Leaf Card Normal Transfer",
+      "aliases": [
+        "Spherical Canopy Normals",
+        "Proxy-Volume Normal Transfer"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Replacing flat planar polygon normals on leaf cards with smooth outward-pointing normals transferred from an enclosing ellipsoid or canopy proxy mesh so foliage clusters shade as cohesive organic volumes rather than choppy intersecting planes.",
+      "formula_or_tool": "N_card = normalize(lerp(N_geom, normalize(v_pos − Center_canopy), k_transfer))",
+      "tags": [
+        "foliage",
+        "normals",
+        "trees",
+        "shading"
+      ]
+    },
+    {
+      "term": "Foliage Micro-Shadowing & Contact Grass Shadows",
+      "aliases": [
+        "Screen-Space Grass Contact Shadows",
+        "Fine-Scale Canopy Self-Shadow"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Short screen-space depth-buffer ray-marches or local heightfield self-shadowing passes that restore crisp grounding shadows underneath individual grass blades and fern fronds where standard shadow-map texel resolution is too coarse.",
+      "formula_or_tool": "4–8 Step Screen-Space Depth March along L_sun for sub-10cm Grass Contact AO",
+      "tags": [
+        "foliage",
+        "grass",
+        "contact-shadows",
+        "shadows"
+      ]
+    },
+    {
+      "term": "Masked Foliage Alpha-to-Coverage",
+      "aliases": [
+        "A2C Leaf Anti-Aliasing",
+        "Hardware MSAA Foliage Edges"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Hardware rasterizer feature converting fractional fragment alpha values along leaf margins into MSAA sub-sample coverage bitmasks (often sharpened with `fwidth` derivatives) to produce smooth, order-independent foliage edges in MSAA forward renderers.",
+      "formula_or_tool": "α_sharp = (α − Cutoff) / max(fwidth(α), ε) + 0.5  with AlphaToCoverageEnable=TRUE",
+      "tags": [
+        "foliage",
+        "alpha-to-coverage",
+        "msaa",
+        "anti-aliasing"
+      ]
+    },
+    {
+      "term": "Nanite Foliage & Virtualized Non-Alpha-Masked Geometry",
+      "aliases": [
+        "Full-Geometry Virtualized Leaves",
+        "Zero-Overdraw Nanite Trees"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Replacing alpha-masked leaf cards with fully modeled, opaque 3D needles, twigs, and individual leaves streamed via virtualized micropolygon cluster hierarchies (such as UE5 Nanite Foliage and Nanite Assemblies). Eliminates catastrophic alpha-test quad overdraw and preserves crisp volumetric silhouettes at all distances.",
+      "formula_or_tool": "Unreal Engine 5.4+ Nanite Masked/Opaque Foliage & Voxel Fallback Clusters",
+      "tags": [
+        "foliage",
+        "nanite",
+        "virtualized-geometry",
+        "trees"
+      ]
+    },
+    {
+      "term": "Stylized Grass Blade Taper & Bezier Bending Shader",
+      "aliases": [
+        "Quadratic Bezier Grass Blade",
+        "Procedural Curved Grass"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Vertex-shader grass evaluation modeling every blade from root (`p₀`), mid-control (`p₁`), and bent tip (`p₂`) along a quadratic Bézier curve with analytical derivative tangents for perfectly smooth specular highlights across wind-swept stylized fields.",
+      "formula_or_tool": "B(t) = (1−t)²p₀ + 2(1−t)t·p₁ + t²p₂;  N = cross(Side, B'(t))",
+      "tags": [
+        "foliage",
+        "grass",
+        "bezier",
+        "stylized-rendering"
+      ]
+    },
+    {
+      "term": "Seasonal Foliage Color Variation & Per-Instance Hue Shift",
+      "aliases": [
+        "Per-Instance Botanical Tint",
+        "Spatial Biome Color Noise"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Modulating leaf and grass albedo using world-space macro-noise maps combined with per-instance random seeds to break up cloned foliage repetition with natural chlorophyll variation, sunlit yellowing, autumn reds, and dry patches.",
+      "formula_or_tool": "Albedo *= lerp(TintA, TintB, WorldNoise(WorldPos.xz)) · InstanceTint(id)",
+      "tags": [
+        "foliage",
+        "variation",
+        "instancing",
+        "shading"
+      ]
+    },
+    {
+      "term": "Dynamic Foliage Burning, Charring & Snow Accumulation Masks",
+      "aliases": [
+        "Environmental Foliage State Masks",
+        "Interactive Weather Foliage"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Runtime vertex/shader masks allowing fire propagation to char leaves and curl silhouettes into blackened embers, or winter weather to accumulate upward-facing snow layers (`N·Up > τ`) that progressively weigh down branches via vertex-shader droop.",
+      "formula_or_tool": "SnowMask = smoothstep(τ₀, τ₁, N.z + SnowNoise);  WPO.z -= k_weight · SnowMask",
+      "tags": [
+        "foliage",
+        "weather",
+        "snow-accumulation",
+        "interactive-surfaces"
+      ]
+    },
+    {
+      "term": "GPU Crowd Instancing",
+      "aliases": [
+        "Indirect Multi-Draw Skinned Crowds",
+        "Instanced Skinned Characters"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Rendering thousands of animated background characters in a handful of GPU instanced draw calls by feeding per-instance world transforms, clip indices, playback timestamps, and appearance seeds through structured instance buffers rather than individual actor draw calls.",
+      "formula_or_tool": "DrawIndexedInstancedIndirect + StructuredBuffer<CrowdInstanceData>",
+      "tags": [
+        "crowds",
+        "gpu-instancing",
+        "indirect-draw",
+        "optimization"
+      ]
+    },
+    {
+      "term": "VAT Animated Crowds",
+      "aliases": [
+        "Vertex-Shader Baked Crowd Clips",
+        "Zero-Skinning Crowd Playback"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Driving massive stadiums, battlefields, or city crowds (10,000+ agents) by baking skeletal locomotion and reaction clips into shared Vertex Animation Textures sampled in the vertex shader, completely eliminating per-agent CPU skeletal evaluation and bone-matrix uploads.",
+      "formula_or_tool": "Pos = VAT.SampleLevel(float2(VertU, ClipOffset + frac(t + Seed)), 0)",
+      "tags": [
+        "crowds",
+        "vat",
+        "vertex-shader",
+        "gpu-instancing"
+      ]
+    },
+    {
+      "term": "Crowd Bone-Matrix Texture Atlas",
+      "aliases": [
+        "GPU Skinning Animation Texture",
+        "Baked Bone-Transform Texture Rows"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Memory-efficient alternative to per-vertex VAT for animated crowds that bakes 3×4 skinning matrices for every bone across keyframes into a compact RGBA16F/RGBA32F texture, allowing arbitrary modular clothing meshes sharing one skeleton to be GPU-skinned in the vertex shader with temporal blending.",
+      "formula_or_tool": "Rows = Frames × Clips, Cols = Bones × 3 Texels (48B/bone/frame)",
+      "tags": [
+        "crowds",
+        "skinning",
+        "texture-atlas",
+        "gpu-instancing"
+      ]
+    },
+    {
+      "term": "Crowd Variation Atlases & Per-Instance Color-Tinting",
+      "aliases": [
+        "Crowd Appearance Randomization",
+        "Per-Instance Palette Lookup"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Breaking up visual cloning across instanced crowd meshes using per-instance random seeds to index texture-array clothing swatches, skin-tone LUTs, dirt masks, and HSV garment color shifts inside a single shared material draw call.",
+      "formula_or_tool": "ShirtColor = PaletteLUT[InstanceID % NumPalettes] · GarmentMask(uv)",
+      "tags": [
+        "crowds",
+        "variation",
+        "instancing",
+        "materials"
+      ]
+    },
+    {
+      "term": "Modular Character Part Swapping & Mesh Merging",
+      "aliases": [
+        "Crowd Combinatorial Mesh Assembly",
+        "Sub-Mesh Bitmask Culling"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Generating thousands of visually distinct crowd silhouettes by either pre-merging random combinations of heads, hairstyles, jackets, and props into compact skeletal archetypes or toggling modular sub-parts per instance via vertex-shader collapse masks.",
+      "formula_or_tool": "InstancePartBitmask -> Collapse Inactive Sub-Mesh Vertices to NaN/0",
+      "tags": [
+        "crowds",
+        "modular-characters",
+        "instancing",
+        "optimization"
+      ]
+    },
+    {
+      "term": "Impostor Crowds",
+      "aliases": [
+        "Animated Octahedral Crowd Sprites",
+        "Flipbook Crowd Billboards"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Ultra-far LOD crowd representation rendering distant spectators or armies as single instanced camera-facing quads indexing an atlas of multi-angle, multi-frame baked walk/cheer animations. Supports 100,000+ distant crowd members in under 0.3 ms.",
+      "formula_or_tool": "UV_atlas = OctahedralAngleCell(V_rel) + AnimFrameCell(t_agent)",
+      "tags": [
+        "crowds",
+        "impostors",
+        "billboards",
+        "lod"
+      ]
+    },
+    {
+      "term": "Boids Flocking & Steering Behaviors",
+      "aliases": [
+        "Reynolds Flocking",
+        "Separation, Alignment & Cohesion"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Emergent multi-agent steering algorithm computing each agent's acceleration from three local neighbor rules—Separation (avoid crowding), Alignment (match heading), and Cohesion (steer toward local centroid)—often executed on GPU compute shaders for huge bird flocks, fish schools, and insect swarms.",
+      "formula_or_tool": "Reynolds (SIGGRAPH 1987): a = w_s·F_sep + w_a·F_align + w_c·F_coh",
+      "tags": [
+        "crowds",
+        "boids",
+        "flocking",
+        "compute-shader"
+      ]
+    },
+    {
+      "term": "Flow-Field Crowd Pathfinding & Local Avoidance",
+      "aliases": [
+        "Vector-Field Navigation",
+        "Continuum Crowds"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Grid-based macro-navigation system computing a single Dijkstra/Fast-Marching integration cost field per shared destination so thousands of crowd agents steer smoothly around walls and bottlenecks via O(1) 2D vector lookups rather than individual A* searches.",
+      "formula_or_tool": "Treuille, Cooper & Popović (SIGGRAPH 2006): v_desired = −∇Φ(x, y)",
+      "tags": [
+        "crowds",
+        "flow-fields",
+        "pathfinding",
+        "navigation"
+      ]
+    },
+    {
+      "term": "Reciprocal Velocity Obstacles",
+      "aliases": [
+        "RVO",
+        "ORCA",
+        "Optimal Reciprocal Collision Avoidance"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Geometric local crowd avoidance algorithm in which pairs of approaching agents each assume half the responsibility for resolving impending collision by projecting desired velocities onto half-plane linear constraints in velocity space. Produces natural, jitter-free sidewalk passing in dense human crowds.",
+      "formula_or_tool": "van den Berg et al. (2008/2011): Linear Program over ORCA Half-Planes",
+      "tags": [
+        "crowds",
+        "collision-avoidance",
+        "rvo",
+        "navigation"
+      ]
+    },
+    {
+      "term": "Ragdoll LOD & Distant Animation Throttling",
+      "aliases": [
+        "Crowd Simulation Tiering",
+        "Distance-Scaled Crowd Tick Rate"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Tiered crowd update framework that restricts full ragdolls, foot IK, and 60 Hz animation updates to the nearest 10–20 hero agents while throttling distant agents to low-frequency updates, baked death clips, or rigid box physics.",
+      "formula_or_tool": "Tier 0 (<15m): Full Anim+IK+Ragdoll | Tier 1 (15–50m): 15Hz VAT | Tier 2 (>50m): Impostor",
+      "tags": [
+        "crowds",
+        "lod",
+        "optimization",
+        "ragdoll"
+      ]
+    },
+    {
+      "term": "Bone-Count LOD Reduction",
+      "aliases": [
+        "Hierarchical Skeletal Pruning",
+        "Skeletal LOD Bone Stripping"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Remapping vertex skinning weights of minor distal bones (individual fingers, toes, facial joints, cloth helper bones) onto their nearest surviving parent bones in lower mesh LODs, slashing skinning matrix-palette size and animation evaluation cost for mid-distance characters.",
+      "formula_or_tool": "LOD0 (180 bones) -> LOD1 (65 bones, no fingers/face) -> LOD2 (24 torso/limb bones)",
+      "tags": [
+        "crowds",
+        "lod",
+        "skeletal-animation",
+        "skinning"
+      ]
+    },
+    {
+      "term": "Crowd Animation Phase Desynchronization",
+      "aliases": [
+        "Per-Instance Clip Time Offset",
+        "Playback-Rate Jitter"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Assigning each crowd instance a deterministic random initial phase offset and subtle playback speed variation (`±8%`) so soldiers, pedestrians, or stadium fans never march, clap, or breathe in eerie robotic unison.",
+      "formula_or_tool": "t_clip(i) = frac(t_global · (1 + 0.08·RandA(i)) + RandB(i))",
+      "tags": [
+        "crowds",
+        "variation",
+        "animation",
+        "instancing"
+      ]
+    },
+    {
+      "term": "GPU Crowd Frustum & Hi-Z Occlusion Culling",
+      "aliases": [
+        "Compute Crowd Culling",
+        "Indirect Crowd Instance Compaction"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Compute shader pass testing every crowd agent's bounding sphere against camera frustum planes and the previous frame's Hierarchical-Z depth pyramid, compacting surviving visible instances into per-LOD indirect draw buffers with zero CPU readback.",
+      "formula_or_tool": "Compute Cull (Frustum + Hi-Z + LOD Select) -> Atomic Append -> Indirect Draw",
+      "tags": [
+        "crowds",
+        "gpu-culling",
+        "hi-z",
+        "indirect-draw"
+      ]
+    },
+    {
+      "term": "Static-to-Dynamic Crowd Agent Promotion",
+      "aliases": [
+        "Hybrid Impostor-to-Actor Swap",
+        "Mass Entity Representation Switching"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Architecture (exemplified by Unreal Engine MassEntity / City Sample) that keeps thousands of background pedestrians as lightweight ECS data records rendered via VAT or impostors and seamlessly promotes an agent into a full interactive skeletal actor with physics and AI only upon player proximity or collision.",
+      "formula_or_tool": "Unreal Engine 5 MassEntity / MassRepresentation Subsystem",
+      "tags": [
+        "crowds",
+        "ecs",
+        "lod",
+        "unreal-engine"
+      ]
+    },
+    {
+      "term": "Foliage Wind Occlusion Maps",
+      "aliases": [
+        "Sheltered Canopy Wind Attenuation",
+        "Baked Wind-Exposure Maps"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Spatial texture or vertex-baked mask attenuating global wind velocity inside enclosed courtyards, caves, dense forest understories, and building leeward zones so sheltered bushes do not violently whip in storm gusts.",
+      "formula_or_tool": "WindLocal = WindGlobal · WindOcclusionMap(WorldPos.xz)",
+      "tags": [
+        "foliage",
+        "wind",
+        "occlusion",
+        "environments"
+      ]
+    },
+    {
+      "term": "Procedural Vine, Ivy & Hanging Moss Spline Growth",
+      "aliases": [
+        "Surface-Crawling Vegetation Generation",
+        "Procedural Ivy Meshing"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Spline- and raycast-driven procedural modeling system growing branching stems that adhere dynamically to arbitrary architectural walls and ruins while scattering oriented leaf clusters and hanging wind-swayed moss tendrils along the generated paths.",
+      "formula_or_tool": "Surface-Normal Random Walk + Branching Spline Tube + Instanced Leaf Clusters",
+      "tags": [
+        "foliage",
+        "procedural-generation",
+        "splines",
+        "environments"
+      ]
+    },
+    {
+      "term": "Distance-Field Foliage Interaction",
+      "aliases": [
+        "SDF Capsule Plant Bending",
+        "Global Distance Field Foliage Push"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Sampling character capsule buffers or the engine's dynamic Signed Distance Field inside foliage shaders to smoothly push leaves and overhanging branches aside around moving actors without needing an orthographic top-down bend render target.",
+      "formula_or_tool": "PushDir = normalize(∇SDF(p_world));  PushMag = saturate(1 − SDF(p_world) / R)",
+      "tags": [
+        "foliage",
+        "interactive-surfaces",
+        "sdf",
+        "vertex-shader"
+      ]
+    },
+    {
+      "term": "Tree Billboard Cross-Fade Dithering",
+      "aliases": [
+        "Stochastic Foliage LOD Transition",
+        "Dithered Mesh-to-Impostor Blend"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Simultaneously rendering outgoing 3D tree geometry and incoming octahedral billboard impostors over a brief distance band using complementary screen-space dither masks so LOD switches fade organically instead of snapping abruptly.",
+      "formula_or_tool": "clip(LODFade − Dither(px)) on HighLOD;  clip((1 − LODFade) − Dither(px)) on Impostor",
+      "tags": [
+        "foliage",
+        "lod",
+        "dithering",
+        "impostors"
+      ]
+    },
+    {
+      "term": "Underwater Kelp & Seaweed Current Deformation",
+      "aliases": [
+        "Buoyant Aquatic Foliage Wind",
+        "Current-Driven Subsea Sway"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Specialized aquatic vertex-shader deformation combining upward buoyancy stretch with slow, viscous multi-harmonic sine waves driven by underwater current vectors and caustic light projection across swaying kelp forests and seagrass beds.",
+      "formula_or_tool": "Δp = CurrentDir · A · sin(ω·t − k·h) · h² + BuoyancyUp(h)",
+      "tags": [
+        "foliage",
+        "underwater",
+        "vertex-shader",
+        "wind"
+      ]
+    },
+    {
+      "term": "Crowd Cloth & Prop Simplification LODs",
+      "aliases": [
+        "Simulated-to-Skinned Crowd Garment Fallback",
+        "Crowd Secondary-Motion Culling"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Progressive deactivation of simulated cloth capes, dangling physics props, and strand hair on crowd NPCs beyond close camera distances—replacing them seamlessly with pre-skinned or vertex-shader-rippled garment geometry to hold strict per-frame physics budgets.",
+      "formula_or_tool": "Dist > 12m: Disable Chaos Cloth -> Fallback to Skinned Base Mesh + Vertex Wind",
+      "tags": [
+        "crowds",
+        "cloth",
+        "lod",
+        "optimization"
+      ]
+    },
+    {
+      "term": "Foliage Shadow-Pass WPO Disabling",
+      "aliases": [
+        "Shadow-Map Wind Cutoff",
+        "VSM Foliage WPO Invalidation Control"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Critical Virtual Shadow Map (VSM) and cascade optimization that progressively disables vertex-shader wind displacement inside shadow-casting passes beyond a tunable distance threshold so distant swaying trees do not continuously invalidate cached shadow-map pages.",
+      "formula_or_tool": "Unreal Engine r.Shadow.Virtual.Cache.WPO / WorldPositionOffsetDisableDistance",
+      "tags": [
+        "foliage",
+        "shadows",
+        "vsm",
+        "optimization"
+      ]
+    },
+    {
+      "term": "Instanced Foliage Hierarchical Spatial Partitioning",
+      "aliases": [
+        "HISM",
+        "Hierarchical Instanced Static Mesh Cluster Tree"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Spatial BVH/cluster tree partitioning millions of static foliage instances into spatially coherent draw clusters so frustum culling, occlusion culling, and per-cluster LOD selection execute efficiently without iterating over individual blades or trees on the CPU.",
+      "formula_or_tool": "Unreal Engine HierarchicalInstancedStaticMesh (HISM) / Unity BatchRendererGroup",
+      "tags": [
+        "foliage",
+        "instancing",
+        "spatial-partitioning",
+        "lod"
+      ]
+    },
+    {
+      "term": "GPU Crowd Material Data Packing",
+      "aliases": [
+        "Per-Instance Custom Data Buffer",
+        "Zero-Overhead Crowd Shader Parameters"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Packing per-agent animation clip index, normalized phase time, clothing tint ID, damage wear, and LOD blend factor into 16–32 bytes of GPU custom-instance float data so every agent in a single instanced draw call exhibits unique animation and appearance.",
+      "formula_or_tool": "PerInstanceCustomData[4] = {ClipAndTime, HueTint, WearDirt, FadeLOD}",
+      "tags": [
+        "crowds",
+        "gpu-instancing",
+        "data-packing",
+        "shaders"
+      ]
+    },
+    {
+      "term": "Crowd Ragdoll Impulse Cascade & Domino Physics",
+      "aliases": [
+        "Localized Crowd Knockback",
+        "Hybrid Dynamic Crowd Promotion"
+      ],
+      "subcategory": "Foliage, Vegetation & Crowd Rendering",
+      "definition": "Gameplay-driven transition where an explosion, vehicle impact, or melee sweep promotes only intersecting crowd agents inside an impulse sphere into active ragdolls while immediately triggering panicked flee steering in surrounding non-impacted agents.",
+      "formula_or_tool": "SphereOverlap(CrowdECS) -> PromoteToRagdoll(r < R_blast) + FleeVector(r < R_panic)",
+      "tags": [
+        "crowds",
+        "ragdoll",
+        "physics-animation",
+        "gameplay"
+      ]
+    }
+  ]
+}
