@@ -1,0 +1,50 @@
+{
+  "schema": "teleion.game_assets_export_manifest.v1",
+  "exported_count": 3,
+  "total_triangles": 16384,
+  "total_vertices": 12352,
+  "assets": [
+    {
+      "asset_id": "m1a4_main_battle_tank",
+      "asset_title": "M1-A4 Main Battle Tank",
+      "submesh_count": 5,
+      "material_count": 4,
+      "vertex_count": 3472,
+      "triangle_count": 3212,
+      "binary_buffer_bytes": 149648,
+      "min_radial_segments": 32,
+      "smooth_normals": true,
+      "gltf_relpath": "exports/m1a4_main_battle_tank.gltf",
+      "gltf_file_bytes": 204579,
+      "material_manifest_relpath": "exports/m1a4_main_battle_tank.engine_materials.json"
+    },
+    {
+      "asset_id": "apex_gt3_carbon_supercar",
+      "asset_title": "Apex GT3 Carbon Supercar",
+      "submesh_count": 4,
+      "material_count": 4,
+      "vertex_count": 6079,
+      "triangle_count": 9668,
+      "binary_buffer_bytes": 310544,
+      "min_radial_segments": 32,
+      "smooth_normals": true,
+      "gltf_relpath": "exports/apex_gt3_carbon_supercar.gltf",
+      "gltf_file_bytes": 418602,
+      "material_manifest_relpath": "exports/apex_gt3_carbon_supercar.engine_materials.json"
+    },
+    {
+      "asset_id": "f29_stealth_fighter_jet",
+      "asset_title": "F-29 Supersonic Stealth Fighter Jet",
+      "submesh_count": 4,
+      "material_count": 4,
+      "vertex_count": 2801,
+      "triangle_count": 3504,
+      "binary_buffer_bytes": 131680,
+      "min_radial_segments": 32,
+      "smooth_normals": true,
+      "gltf_relpath": "exports/f29_stealth_fighter_jet.gltf",
+      "gltf_file_bytes": 179930,
+      "material_manifest_relpath": "exports/f29_stealth_fighter_jet.engine_materials.json"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "source": {
+    "nasa_id": "jsc2022m000091_Crew_4_Broll_4K_20220325",
+    "title": "NASA Crew-4 Astronauts Training B-Roll (Clean 16:9 Public Domain)",
+    "license": "US Government Public Domain (NASA)",
+    "content_safety": "FAMILY_SAFE_G (100% clothed NASA Crew-4 astronauts in flight suits, zero text overlays)",
+    "mp4_url": "https://images-assets.nasa.gov/video/jsc2022m000091_Crew_4_Broll_4K_20220325/jsc2022m000091_Crew_4_Broll_4K_20220325~preview.mp4",
+    "source_page": "https://images.nasa.gov/details/jsc2022m000091_Crew_4_Broll_4K_20220325"
+  },
+  "downloaded_clip": {
+    "file_relpath": "fetched_clean_media/nasa_crew4_broll_pd.mp4",
+    "size_bytes": 7707896,
+    "size_mb": 7.351,
+    "duration_sec": 93.03,
+    "width": 480,
+    "height": 270,
+    "codec": "h264",
+    "r_frame_rate": "30/1"
+  },
+  "extracted_frame_sec": 22.06,
+  "stereo_metrics": {
+    "max_disparity_px": 12.0,
+    "convergence_depth": 0.45,
+    "mean_lr_abs_diff_u8": 10.057,
+    "depth_min": 0.0,
+    "depth_max": 1.0,
+    "depth_mean": 0.4229
+  },
+  "looks_rendered": [
+    "LOOK 01 \u00b7 ACES NEUTRAL BROADCAST",
+    "LOOK 02 \u00b7 ORBITAL COOL TELEMETRY",
+    "LOOK 03 \u00b7 35MM KODAK 2383 WARM",
+    "LOOK 04 \u00b7 ARCHIVAL SILVER MONO"
+  ],
+  "proof_image": {
+    "relpath": "outputs/clean_public_domain_stereo_proof.jpg",
+    "width": 1920,
+    "height": 1240,
+    "size_bytes": 354740,
+    "size_mib": 0.338,
+    "jpeg_quality": 90,
+    "within_1_2_mib_budget": true
+  }
+}

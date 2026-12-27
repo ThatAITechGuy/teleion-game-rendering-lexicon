@@ -1,0 +1,288 @@
+{
+  "schema": "teleion.multi_engine_material_manifest.v1",
+  "asset_id": "m1a4_main_battle_tank",
+  "asset_title": "M1-A4 Main Battle Tank",
+  "gltf_relpath": "exports/m1a4_main_battle_tank.gltf",
+  "geometry_stats": {
+    "asset_id": "m1a4_main_battle_tank",
+    "asset_title": "M1-A4 Main Battle Tank",
+    "submesh_count": 5,
+    "material_count": 4,
+    "vertex_count": 3472,
+    "triangle_count": 3212,
+    "binary_buffer_bytes": 149648,
+    "min_radial_segments": 32,
+    "smooth_normals": true
+  },
+  "color_management": {
+    "working_space": "Linear Rec.709 / sRGB",
+    "tone_mapping": "ACESFilmic",
+    "smooth_normals_only": true
+  },
+  "materials": [
+    {
+      "name": "M1A4_Composite_CARC_Armor",
+      "notes": "Olive-drab CARC composite armor plate with dust wear & weld-seam normal map",
+      "gltf_pbr": {
+        "base_color_rgba": [
+          0.35,
+          0.39,
+          0.29,
+          1.0
+        ],
+        "metallic": 0.24,
+        "roughness": 0.72,
+        "clearcoat": 0.0,
+        "clearcoat_roughness": 0.08,
+        "ior": 1.5,
+        "alpha_mode": "OPAQUE"
+      },
+      "unreal_engine_5_5": {
+        "shading_model": "MSM_DefaultLit",
+        "lumen_surface_cache_ready": true,
+        "nanite_smooth_normals": true,
+        "parameters": {
+          "BaseColor": {
+            "R": 0.35,
+            "G": 0.39,
+            "B": 0.29,
+            "A": 1.0
+          },
+          "Metallic": 0.24,
+          "Roughness": 0.72,
+          "ClearCoat": 0.0,
+          "ClearCoatRoughness": 0.08
+        }
+      },
+      "unity_hdrp": {
+        "shader": "HDRP/Lit",
+        "surface_type": "Opaque",
+        "properties": {
+          "_BaseColor": [
+            0.35,
+            0.39,
+            0.29,
+            1.0
+          ],
+          "_Metallic": 0.24,
+          "_Smoothness": 0.28,
+          "_CoatMask": 0.0
+        }
+      },
+      "godot_4": {
+        "resource_type": "StandardMaterial3D",
+        "properties": {
+          "albedo_color": [
+            0.35,
+            0.39,
+            0.29,
+            1.0
+          ],
+          "metallic": 0.24,
+          "roughness": 0.72,
+          "clearcoat_enabled": false,
+          "clearcoat": 0.0,
+          "clearcoat_roughness": 0.08
+        }
+      }
+    },
+    {
+      "name": "M1A4_Thermal_Gun_Steel",
+      "notes": "120mm smoothbore thermal shroud & bore evacuator alloy",
+      "gltf_pbr": {
+        "base_color_rgba": [
+          0.24,
+          0.27,
+          0.23,
+          1.0
+        ],
+        "metallic": 0.66,
+        "roughness": 0.44,
+        "clearcoat": 0.0,
+        "clearcoat_roughness": 0.08,
+        "ior": 1.5,
+        "alpha_mode": "OPAQUE"
+      },
+      "unreal_engine_5_5": {
+        "shading_model": "MSM_DefaultLit",
+        "lumen_surface_cache_ready": true,
+        "nanite_smooth_normals": true,
+        "parameters": {
+          "BaseColor": {
+            "R": 0.24,
+            "G": 0.27,
+            "B": 0.23,
+            "A": 1.0
+          },
+          "Metallic": 0.66,
+          "Roughness": 0.44,
+          "ClearCoat": 0.0,
+          "ClearCoatRoughness": 0.08
+        }
+      },
+      "unity_hdrp": {
+        "shader": "HDRP/Lit",
+        "surface_type": "Opaque",
+        "properties": {
+          "_BaseColor": [
+            0.24,
+            0.27,
+            0.23,
+            1.0
+          ],
+          "_Metallic": 0.66,
+          "_Smoothness": 0.56,
+          "_CoatMask": 0.0
+        }
+      },
+      "godot_4": {
+        "resource_type": "StandardMaterial3D",
+        "properties": {
+          "albedo_color": [
+            0.24,
+            0.27,
+            0.23,
+            1.0
+          ],
+          "metallic": 0.66,
+          "roughness": 0.44,
+          "clearcoat_enabled": false,
+          "clearcoat": 0.0,
+          "clearcoat_roughness": 0.08
+        }
+      }
+    },
+    {
+      "name": "M1A4_Rubber_Pad_Track",
+      "notes": "Articulated rubber-padded track links & road-wheel tires",
+      "gltf_pbr": {
+        "base_color_rgba": [
+          0.14,
+          0.14,
+          0.13,
+          1.0
+        ],
+        "metallic": 0.14,
+        "roughness": 0.88,
+        "clearcoat": 0.0,
+        "clearcoat_roughness": 0.08,
+        "ior": 1.5,
+        "alpha_mode": "OPAQUE"
+      },
+      "unreal_engine_5_5": {
+        "shading_model": "MSM_DefaultLit",
+        "lumen_surface_cache_ready": true,
+        "nanite_smooth_normals": true,
+        "parameters": {
+          "BaseColor": {
+            "R": 0.14,
+            "G": 0.14,
+            "B": 0.13,
+            "A": 1.0
+          },
+          "Metallic": 0.14,
+          "Roughness": 0.88,
+          "ClearCoat": 0.0,
+          "ClearCoatRoughness": 0.08
+        }
+      },
+      "unity_hdrp": {
+        "shader": "HDRP/Lit",
+        "surface_type": "Opaque",
+        "properties": {
+          "_BaseColor": [
+            0.14,
+            0.14,
+            0.13,
+            1.0
+          ],
+          "_Metallic": 0.14,
+          "_Smoothness": 0.12,
+          "_CoatMask": 0.0
+        }
+      },
+      "godot_4": {
+        "resource_type": "StandardMaterial3D",
+        "properties": {
+          "albedo_color": [
+            0.14,
+            0.14,
+            0.13,
+            1.0
+          ],
+          "metallic": 0.14,
+          "roughness": 0.88,
+          "clearcoat_enabled": false,
+          "clearcoat": 0.0,
+          "clearcoat_roughness": 0.08
+        }
+      }
+    },
+    {
+      "name": "M1A4_Thermal_Optics_Glass",
+      "notes": "Anti-reflective thermal sight and cupola periscope glass",
+      "gltf_pbr": {
+        "base_color_rgba": [
+          0.08,
+          0.22,
+          0.28,
+          1.0
+        ],
+        "metallic": 0.12,
+        "roughness": 0.08,
+        "clearcoat": 1.0,
+        "clearcoat_roughness": 0.05,
+        "ior": 1.5,
+        "alpha_mode": "OPAQUE"
+      },
+      "unreal_engine_5_5": {
+        "shading_model": "MSM_ClearCoat",
+        "lumen_surface_cache_ready": true,
+        "nanite_smooth_normals": true,
+        "parameters": {
+          "BaseColor": {
+            "R": 0.08,
+            "G": 0.22,
+            "B": 0.28,
+            "A": 1.0
+          },
+          "Metallic": 0.12,
+          "Roughness": 0.08,
+          "ClearCoat": 1.0,
+          "ClearCoatRoughness": 0.05
+        }
+      },
+      "unity_hdrp": {
+        "shader": "HDRP/Lit",
+        "surface_type": "Opaque",
+        "properties": {
+          "_BaseColor": [
+            0.08,
+            0.22,
+            0.28,
+            1.0
+          ],
+          "_Metallic": 0.12,
+          "_Smoothness": 0.92,
+          "_CoatMask": 1.0
+        }
+      },
+      "godot_4": {
+        "resource_type": "StandardMaterial3D",
+        "properties": {
+          "albedo_color": [
+            0.08,
+            0.22,
+            0.28,
+            1.0
+          ],
+          "metallic": 0.12,
+          "roughness": 0.08,
+          "clearcoat_enabled": true,
+          "clearcoat": 1.0,
+          "clearcoat_roughness": 0.05
+        }
+      }
+    }
+  ]
+}

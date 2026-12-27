@@ -1,0 +1,68 @@
+{
+  "schema": "teleion.showroom_qa_report.v1",
+  "resolution": "1280x720",
+  "captures_count": 3,
+  "all_photoreal_pass": true,
+  "captures": [
+    {
+      "asset": "tank",
+      "rig": "desert",
+      "label": "M1-A4 Main Battle Tank (Desert Noon ACES)",
+      "relpath": "qa/qa_tank.png",
+      "size_bytes": 578655,
+      "photoreal_eval": {
+        "verdict": "PASS_CINEMA",
+        "photoreal_score": 84.23,
+        "natural_spectral_slope": 2.419,
+        "spectral_fit_r2": 0.9889,
+        "lowpoly_facet_risk": 0.4705,
+        "synthetic_fractal_risk": 0.0303,
+        "exposure_and_aces_score": 100.0,
+        "micro_detail_energy": 75.71,
+        "verdict_reasons": [
+          "Meets Cinema fidelity (score=84.2, beta=2.42, exposure_aces=100.0; moderate flat-surface smoothness risk=0.471)."
+        ]
+      }
+    },
+    {
+      "asset": "supercar",
+      "rig": "tarmac",
+      "label": "Apex GT3 Carbon Supercar (Wet Tarmac Dusk ACES)",
+      "relpath": "qa/qa_supercar.png",
+      "size_bytes": 633879,
+      "photoreal_eval": {
+        "verdict": "PASS_CINEMA",
+        "photoreal_score": 83.3,
+        "natural_spectral_slope": 2.403,
+        "spectral_fit_r2": 0.984,
+        "lowpoly_facet_risk": 0.4232,
+        "synthetic_fractal_risk": 0.1418,
+        "exposure_and_aces_score": 100.0,
+        "micro_detail_energy": 76.52,
+        "verdict_reasons": [
+          "Meets Cinema fidelity (score=83.3, beta=2.40, exposure_aces=100.0; moderate flat-surface smoothness risk=0.423)."
+        ]
+      }
+    },
+    {
+      "asset": "jet",
+      "rig": "hangar",
+      "label": "F-29 Stealth Fighter Jet (Hangar Rim ACES)",
+      "relpath": "qa/qa_fighter_jet.png",
+      "size_bytes": 714122,
+      "photoreal_eval": {
+        "verdict": "PASS_CINEMA",
+        "photoreal_score": 87.88,
+        "natural_spectral_slope": 2.683,
+        "spectral_fit_r2": 0.987,
+        "lowpoly_facet_risk": 0.3402,
+        "synthetic_fractal_risk": 0.0,
+        "exposure_and_aces_score": 100.0,
+        "micro_detail_energy": 76.68,
+        "verdict_reasons": [
+          "Meets Cinema fidelity (score=87.9, beta=2.68, exposure_aces=100.0; moderate flat-surface smoothness risk=0.340)."
+        ]
+      }
+    }
+  ]
+}

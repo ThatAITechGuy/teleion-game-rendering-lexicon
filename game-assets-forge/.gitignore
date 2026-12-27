@@ -1,0 +1,15 @@
+# Raw downloaded public-domain videos (kept locally <= 8 MB, excluded from Git)
+fetched_clean_media/
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.y4m
+
+# Python caches & OS junk
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.DS_Store

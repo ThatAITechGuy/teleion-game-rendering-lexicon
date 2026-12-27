@@ -1,0 +1,288 @@
+{
+  "schema": "teleion.multi_engine_material_manifest.v1",
+  "asset_id": "apex_gt3_carbon_supercar",
+  "asset_title": "Apex GT3 Carbon Supercar",
+  "gltf_relpath": "exports/apex_gt3_carbon_supercar.gltf",
+  "geometry_stats": {
+    "asset_id": "apex_gt3_carbon_supercar",
+    "asset_title": "Apex GT3 Carbon Supercar",
+    "submesh_count": 4,
+    "material_count": 4,
+    "vertex_count": 6079,
+    "triangle_count": 9668,
+    "binary_buffer_bytes": 310544,
+    "min_radial_segments": 32,
+    "smooth_normals": true
+  },
+  "color_management": {
+    "working_space": "Linear Rec.709 / sRGB",
+    "tone_mapping": "ACESFilmic",
+    "smooth_normals_only": true
+  },
+  "materials": [
+    {
+      "name": "ApexGT3_Rosso_Metallic_Clearcoat",
+      "notes": "Dual-lobe automotive metallic clearcoat paint",
+      "gltf_pbr": {
+        "base_color_rgba": [
+          0.71,
+          0.11,
+          0.14,
+          1.0
+        ],
+        "metallic": 0.58,
+        "roughness": 0.2,
+        "clearcoat": 1.0,
+        "clearcoat_roughness": 0.05,
+        "ior": 1.5,
+        "alpha_mode": "OPAQUE"
+      },
+      "unreal_engine_5_5": {
+        "shading_model": "MSM_ClearCoat",
+        "lumen_surface_cache_ready": true,
+        "nanite_smooth_normals": true,
+        "parameters": {
+          "BaseColor": {
+            "R": 0.71,
+            "G": 0.11,
+            "B": 0.14,
+            "A": 1.0
+          },
+          "Metallic": 0.58,
+          "Roughness": 0.2,
+          "ClearCoat": 1.0,
+          "ClearCoatRoughness": 0.05
+        }
+      },
+      "unity_hdrp": {
+        "shader": "HDRP/Lit",
+        "surface_type": "Opaque",
+        "properties": {
+          "_BaseColor": [
+            0.71,
+            0.11,
+            0.14,
+            1.0
+          ],
+          "_Metallic": 0.58,
+          "_Smoothness": 0.8,
+          "_CoatMask": 1.0
+        }
+      },
+      "godot_4": {
+        "resource_type": "StandardMaterial3D",
+        "properties": {
+          "albedo_color": [
+            0.71,
+            0.11,
+            0.14,
+            1.0
+          ],
+          "metallic": 0.58,
+          "roughness": 0.2,
+          "clearcoat_enabled": true,
+          "clearcoat": 1.0,
+          "clearcoat_roughness": 0.05
+        }
+      }
+    },
+    {
+      "name": "ApexGT3_Twill_Carbon_Fiber",
+      "notes": "Anisotropic 2x2 woven carbon-fiber splitter, diffuser, and swan-neck wing",
+      "gltf_pbr": {
+        "base_color_rgba": [
+          0.12,
+          0.13,
+          0.15,
+          1.0
+        ],
+        "metallic": 0.22,
+        "roughness": 0.26,
+        "clearcoat": 0.95,
+        "clearcoat_roughness": 0.09,
+        "ior": 1.5,
+        "alpha_mode": "OPAQUE"
+      },
+      "unreal_engine_5_5": {
+        "shading_model": "MSM_ClearCoat",
+        "lumen_surface_cache_ready": true,
+        "nanite_smooth_normals": true,
+        "parameters": {
+          "BaseColor": {
+            "R": 0.12,
+            "G": 0.13,
+            "B": 0.15,
+            "A": 1.0
+          },
+          "Metallic": 0.22,
+          "Roughness": 0.26,
+          "ClearCoat": 0.95,
+          "ClearCoatRoughness": 0.09
+        }
+      },
+      "unity_hdrp": {
+        "shader": "HDRP/Lit",
+        "surface_type": "Opaque",
+        "properties": {
+          "_BaseColor": [
+            0.12,
+            0.13,
+            0.15,
+            1.0
+          ],
+          "_Metallic": 0.22,
+          "_Smoothness": 0.74,
+          "_CoatMask": 0.95
+        }
+      },
+      "godot_4": {
+        "resource_type": "StandardMaterial3D",
+        "properties": {
+          "albedo_color": [
+            0.12,
+            0.13,
+            0.15,
+            1.0
+          ],
+          "metallic": 0.22,
+          "roughness": 0.26,
+          "clearcoat_enabled": true,
+          "clearcoat": 0.95,
+          "clearcoat_roughness": 0.09
+        }
+      }
+    },
+    {
+      "name": "ApexGT3_Tinted_Canopy_Glass",
+      "notes": "Tinted laminated motorsport polycarbonate canopy",
+      "gltf_pbr": {
+        "base_color_rgba": [
+          0.07,
+          0.1,
+          0.14,
+          0.88
+        ],
+        "metallic": 0.1,
+        "roughness": 0.05,
+        "clearcoat": 1.0,
+        "clearcoat_roughness": 0.04,
+        "ior": 1.52,
+        "alpha_mode": "BLEND"
+      },
+      "unreal_engine_5_5": {
+        "shading_model": "MSM_ThinTranslucent",
+        "lumen_surface_cache_ready": true,
+        "nanite_smooth_normals": true,
+        "parameters": {
+          "BaseColor": {
+            "R": 0.07,
+            "G": 0.1,
+            "B": 0.14,
+            "A": 0.88
+          },
+          "Metallic": 0.1,
+          "Roughness": 0.05,
+          "ClearCoat": 1.0,
+          "ClearCoatRoughness": 0.04
+        }
+      },
+      "unity_hdrp": {
+        "shader": "HDRP/Lit",
+        "surface_type": "Transparent",
+        "properties": {
+          "_BaseColor": [
+            0.07,
+            0.1,
+            0.14,
+            0.88
+          ],
+          "_Metallic": 0.1,
+          "_Smoothness": 0.95,
+          "_CoatMask": 1.0
+        }
+      },
+      "godot_4": {
+        "resource_type": "StandardMaterial3D",
+        "properties": {
+          "albedo_color": [
+            0.07,
+            0.1,
+            0.14,
+            0.88
+          ],
+          "metallic": 0.1,
+          "roughness": 0.05,
+          "clearcoat_enabled": true,
+          "clearcoat": 1.0,
+          "clearcoat_roughness": 0.04
+        }
+      }
+    },
+    {
+      "name": "ApexGT3_Forged_Alloy_And_Rubber",
+      "notes": "32-segment slick tires, forged alloy barrels, and carbon-ceramic discs",
+      "gltf_pbr": {
+        "base_color_rgba": [
+          0.18,
+          0.19,
+          0.22,
+          1.0
+        ],
+        "metallic": 0.45,
+        "roughness": 0.52,
+        "clearcoat": 0.0,
+        "clearcoat_roughness": 0.08,
+        "ior": 1.5,
+        "alpha_mode": "OPAQUE"
+      },
+      "unreal_engine_5_5": {
+        "shading_model": "MSM_DefaultLit",
+        "lumen_surface_cache_ready": true,
+        "nanite_smooth_normals": true,
+        "parameters": {
+          "BaseColor": {
+            "R": 0.18,
+            "G": 0.19,
+            "B": 0.22,
+            "A": 1.0
+          },
+          "Metallic": 0.45,
+          "Roughness": 0.52,
+          "ClearCoat": 0.0,
+          "ClearCoatRoughness": 0.08
+        }
+      },
+      "unity_hdrp": {
+        "shader": "HDRP/Lit",
+        "surface_type": "Opaque",
+        "properties": {
+          "_BaseColor": [
+            0.18,
+            0.19,
+            0.22,
+            1.0
+          ],
+          "_Metallic": 0.45,
+          "_Smoothness": 0.48,
+          "_CoatMask": 0.0
+        }
+      },
+      "godot_4": {
+        "resource_type": "StandardMaterial3D",
+        "properties": {
+          "albedo_color": [
+            0.18,
+            0.19,
+            0.22,
+            1.0
+          ],
+          "metallic": 0.45,
+          "roughness": 0.52,
+          "clearcoat_enabled": false,
+          "clearcoat": 0.0,
+          "clearcoat_roughness": 0.08
+        }
+      }
+    }
+  ]
+}

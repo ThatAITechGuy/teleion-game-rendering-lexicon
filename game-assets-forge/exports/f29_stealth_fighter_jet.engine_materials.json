@@ -1,0 +1,288 @@
+{
+  "schema": "teleion.multi_engine_material_manifest.v1",
+  "asset_id": "f29_stealth_fighter_jet",
+  "asset_title": "F-29 Supersonic Stealth Fighter Jet",
+  "gltf_relpath": "exports/f29_stealth_fighter_jet.gltf",
+  "geometry_stats": {
+    "asset_id": "f29_stealth_fighter_jet",
+    "asset_title": "F-29 Supersonic Stealth Fighter Jet",
+    "submesh_count": 4,
+    "material_count": 4,
+    "vertex_count": 2801,
+    "triangle_count": 3504,
+    "binary_buffer_bytes": 131680,
+    "min_radial_segments": 32,
+    "smooth_normals": true
+  },
+  "color_management": {
+    "working_space": "Linear Rec.709 / sRGB",
+    "tone_mapping": "ACESFilmic",
+    "smooth_normals_only": true
+  },
+  "materials": [
+    {
+      "name": "F29_RAM_Dark_Titanium_Airframe",
+      "notes": "Sawtooth-seam radar-absorbent dark titanium alloy skin",
+      "gltf_pbr": {
+        "base_color_rgba": [
+          0.3,
+          0.33,
+          0.38,
+          1.0
+        ],
+        "metallic": 0.74,
+        "roughness": 0.42,
+        "clearcoat": 0.0,
+        "clearcoat_roughness": 0.08,
+        "ior": 1.5,
+        "alpha_mode": "OPAQUE"
+      },
+      "unreal_engine_5_5": {
+        "shading_model": "MSM_DefaultLit",
+        "lumen_surface_cache_ready": true,
+        "nanite_smooth_normals": true,
+        "parameters": {
+          "BaseColor": {
+            "R": 0.3,
+            "G": 0.33,
+            "B": 0.38,
+            "A": 1.0
+          },
+          "Metallic": 0.74,
+          "Roughness": 0.42,
+          "ClearCoat": 0.0,
+          "ClearCoatRoughness": 0.08
+        }
+      },
+      "unity_hdrp": {
+        "shader": "HDRP/Lit",
+        "surface_type": "Opaque",
+        "properties": {
+          "_BaseColor": [
+            0.3,
+            0.33,
+            0.38,
+            1.0
+          ],
+          "_Metallic": 0.74,
+          "_Smoothness": 0.58,
+          "_CoatMask": 0.0
+        }
+      },
+      "godot_4": {
+        "resource_type": "StandardMaterial3D",
+        "properties": {
+          "albedo_color": [
+            0.3,
+            0.33,
+            0.38,
+            1.0
+          ],
+          "metallic": 0.74,
+          "roughness": 0.42,
+          "clearcoat_enabled": false,
+          "clearcoat": 0.0,
+          "clearcoat_roughness": 0.08
+        }
+      }
+    },
+    {
+      "name": "F29_Gold_Polycarbonate_Canopy",
+      "notes": "Indium-tin-oxide gold-tinted stealth cockpit canopy",
+      "gltf_pbr": {
+        "base_color_rgba": [
+          0.61,
+          0.48,
+          0.18,
+          0.86
+        ],
+        "metallic": 0.28,
+        "roughness": 0.06,
+        "clearcoat": 1.0,
+        "clearcoat_roughness": 0.04,
+        "ior": 1.58,
+        "alpha_mode": "BLEND"
+      },
+      "unreal_engine_5_5": {
+        "shading_model": "MSM_ThinTranslucent",
+        "lumen_surface_cache_ready": true,
+        "nanite_smooth_normals": true,
+        "parameters": {
+          "BaseColor": {
+            "R": 0.61,
+            "G": 0.48,
+            "B": 0.18,
+            "A": 0.86
+          },
+          "Metallic": 0.28,
+          "Roughness": 0.06,
+          "ClearCoat": 1.0,
+          "ClearCoatRoughness": 0.04
+        }
+      },
+      "unity_hdrp": {
+        "shader": "HDRP/Lit",
+        "surface_type": "Transparent",
+        "properties": {
+          "_BaseColor": [
+            0.61,
+            0.48,
+            0.18,
+            0.86
+          ],
+          "_Metallic": 0.28,
+          "_Smoothness": 0.94,
+          "_CoatMask": 1.0
+        }
+      },
+      "godot_4": {
+        "resource_type": "StandardMaterial3D",
+        "properties": {
+          "albedo_color": [
+            0.61,
+            0.48,
+            0.18,
+            0.86
+          ],
+          "metallic": 0.28,
+          "roughness": 0.06,
+          "clearcoat_enabled": true,
+          "clearcoat": 1.0,
+          "clearcoat_roughness": 0.04
+        }
+      }
+    },
+    {
+      "name": "F29_HeatBlued_Titanium_Nozzle",
+      "notes": "32-segment vectoring afterburner petals with thermal core glow",
+      "gltf_pbr": {
+        "base_color_rgba": [
+          0.36,
+          0.39,
+          0.45,
+          1.0
+        ],
+        "metallic": 0.9,
+        "roughness": 0.28,
+        "clearcoat": 0.0,
+        "clearcoat_roughness": 0.08,
+        "ior": 1.5,
+        "alpha_mode": "OPAQUE"
+      },
+      "unreal_engine_5_5": {
+        "shading_model": "MSM_DefaultLit",
+        "lumen_surface_cache_ready": true,
+        "nanite_smooth_normals": true,
+        "parameters": {
+          "BaseColor": {
+            "R": 0.36,
+            "G": 0.39,
+            "B": 0.45,
+            "A": 1.0
+          },
+          "Metallic": 0.9,
+          "Roughness": 0.28,
+          "ClearCoat": 0.0,
+          "ClearCoatRoughness": 0.08
+        }
+      },
+      "unity_hdrp": {
+        "shader": "HDRP/Lit",
+        "surface_type": "Opaque",
+        "properties": {
+          "_BaseColor": [
+            0.36,
+            0.39,
+            0.45,
+            1.0
+          ],
+          "_Metallic": 0.9,
+          "_Smoothness": 0.72,
+          "_CoatMask": 0.0
+        }
+      },
+      "godot_4": {
+        "resource_type": "StandardMaterial3D",
+        "properties": {
+          "albedo_color": [
+            0.36,
+            0.39,
+            0.45,
+            1.0
+          ],
+          "metallic": 0.9,
+          "roughness": 0.28,
+          "clearcoat_enabled": false,
+          "clearcoat": 0.0,
+          "clearcoat_roughness": 0.08
+        }
+      }
+    },
+    {
+      "name": "F29_Landing_Gear_Assembly",
+      "notes": "Chrome oleo struts and 32-segment aircraft landing tires",
+      "gltf_pbr": {
+        "base_color_rgba": [
+          0.22,
+          0.24,
+          0.27,
+          1.0
+        ],
+        "metallic": 0.58,
+        "roughness": 0.48,
+        "clearcoat": 0.0,
+        "clearcoat_roughness": 0.08,
+        "ior": 1.5,
+        "alpha_mode": "OPAQUE"
+      },
+      "unreal_engine_5_5": {
+        "shading_model": "MSM_DefaultLit",
+        "lumen_surface_cache_ready": true,
+        "nanite_smooth_normals": true,
+        "parameters": {
+          "BaseColor": {
+            "R": 0.22,
+            "G": 0.24,
+            "B": 0.27,
+            "A": 1.0
+          },
+          "Metallic": 0.58,
+          "Roughness": 0.48,
+          "ClearCoat": 0.0,
+          "ClearCoatRoughness": 0.08
+        }
+      },
+      "unity_hdrp": {
+        "shader": "HDRP/Lit",
+        "surface_type": "Opaque",
+        "properties": {
+          "_BaseColor": [
+            0.22,
+            0.24,
+            0.27,
+            1.0
+          ],
+          "_Metallic": 0.58,
+          "_Smoothness": 0.52,
+          "_CoatMask": 0.0
+        }
+      },
+      "godot_4": {
+        "resource_type": "StandardMaterial3D",
+        "properties": {
+          "albedo_color": [
+            0.22,
+            0.24,
+            0.27,
+            1.0
+          ],
+          "metallic": 0.58,
+          "roughness": 0.48,
+          "clearcoat_enabled": false,
+          "clearcoat": 0.0,
+          "clearcoat_roughness": 0.08
+        }
+      }
+    }
+  ]
+}

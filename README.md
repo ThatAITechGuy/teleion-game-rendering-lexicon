@@ -4,6 +4,11 @@
 > **Offline 10-Domain Real-Time Graphics, Optical Refraction, PBR Microgeometry & Shader Math Reference (`98.8 PASS_ULTRAREAL` capstone visual).**
 
 ---
+
+![Hyperreal 3D Game Engine Asset Targets — Main Battle Tank, GT3 Supercar, Stealth Fighter Jet](assets/gallery_game_assets_tank_car_jet.jpg)
+
+> **Included in `game-assets-forge/`:** 52 live-verified open 3D assets & family-safe public-domain videos, interactive WebGL2/Three.js PBR showroom (`0 BLOCK / 0 WARN`), and 3 exported glTF 2.0 smooth-normal `.gltf` meshes (Tank, GT3 Supercar, F-29 Stealth Jet) + UE5.5/Unity/Godot material specs.
+
 <!-- /TELEION_CAPSTONE_HERO -->
 
 # Video Game Rendering Industry Lexicon & Dynamic Multi-Layer Harness Suite (2,918 Unique Terms)
