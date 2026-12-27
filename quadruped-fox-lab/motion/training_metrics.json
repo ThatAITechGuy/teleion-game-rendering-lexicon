@@ -1,0 +1,174 @@
+{
+  "train_samples": 7560,
+  "val_samples_contiguous_holdout": 1980,
+  "epochs": 220,
+  "train_wall_seconds": 20.61,
+  "val_joint_mae_rad": 0.01023,
+  "val_joint_mae_deg": 0.586,
+  "val_joint_rmse_rad": 0.01962,
+  "val_contact_accuracy_pct": 99.44,
+  "gating_softmax_max_sum_err": 0.0,
+  "per_gait_validation": {
+    "idle_alert": {
+      "samples": 360,
+      "joint_mae_rad": 0.00695,
+      "contact_acc_pct": 99.79,
+      "mean_expert_weights": [
+        0.6432,
+        0.1538,
+        0.1438,
+        0.0592
+      ]
+    },
+    "stalking_crouch": {
+      "samples": 432,
+      "joint_mae_rad": 0.00862,
+      "contact_acc_pct": 99.54,
+      "mean_expert_weights": [
+        0.0134,
+        0.9783,
+        0.0083,
+        0.0
+      ]
+    },
+    "brisk_walk": {
+      "samples": 360,
+      "joint_mae_rad": 0.01131,
+      "contact_acc_pct": 99.44,
+      "mean_expert_weights": [
+        0.0284,
+        0.8799,
+        0.0823,
+        0.0094
+      ]
+    },
+    "diagonal_trot": {
+      "samples": 288,
+      "joint_mae_rad": 0.0134,
+      "contact_acc_pct": 98.96,
+      "mean_expert_weights": [
+        0.0,
+        0.1998,
+        0.75,
+        0.0502
+      ]
+    },
+    "rotary_gallop": {
+      "samples": 540,
+      "joint_mae_rad": 0.01129,
+      "contact_acc_pct": 99.4,
+      "mean_expert_weights": [
+        0.0049,
+        0.0303,
+        0.0607,
+        0.9041
+      ]
+    }
+  },
+  "foot_skate_validation": {
+    "v1_baseline_foot_skate_mps": 3.0691,
+    "mann_open_loop_foot_skate_mps": 1.3228,
+    "mann_ik_locked_foot_skate_mps": 0.1757,
+    "foot_skate_reduction_vs_v1_pct": 94.27,
+    "foot_skate_reduction_vs_open_loop_pct": 86.71,
+    "stance_samples_evaluated": 1551
+  },
+  "epoch_history": [
+    {
+      "epoch": 1,
+      "lr": 0.016,
+      "train_loss": 0.103747,
+      "val_joint_mae_rad": 0.07658,
+      "val_joint_rmse_rad": 0.1101,
+      "val_contact_acc_pct": 84.39
+    },
+    {
+      "epoch": 20,
+      "lr": 0.015716,
+      "train_loss": 0.005475,
+      "val_joint_mae_rad": 0.02217,
+      "val_joint_rmse_rad": 0.03443,
+      "val_contact_acc_pct": 98.81
+    },
+    {
+      "epoch": 40,
+      "lr": 0.014826,
+      "train_loss": 0.004964,
+      "val_joint_mae_rad": 0.02018,
+      "val_joint_rmse_rad": 0.03105,
+      "val_contact_acc_pct": 99.07
+    },
+    {
+      "epoch": 60,
+      "lr": 0.013403,
+      "train_loss": 0.00475,
+      "val_joint_mae_rad": 0.01935,
+      "val_joint_rmse_rad": 0.02893,
+      "val_contact_acc_pct": 99.09
+    },
+    {
+      "epoch": 80,
+      "lr": 0.011563,
+      "train_loss": 0.004139,
+      "val_joint_mae_rad": 0.01744,
+      "val_joint_rmse_rad": 0.02712,
+      "val_contact_acc_pct": 99.05
+    },
+    {
+      "epoch": 100,
+      "lr": 0.009455,
+      "train_loss": 0.003988,
+      "val_joint_mae_rad": 0.01574,
+      "val_joint_rmse_rad": 0.02554,
+      "val_contact_acc_pct": 99.15
+    },
+    {
+      "epoch": 120,
+      "lr": 0.007254,
+      "train_loss": 0.003697,
+      "val_joint_mae_rad": 0.01424,
+      "val_joint_rmse_rad": 0.02334,
+      "val_contact_acc_pct": 99.14
+    },
+    {
+      "epoch": 140,
+      "lr": 0.005138,
+      "train_loss": 0.003644,
+      "val_joint_mae_rad": 0.01379,
+      "val_joint_rmse_rad": 0.02372,
+      "val_contact_acc_pct": 99.47
+    },
+    {
+      "epoch": 160,
+      "lr": 0.00328,
+      "train_loss": 0.003391,
+      "val_joint_mae_rad": 0.01189,
+      "val_joint_rmse_rad": 0.02131,
+      "val_contact_acc_pct": 99.39
+    },
+    {
+      "epoch": 180,
+      "lr": 0.001833,
+      "train_loss": 0.003296,
+      "val_joint_mae_rad": 0.01079,
+      "val_joint_rmse_rad": 0.02019,
+      "val_contact_acc_pct": 99.41
+    },
+    {
+      "epoch": 200,
+      "lr": 0.000915,
+      "train_loss": 0.003196,
+      "val_joint_mae_rad": 0.01026,
+      "val_joint_rmse_rad": 0.01993,
+      "val_contact_acc_pct": 99.41
+    },
+    {
+      "epoch": 220,
+      "lr": 0.0006,
+      "train_loss": 0.003191,
+      "val_joint_mae_rad": 0.01023,
+      "val_joint_rmse_rad": 0.01962,
+      "val_contact_acc_pct": 99.44
+    }
+  ]
+}

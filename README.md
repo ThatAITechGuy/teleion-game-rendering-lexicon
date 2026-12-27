@@ -9,6 +9,17 @@
 
 > **Included in `game-assets-forge/`:** 52 live-verified open 3D assets & family-safe public-domain videos, interactive WebGL2/Three.js PBR showroom (`0 BLOCK / 0 WARN`), and 3 exported glTF 2.0 smooth-normal `.gltf` meshes (Tank, GT3 Supercar, F-29 Stealth Jet) + UE5.5/Unity/Godot material specs.
 
+
+---
+
+![Hyperreal Red Fox Photographic Target Setpoint (99.5 PASS_ULTRAREAL)](assets/gallery_red_fox_capstone.jpg)
+
+| Live 60fps WebGL2 `MANN-Lite` — Diagonal Trot (`91.96 PASS_ULTRAREAL`) | Live 60fps WebGL2 `MANN-Lite` — Rotary Gallop (`91.89 PASS_ULTRAREAL`) |
+|---|---|
+| ![MANN-Lite Diagonal Trot](quadruped-fox-lab/qa/qa_fox_trot.png) | ![MANN-Lite Rotary Gallop](quadruped-fox-lab/qa/qa_fox_gallop.png) |
+
+> **Included in [`quadruped-fox-lab/`](quadruped-fox-lab/README.md):** Forensic 3-iteration upgrade (`V1 -> V2 -> V3`) over legacy GitHub fox builds, featuring a real trained **Mode-Adaptive Neural Network (`MANN-Lite`, `5,116` params / `44.7 KB` JSON)** with **`0.01023 rad` (`0.586°`)** held-out joint MAE, **`99.44%`** foot-contact accuracy, **`-94.27%` stance foot-skate reduction** via analytical 2-bone digitigrade IK (`3.069 -> 0.176 m/s`), 12-shell Kajiya-Kay volumetric fur + backlit ear SSS, interactive offline [`quadruped-fox-lab/Open.html`](quadruped-fox-lab/Open.html), and Google Colab T4 wildlife fine-tuning notebook ([`Quadruped-MANN-Wildlife-T4.ipynb`](quadruped-fox-lab/gpu/Quadruped-MANN-Wildlife-T4.ipynb)).
+
 <!-- /TELEION_CAPSTONE_HERO -->
 
 # Video Game Rendering Industry Lexicon & Dynamic Multi-Layer Harness Suite (2,918 Unique Terms)

@@ -1,0 +1,124 @@
+{
+  "shots": {
+    "trot": {
+      "url": "http://127.0.0.1:52525/Open.html?qa=1&gait=trot&speed=0.56&slope=6&phase=0.22&hud=compact",
+      "output": "qa_fox_trot.png",
+      "exists": true,
+      "bytes": 1045751,
+      "screenshot_exit_code": 0,
+      "dom_ready": true,
+      "rendered_frames": 3,
+      "active_gait": "Diagonal Trot",
+      "js_error_count": 0,
+      "js_error_log": "",
+      "chrome_console_errors": []
+    },
+    "gallop": {
+      "url": "http://127.0.0.1:52525/Open.html?qa=1&gait=gallop&speed=0.92&slope=-6&phase=0.18&hud=compact",
+      "output": "qa_fox_gallop.png",
+      "exists": true,
+      "bytes": 1078443,
+      "screenshot_exit_code": 0,
+      "dom_ready": true,
+      "rendered_frames": 4,
+      "active_gait": "Rotary Gallop",
+      "js_error_count": 0,
+      "js_error_log": "",
+      "chrome_console_errors": []
+    }
+  },
+  "photoreal_eval": {
+    "trot": {
+      "label": "qa_fox_trot.png",
+      "width": 1280,
+      "height": 720,
+      "backend": "numpy+pil",
+      "photoreal_score": 91.96,
+      "verdict": "PASS_ULTRAREAL",
+      "tier_achieved": "ultrareal_reference",
+      "verdict_reasons": [
+        "Meets Ultra-Real Reference optics (score=92.0, beta=2.94, lowpoly_risk=0.077, fractal_risk=0.000)."
+      ],
+      "natural_spectral_slope": 2.937,
+      "spectral_fit_r2": 0.9973,
+      "spectral_spike_p90": 29.87,
+      "spectral_score": 87.08,
+      "lowpoly_facet_risk": 0.0765,
+      "synthetic_fractal_risk": 0.0,
+      "exposure_and_aces_score": 100.0,
+      "micro_detail_energy": 77.49,
+      "diagnostics": {
+        "active_scene_fraction": 0.9079,
+        "active_ultra_flat_ratio": 0.1024,
+        "active_zero_laplacian_ratio": 0.1218,
+        "facet_crease_rate": 0.00587,
+        "high_saturation_ratio": 0.0458,
+        "vivid_hue_entropy": 0.1781,
+        "chroma_luma_gradient_ratio": 0.3161,
+        "mean_luma": 0.3652,
+        "p01_luma": 0.0118,
+        "p05_luma": 0.0459,
+        "p50_luma": 0.339,
+        "p95_luma": 0.6541,
+        "p99_luma": 0.726,
+        "dynamic_range_span": 0.7142,
+        "shadow_crush_pct": 1.64,
+        "highlight_clip_pct": 0.0,
+        "highlight_mean_saturation": 0.1197,
+        "shadow_floor_preserved": true,
+        "mean_laplacian": 0.03614,
+        "mean_sobel": 0.04087,
+        "ringing_ratio": 38.89
+      }
+    },
+    "gallop": {
+      "label": "qa_fox_gallop.png",
+      "width": 1280,
+      "height": 720,
+      "backend": "numpy+pil",
+      "photoreal_score": 91.89,
+      "verdict": "PASS_ULTRAREAL",
+      "tier_achieved": "ultrareal_reference",
+      "verdict_reasons": [
+        "Meets Ultra-Real Reference optics (score=91.9, beta=2.83, lowpoly_risk=0.076, fractal_risk=0.000)."
+      ],
+      "natural_spectral_slope": 2.826,
+      "spectral_fit_r2": 0.9956,
+      "spectral_spike_p90": 29.22,
+      "spectral_score": 92.06,
+      "lowpoly_facet_risk": 0.0761,
+      "synthetic_fractal_risk": 0.0,
+      "exposure_and_aces_score": 94.0,
+      "micro_detail_energy": 76.44,
+      "diagnostics": {
+        "active_scene_fraction": 0.9182,
+        "active_ultra_flat_ratio": 0.0855,
+        "active_zero_laplacian_ratio": 0.1196,
+        "facet_crease_rate": 0.00695,
+        "high_saturation_ratio": 0.0395,
+        "vivid_hue_entropy": 0.1458,
+        "chroma_luma_gradient_ratio": 0.3473,
+        "mean_luma": 0.3886,
+        "p01_luma": 0.0106,
+        "p05_luma": 0.0238,
+        "p50_luma": 0.3569,
+        "p95_luma": 0.6922,
+        "p99_luma": 0.7459,
+        "dynamic_range_span": 0.7353,
+        "shadow_crush_pct": 2.68,
+        "highlight_clip_pct": 0.0,
+        "highlight_mean_saturation": 0.1299,
+        "shadow_floor_preserved": false,
+        "mean_laplacian": 0.0283,
+        "mean_sobel": 0.03625,
+        "ringing_ratio": 29.03
+      }
+    }
+  },
+  "antipattern_gate": {
+    "exit_code": 0,
+    "summary": [
+      "[PASS] scanned=3 blocks=0 warns=0"
+    ]
+  }
+}
