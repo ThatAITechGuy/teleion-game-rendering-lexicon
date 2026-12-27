@@ -1,3 +1,11 @@
+<!-- TELEION_CAPSTONE_HERO -->
+![Teleion Game Rendering, Optical PBR & Shader Math Lexicon](assets/capstone_hero.jpg)
+
+> **Offline 10-Domain Real-Time Graphics, Optical Refraction, PBR Microgeometry & Shader Math Reference (`98.8 PASS_ULTRAREAL` capstone visual).**
+
+---
+<!-- /TELEION_CAPSTONE_HERO -->
+
 # Video Game Rendering Industry Lexicon & Dynamic Multi-Layer Harness Suite (2,918 Unique Terms)
 
 A strictly deduplicated, zero-filler technical reference and executable AI/ML multi-layer harness engine covering **texture maps, PBR channels, surface indentations & microgeometry, procedural noise & erosion, real-time GPU compression, direct/global lighting & ray tracing, volumetric light/sky/clouds/water, post-processing/AA/upscaling/stylized VFX, GPU pipeline & culling, characters/foliage/physics, graphics APIs/tools/math/neural rendering, and high-craft VTuber / anime NPR-PBR hybrid digital humans** (with strict anti-robotic, anti-low-poly, high-fractal quality gates).
