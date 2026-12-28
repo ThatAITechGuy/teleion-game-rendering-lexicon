@@ -1,0 +1,1214 @@
+# Cinema Styles, Visual Looks & FX Master A–Z Index (1,131 Unique Terms)
+
+Domains: [D01](domains/01_analog_film_stocks_photochemistry.md) · [D02](domains/02_cinema_lenses_anamorphic_optics_filters.md) · [D03](domains/03_cinematography_lighting_color_grading_tone.md) · [D04](domains/04_weather_atmospheric_scattering_sky_optics.md) · [D05](domains/05_hydrodynamics_rain_surfaces_caustics_ice_fx.md) · [D06](domains/06_surface_patina_aging_weathering_wear_fx.md) · [D07](domains/07_pyro_combustion_thermal_energy_particle_fx.md) · [D08](domains/08_fine_art_architectural_editorial_styles.md) · [D09](domains/09_highcraft_anime_painterly_pbr_hybrid_styles.md) · [D10](domains/10_camera_choreography_transitions_motion_hooks.md) · [D11](domains/11_neural_lookdev_embedding_style_transfer_lbl.md) · [D12](domains/12_archival_analog_video_optin_retro_styles.md)
+
+Jump: [0-9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [W](#w) · [X](#x) · [Y](#y) · [Z](#z)
+
+## 0-9 (20)
+
+- `FX-10-056` **0.2s Diegetic Acoustic Transient Opening Cue** — D10 · `photoreal_cinema` · *Frame-0 0–5s Cinema Visual Hooks & Retention Pacing*
+- `FX-02-047` **1.33x / 1.5x / 1.8x / 2.0x Sensor-to-Scope Matching** — D02 · `photoreal_cinema` · *Anamorphic Optical Physics & Glass*
+- `FX-11-080` **1/f-Beta Power-Spectral-Density Naturalness Slope** — D11 · `photoreal_cinema` · *Quality Metrology, Perceptual Gates & Dataset Hygiene*
+- `FX-01-023` **15-Perf 70mm IMAX Horizontal Negative** — D01 · `photoreal_cinema` · *Motion Picture Color Negative Stocks*
+- `FX-03-060` **16-Bit Floating-Point EXR ACES2065-1 Archival Interchange** — D03 · `photoreal_cinema` · *Color Science, Gamuts & Print Emulation*
+- `FX-12-041` **16mm Documentary Reversal Raw Grain** — D12 · `archival_opt_in` · *Small-Gauge Archival Film & Home-Movie Gauges*
+- `FX-10-080` **180-Degree Axis-of-Action Screen Direction** — D10 · `photoreal_cinema` · *Composition, Framing & Broadcast Visual Grammar*
+- `FX-10-038` **180-Degree Standard Filmic Motion Blur** — D10 · `photoreal_cinema` · *Editorial Cuts & Seamless Optical Transitions*
+- `FX-10-084` **2.39:1 Scope Anamorphic Horizon Framing** — D10 · `photoreal_cinema` · *Composition, Framing & Broadcast Visual Grammar*
+- `FX-04-001` **22-Degree Circular Ice Halo** — D04 · `photoreal_cinema` · *Atmospheric Optical Phenomena & Ice-Crystal Halos*
+- `FX-09-004` **2D-Ink Overlay on 3D PBR Animation** — D09 · `hyperreal_hybrid` · *High-Craft Painterly-3D Cinema Pipelines*
+- `FX-10-081` **30-Degree Cut-Angle Non-Jump Continuity** — D10 · `photoreal_cinema` · *Composition, Framing & Broadcast Visual Grammar*
+- `FX-10-010` **360-Degree Hero Orbit Arc** — D10 · `photoreal_cinema` · *Signature Camera Movement & Rig Choreography*
+- `FX-10-039` **360-Degree Step-Printed Dreamy Streak** — D10 · `stylized_highcraft` · *Editorial Cuts & Seamless Optical Transitions*
+- `FX-10-037` **45-Degree Staccato Action Shutter Angle** — D10 · `photoreal_cinema` · *Editorial Cuts & Seamless Optical Transitions*
+- `FX-04-008` **46-Degree Supralateral Ice Halo** — D04 · `photoreal_cinema` · *Atmospheric Optical Phenomena & Ice-Crystal Halos*
+- `FX-12-049` **48Hz Two-Blade Projector Shutter Flicker** — D12 · `archival_opt_in` · *Small-Gauge Archival Film & Home-Movie Gauges*
+- `FX-01-022` **65mm 5-Perf Large-Format Negative** — D01 · `photoreal_cinema` · *Motion Picture Color Negative Stocks*
+- `FX-02-089` **720nm Infrared Cut and False-Color Filter** — D02 · `hyperreal_hybrid` · *In-Camera Optical & Matte-Box Filtration*
+- `FX-12-043` **9.5mm Pathé Baby Center-Perforation Archival** — D12 · `archival_opt_in` · *Small-Gauge Archival Film & Home-Movie Gauges*
+
+## A (69)
+
+- `FX-05-090` **Ablation-Cup Sun-Scalloped Penitente Ice** — D05 · `photoreal_cinema` · *Ice, Frost, Snow & Cryospheric FX*
+- `FX-10-031` **Abrupt Contrast Smash Cut** — D10 · `photoreal_cinema` · *Editorial Cuts & Seamless Optical Transitions*
+- `FX-10-085` **Academy 1.37:1 & 1.66:1 Intimate Framing** — D10 · `photoreal_cinema` · *Composition, Framing & Broadcast Visual Grammar*
+- `FX-12-051` **Academy Leader 8-to-2 Countdown Flash** — D12 · `archival_opt_in` · *Small-Gauge Archival Film & Home-Movie Gauges*
+- `FX-03-035` **ACES 1.3 and ACES 2.0 Color-Managed Pipeline** — D03 · `hyperreal_hybrid` · *Color Science, Gamuts & Print Emulation*
+- `FX-03-036` **ACEScct and ACEScc Logarithmic Grading Spaces** — D03 · `photoreal_cinema` · *Color Science, Gamuts & Print Emulation*
+- `FX-11-021` **AdaIN Adaptive Instance Normalization Transfer** — D11 · `stylized_highcraft` · *Style Embeddings, Adapters & Conditioned Look-Dev*
+- `FX-06-063` **Adobe and Stucco Basal Capillary Rising-Damp** — D06 · `photoreal_cinema` · *Masonry, Concrete, Stone & Wood Aging*
+- `FX-07-052` **Aerial Chrysanthemum Pyro-Shell Starburst** — D07 · `photoreal_cinema` · *Sparks, Embers, Debris & Ballistics*
+- `FX-07-036` **Aerial Flak-Burst Black-Puff Cluster** — D07 · `photoreal_cinema` · *Smoke, Soot, Explosions & Shockwaves*
+- `FX-04-070` **Agricultural Loess Windblown Dust Haze** — D04 · `photoreal_cinema` · *Regional Fog, Haze, Dust & Aerosol Scattering*
+- `FX-05-045` **Air-Water Interface Submerged Object Break Illusion** — D05 · `photoreal_cinema` · *Optical Caustics, Refraction & Underwater Optics*
+- `FX-06-029` **Aircraft Leading-Edge Rain and Sand Erosion** — D06 · `photoreal_cinema` · *Paint, Coating & Composite Degradation*
+- `FX-06-040` **Aircraft Skin Oil-Canning Panel Buckling** — D06 · `photoreal_cinema` · *Paint, Coating & Composite Degradation*
+- `FX-07-039` **Aircraft Wingtip Condensation Vortex Trail** — D07 · `photoreal_cinema` · *Smoke, Soot, Explosions & Shockwaves*
+- `FX-07-018` **Alcohol & Methanol Pale-Blue Transparent Flame** — D07 · `photoreal_cinema` · *Combustion Physics, Flame & Blackbody Radiation*
+- `FX-04-020` **Alpenglow High-Peak Twilight Glow** — D04 · `photoreal_cinema` · *Atmospheric Optical Phenomena & Ice-Crystal Halos*
+- `FX-04-072` **Alpine Cloud-Immersion Whiteout Visibility** — D04 · `photoreal_cinema` · *Regional Fog, Haze, Dust & Aerosol Scattering*
+- `FX-08-071` **Alpine Shingle & Charred-Shou-Sugi-Ban Cabin** — D08 · `photoreal_cinema` · *Architectural & Industrial Design Movements*
+- `FX-04-048` **Altocumulus Mackerel-Sky Tessellation** — D04 · `photoreal_cinema` · *Meteorological Cloud Formations & Storm Morphology*
+- `FX-06-005` **Aluminum White-Powder Pitting Corrosion** — D06 · `photoreal_cinema` · *Metallic Corrosion, Oxidation & Heat Patina*
+- `FX-12-025` **Amber P3 Monochrome Terminal Phosphor** — D12 · `archival_opt_in` · *CRT Phosphor, Broadcast Tubes & Interlacing*
+- `FX-03-091` **Analog Gate-Weave and Organic Grain DI Finishing Pass** — D03 · `hyperreal_hybrid` · *Digital Intermediate (DI) Grading Looks & Harmonies*
+- `FX-09-087` **Anamorphic Anime Horizontal Flare Overlay** — D09 · `hyperreal_hybrid` · *Anime Compositing, Optical Glow & Stylized FX*
+- `FX-02-044` **Anamorphic Barrel and Pincushion Geometry** — D02 · `photoreal_cinema` · *Anamorphic Optical Physics & Glass*
+- `FX-02-042` **Anamorphic Dual-Axis Focus Breathing** — D02 · `photoreal_cinema` · *Anamorphic Optical Physics & Glass*
+- `FX-02-041` **Anamorphic Mumps Close-Focus Face Distortion** — D02 · `photoreal_cinema` · *Anamorphic Optical Physics & Glass*
+- `FX-02-048` **Anamorphic Waterfall Bokeh Edge Smearing** — D02 · `photoreal_cinema` · *Anamorphic Optical Physics & Glass*
+- `FX-05-092` **Anchor-Ice Submerged Riverbed Crystal Plates** — D05 · `photoreal_cinema` · *Ice, Frost, Snow & Cryospheric FX*
+- `FX-02-014` **Angénieux Optimo Cine Parfocal Zoom** — D02 · `photoreal_cinema` · *Cinema Spherical & Vintage Glass*
+- `FX-09-072` **Anime Cel-Bloom & Diffusion Soft-Glow Pass** — D09 · `stylized_highcraft` · *Anime Compositing, Optical Glow & Stylized FX*
+- `FX-09-081` **Anime Rain-Streak & White-Ring Puddle Ripples** — D09 · `stylized_highcraft` · *Anime Compositing, Optical Glow & Stylized FX*
+- `FX-09-025` **Anisotropic Kuwahara Structure-Tensor Brush Filter** — D09 · `stylized_highcraft` · *Painterly Filtering, Brushwork & Surface Stylization*
+- `FX-06-013` **Anodized-Metal Edge-Chafe Bare-Aluminum Wear** — D06 · `photoreal_cinema` · *Metallic Corrosion, Oxidation & Heat Patina*
+- `FX-06-047` **Anti-Fouling Copper-Oxide Hull Paint Ablation** — D06 · `photoreal_cinema` · *Paint, Coating & Composite Degradation*
+- `FX-10-061` **Anticipation-Overshoot-Settle Animation Arc** — D10 · `stylized_highcraft` · *Frame-0 0–5s Cinema Visual Hooks & Retention Pacing*
+- `FX-04-023` **Anticrepuscular Horizon Convergence Rays** — D04 · `photoreal_cinema` · *Atmospheric Optical Phenomena & Ice-Crystal Halos*
+- `FX-06-081` **Antique Mirror Desilvering and Edge Foxing** — D06 · `photoreal_cinema` · *Textile, Leather, Glass & Organic Wear*
+- `FX-02-094` **Antique Suede and Chocolate Graduated Tint Filter** — D02 · `photoreal_cinema` · *In-Camera Optical & Matte-Box Filtration*
+- `FX-02-060` **Aperture Iris Blade Diffraction Sunstar Spikes** — D02 · `photoreal_cinema` · *Optical Aberrations, Coatings & Bokeh Mechanics*
+- `FX-10-042` **Aperture Iris-In / Iris-Out Transition** — D10 · `stylized_highcraft` · *Editorial Cuts & Seamless Optical Transitions*
+- `FX-02-071` **Apochromatic Fluorite Triplet Dispersion Correction** — D02 · `photoreal_cinema` · *Optical Aberrations, Coatings & Bokeh Mechanics*
+- `FX-09-017` **Arc-System-Works Custom-Normal 3D-to-2D Fighter Shading** — D09 · `stylized_highcraft` · *High-Craft Painterly-3D Cinema Pipelines*
+- `FX-09-001` **Arcane Fortiche Hand-Painted PBR Hybrid** — D09 · `hyperreal_hybrid` · *High-Craft Painterly-3D Cinema Pipelines*
+- `FX-08-094` **Archival Museum Conservation Raking-Light Documentation** — D08 · `photoreal_cinema` · *Editorial, Documentary & Photographic Movements*
+- `FX-06-082` **Archival Paper Iron-Oxide Foxing Spots** — D06 · `photoreal_cinema` · *Textile, Leather, Glass & Organic Wear*
+- `FX-04-056` **Arctic Sea-Smoke Steam Fog** — D04 · `photoreal_cinema` · *Regional Fog, Haze, Dust & Aerosol Scattering*
+- `FX-04-034` **Arcus Shelf Cloud Gust Front** — D04 · `photoreal_cinema` · *Meteorological Cloud Formations & Storm Morphology*
+- `FX-03-037` **ARRI LogC4 and REVEAL Wide-Gamut Color Science** — D03 · `photoreal_cinema` · *Color Science, Gamuts & Print Emulation*
+- `FX-02-011` **ARRI Rental Prime DNA Vintage Tuned Glass** — D02 · `photoreal_cinema` · *Cinema Spherical & Vintage Glass*
+- `FX-02-004` **ARRI Signature Prime Large-Format Magnetic-Rear** — D02 · `photoreal_cinema` · *Cinema Spherical & Vintage Glass*
+- `FX-02-003` **ARRI/Zeiss Master Prime Zero-Breathing Glass** — D02 · `photoreal_cinema` · *Cinema Spherical & Vintage Glass*
+- `FX-08-051` **Art-Deco Fluted Brass & Stepped Geometry** — D08 · `photoreal_cinema` · *Architectural & Industrial Design Movements*
+- `FX-08-065` **Art-Nouveau Sinuous Botanical Ironwork** — D08 · `photoreal_cinema` · *Architectural & Industrial Design Movements*
+- `FX-04-032` **Asperitas Undulating Rough-Sea Clouds** — D04 · `hyperreal_hybrid` · *Meteorological Cloud Formations & Storm Morphology*
+- `FX-06-071` **Asphalt Alligator Fatigue Cracking and Tar-Seal Seams** — D06 · `photoreal_cinema` · *Masonry, Concrete, Stone & Wood Aging*
+- `FX-02-056` **Aspherical Element Onion-Ring Bokeh Pattern** — D02 · `photoreal_cinema` · *Optical Aberrations, Coatings & Bokeh Mechanics*
+- `FX-12-081` **Atkinson Crisp Monochrome Bitmap Dither** — D12 · `archival_opt_in` · *Historical Print, Vector Displays & Opt-In Lo-Fi Systems*
+- `FX-02-031` **Atlas Mercury 1.5x Full-Frame Anamorphic** — D02 · `photoreal_cinema` · *Anamorphic Optical Physics & Glass*
+- `FX-02-030` **Atlas Orion 2x Modern-Vintage Anamorphic** — D02 · `photoreal_cinema` · *Anamorphic Optical Physics & Glass*
+- `FX-04-017` **Atmospheric Dispersion Green Flash** — D04 · `photoreal_cinema` · *Atmospheric Optical Phenomena & Ice-Crystal Halos*
+- `FX-07-024` **Atmospheric Gas-Flare Cantilever Burn-Off** — D07 · `photoreal_cinema` · *Combustion Physics, Flame & Blackbody Radiation*
+- `FX-07-091` **Atmospheric Reentry Bow-Shock Ablative Plasma** — D07 · `photoreal_cinema` · *Electrical, Plasma, Laser & Energy FX*
+- `FX-10-029` **Audio-Lead L-Cut Continuation Bridge** — D10 · `photoreal_cinema` · *Editorial Cuts & Seamless Optical Transitions*
+- `FX-04-028` **Aurora Borealis Magnetospheric Curtain** — D04 · `hyperreal_hybrid` · *Atmospheric Optical Phenomena & Ice-Crystal Halos*
+- `FX-01-042` **Autochrome Lumière Dyed-Potato-Starch Mosaic** — D01 · `photoreal_cinema` · *Print, Reversal & Still Emulsions*
+- `FX-11-086` **Automated Rollback Ratchet Quality Ledger** — D11 · `hyperreal_hybrid` · *Quality Metrology, Perceptual Gates & Dataset Hygiene*
+- `FX-08-081` **Automotive Overhead Soft-Bank Reflection Strip** — D08 · `photoreal_cinema` · *Editorial, Documentary & Photographic Movements*
+- `FX-05-004` **Automotive Tire-Wake Rooster-Tail Spray** — D05 · `photoreal_cinema` · *Rain Micro-Dynamics, Impacts & Surface Runoff*
+
+## B (51)
+
+- `FX-07-011` **Backdraft Oxygen-Inrush Explosive Flash** — D07 · `photoreal_cinema` · *Combustion Physics, Flame & Blackbody Radiation*
+- `FX-09-074` **Backlit Chromatic Rim-Light Wrap Halo** — D09 · `hyperreal_hybrid` · *Anime Compositing, Optical Glow & Stylized FX*
+- `FX-09-086` **Backlit Cutout Silhouette Flash Frame** — D09 · `stylized_highcraft` · *Anime Compositing, Optical Glow & Stylized FX*
+- `FX-04-052` **Banner Cloud Lee-Peak Orographic Plume** — D04 · `photoreal_cinema` · *Meteorological Cloud Formations & Storm Morphology*
+- `FX-06-039` **Barnacle and Mussel Calcareous Biofouling** — D06 · `photoreal_cinema` · *Paint, Coating & Composite Degradation*
+- `FX-01-074` **Base-Plus-Fog Unexposed Density Floor** — D01 · `photoreal_cinema` · *Sensitometry & Film Artifact Physics*
+- `FX-01-085` **Base-Side Scratch vs. Emulsion-Side Scratch** — D01 · `photoreal_cinema` · *Sensitometry & Film Artifact Physics*
+- `FX-08-050` **Bauhaus Functional Primary-Form Geometry** — D08 · `photoreal_cinema` · *Architectural & Industrial Design Movements*
+- `FX-02-006` **Bausch & Lomb Super Baltar Vintage Cinema** — D02 · `photoreal_cinema` · *Cinema Spherical & Vintage Glass*
+- `FX-05-052` **Beach Swash-Zone Thin-Sheet Backwash** — D05 · `photoreal_cinema` · *Fluid Motion, Waves, Foam & Surges*
+- `FX-10-058` **Beat-1-to-Beat-2 Seamless Visual Motif Handoff** — D10 · `photoreal_cinema` · *Frame-0 0–5s Cinema Visual Hooks & Retention Pacing*
+- `FX-10-062` **Beat-Synced Cut-on-Transient Pacing** — D10 · `hyperreal_hybrid` · *Frame-0 0–5s Cinema Visual Hooks & Retention Pacing*
+- `FX-10-054` **Beat-Synced Kinetic Typography Lock** — D10 · `stylized_highcraft` · *Frame-0 0–5s Cinema Visual Hooks & Retention Pacing*
+- `FX-08-078` **Becher Overcast Industrial Typology Neutrality** — D08 · `photoreal_cinema` · *Editorial, Documentary & Photographic Movements*
+- `FX-04-021` **Belt of Venus Antitwilight Pink Arch** — D04 · `photoreal_cinema` · *Atmospheric Optical Phenomena & Ice-Crystal Halos*
+- `FX-09-054` **Ben-Day Halftone Screentone Shadow Dots** — D09 · `stylized_highcraft` · *Expressive Linework, Graphic Ink & Comic Shading*
+- `FX-12-004` **Betacam SP Broadcast Component Analog** — D12 · `archival_opt_in` · *Magnetic Tape & Consumer Analog Video Formats*
+- `FX-12-003` **Betamax BII Magnetic Tape Color Profile** — D12 · `archival_opt_in` · *Magnetic Tape & Consumer Analog Video Formats*
+- `FX-11-026` **Bidirectional Occlusion-Mask Flicker Repair** — D11 · `hyperreal_hybrid` · *Temporal Consistency, UV Anchoring & Anti-Shimmer*
+- `FX-02-072` **Bidirectional Optical Flare Azimuthal Iris Mapping** — D02 · `hyperreal_hybrid` · *Optical Aberrations, Coatings & Bokeh Mechanics*
+- `FX-08-013` **Bierstadt Hudson-River Radiant Valley Shafts** — D08 · `stylized_highcraft` · *Old Masters & Classical Fine-Art Movements*
+- `FX-05-043` **Bioluminescent Dinoflagellate Shear-Glow Wake** — D05 · `hyperreal_hybrid` · *Optical Caustics, Refraction & Underwater Optics*
+- `FX-08-062` **Biophilic Solarpunk Terraced Glass-Timber** — D08 · `hyperreal_hybrid` · *Architectural & Industrial Design Movements*
+- `FX-05-074` **Black-Ice Specular Asphalt Glaze** — D05 · `photoreal_cinema` · *Ice, Frost, Snow & Cryospheric FX*
+- `FX-07-068` **Blacksmith Forge-Scale Flake & Slag Splash** — D07 · `photoreal_cinema` · *Sparks, Embers, Debris & Ballistics*
+- `FX-01-049` **Bleach Bypass Skip-Bleach Silver Retention** — D01 · `photoreal_cinema` · *Photochemical Processing & Lab Craft*
+- `FX-11-093` **Blockiness & Ringing Compression Artifact Gate** — D11 · `photoreal_cinema` · *Quality Metrology, Perceptual Gates & Dataset Hygiene*
+- `FX-06-069` **Blue-Stain Fungal Sapwood Gray-Indigo Streaking** — D06 · `photoreal_cinema` · *Masonry, Concrete, Stone & Wood Aging*
+- `FX-06-019` **Blued-Gunmetal Holster-Edge Rub Silvering** — D06 · `photoreal_cinema` · *Metallic Corrosion, Oxidation & Heat Patina*
+- `FX-10-012` **Body-Mounted Subject-Locked Snorricam** — D10 · `photoreal_cinema` · *Signature Camera Movement & Rig Choreography*
+- `FX-06-021` **Boiler-Plate Exfoliating Lamellar Rust Scales** — D06 · `photoreal_cinema` · *Metallic Corrosion, Oxidation & Heat Patina*
+- `FX-03-004` **Book Light Double-Diffused Wrap Key** — D03 · `photoreal_cinema` · *Master Cinematography Lighting Setups & Ratios*
+- `FX-06-083` **Book-Spine Cracking and Deckle-Edge Yellowing** — D06 · `photoreal_cinema` · *Textile, Leather, Glass & Organic Wear*
+- `FX-08-084` **Botanical Herbarium Specimen Contact Plate** — D08 · `photoreal_cinema` · *Editorial, Documentary & Photographic Movements*
+- `FX-03-046` **Bradford and CAT16 Chromatic Adaptation Transforms** — D03 · `photoreal_cinema` · *Color Science, Gamuts & Print Emulation*
+- `FX-03-018` **Branchaloris Foliage Dappled Shadow Breakup** — D03 · `photoreal_cinema` · *Master Cinematography Lighting Setups & Ratios*
+- `FX-06-016` **Brass Dezincification and Finger-Oil Burnishing** — D06 · `photoreal_cinema` · *Metallic Corrosion, Oxidation & Heat Patina*
+- `FX-06-064` **Brick Freeze-Thaw Face Spalling and Flaking** — D06 · `photoreal_cinema` · *Masonry, Concrete, Stone & Wood Aging*
+- `FX-03-022` **Broad vs. Short Facial Portrait Lighting Geometry** — D03 · `photoreal_cinema` · *Master Cinematography Lighting Setups & Ratios*
+- `FX-02-050` **Broadband Multi-Coated Veiling-Glare Suppression** — D02 · `photoreal_cinema` · *Optical Aberrations, Coatings & Bokeh Mechanics*
+- `FX-10-082` **Broadcast 5% Title-Safe & 3.5% Action-Safe Margins** — D10 · `photoreal_cinema` · *Composition, Framing & Broadcast Visual Grammar*
+- `FX-04-009` **Brocken Spectre and Diffraction Glory** — D04 · `photoreal_cinema` · *Atmospheric Optical Phenomena & Ice-Crystal Halos*
+- `FX-09-062` **Broken Dry-Ink Sketch Silhouette Overlay** — D09 · `stylized_highcraft` · *Expressive Linework, Graphic Ink & Comic Shading*
+- `FX-06-084` **Brominated-Plastic UV Amber Yellowing** — D06 · `photoreal_cinema` · *Textile, Leather, Glass & Organic Wear*
+- `FX-08-021` **Bruegel Panoramic Atmospheric Seasonal Detail** — D08 · `stylized_highcraft` · *Old Masters & Classical Fine-Art Movements*
+- `FX-06-014` **Brushed-Metal Linear Micro-Scratch Swirl** — D06 · `photoreal_cinema` · *Metallic Corrosion, Oxidation & Heat Patina*
+- `FX-08-049` **Brutalist Board-Formed Concrete Monumentalism** — D08 · `photoreal_cinema` · *Architectural & Industrial Design Movements*
+- `FX-07-038` **Building-Collapse Pulverized Concrete Billow** — D07 · `photoreal_cinema` · *Smoke, Soot, Explosions & Shockwaves*
+- `FX-07-055` **Bullet-Impact Concrete Spall & Dust Puff** — D07 · `photoreal_cinema` · *Sparks, Embers, Debris & Ballistics*
+- `FX-08-040` **Buon-Fresco Chalky Lime-Plaster Matte** — D08 · `stylized_highcraft` · *Fine-Art Physical Media & Printmaking Aesthetics*
+- `FX-12-036` **Burned-In VITC/LTC Timecode Window Dub** — D12 · `archival_opt_in` · *CRT Phosphor, Broadcast Tubes & Interlacing*
+
+## C (114)
+
+- `FX-01-057` **C-41 Still Color Negative Development** — D01 · `photoreal_cinema` · *Photochemical Processing & Lab Craft*
+- `FX-01-094` **Callier Effect Condenser Directional Light Scatter** — D01 · `photoreal_cinema` · *Sensitometry & Film Artifact Physics*
+- `FX-03-063` **Camera-Match Input Device Transform (IDT) Profiling** — D03 · `photoreal_cinema` · *Color Science, Gamuts & Print Emulation*
+- `FX-08-019` **Canaletto Venetian Architectural Veduta Clarity** — D08 · `stylized_highcraft` · *Old Masters & Classical Fine-Art Movements*
+- `FX-07-009` **Candle-Wick Laminar-to-Turbulent Tip** — D07 · `photoreal_cinema` · *Combustion Physics, Flame & Blackbody Radiation*
+- `FX-03-015` **Candlelight and Hearth Practical Flame Flicker** — D03 · `photoreal_cinema` · *Master Cinematography Lighting Setups & Ratios*
+- `FX-02-009` **Canon K35 Vintage Aspherical Cinema Primes** — D02 · `photoreal_cinema` · *Cinema Spherical & Vintage Glass*
+- `FX-03-052` **Canon Log 2 and Cinema Gamut Dynamic Encoding** — D03 · `photoreal_cinema` · *Color Science, Gamuts & Print Emulation*
+- `FX-11-032` **Canonical Neural Layered Atlas Unwrapping** — D11 · `hyperreal_hybrid` · *Temporal Consistency, UV Anchoring & Anti-Shimmer*
+- `FX-06-076` **Canvas and Hatband Sweat-Salt Rim Staining** — D06 · `photoreal_cinema` · *Textile, Leather, Glass & Organic Wear*
+- `FX-08-001` **Caravaggio Tenebrism Stark Dark-Ground Contrast** — D08 · `stylized_highcraft` · *Old Masters & Classical Fine-Art Movements*
+- `FX-06-042` **Carbon-Fiber UV Epoxy-Resin Matrix Yellowing** — D06 · `photoreal_cinema` · *Paint, Coating & Composite Degradation*
+- `FX-07-049` **Carbon-Steel Grinder Branching Spark Shower** — D07 · `photoreal_cinema` · *Sparks, Embers, Debris & Ballistics*
+- `FX-06-020` **Cast-Bronze Salt-Mist Chloride Bronze-Disease Crust** — D06 · `photoreal_cinema` · *Metallic Corrosion, Oxidation & Heat Patina*
+- `FX-06-015` **Cast-Iron Sand-Mold Pitted Orange-Peel** — D06 · `photoreal_cinema` · *Metallic Corrosion, Oxidation & Heat Patina*
+- `FX-07-086` **Cavitation Sonoluminescence Micro-Bubble Flash** — D07 · `hyperreal_hybrid` · *Electrical, Plasma, Laser & Energy FX*
+- `FX-09-090` **Cel-Layer Ambient-Light T-Filter Color-Unify Pass** — D09 · `stylized_highcraft` · *Anime Compositing, Optical Glow & Stylized FX*
+- `FX-07-066` **Ceramic & Porcelain Conchoidal Micro-Shards** — D07 · `photoreal_cinema` · *Sparks, Embers, Debris & Ballistics*
+- `FX-06-035` **Ceramic-Glaze Thermal-Shock Crazing Network** — D06 · `photoreal_cinema` · *Paint, Coating & Composite Degradation*
+- `FX-01-075` **Characteristic Toe and Shoulder Density Roll-Off** — D01 · `photoreal_cinema` · *Sensitometry & Film Artifact Physics*
+- `FX-08-031` **Charcoal & Conté Tooth-Paper Grain** — D08 · `stylized_highcraft` · *Fine-Art Physical Media & Printmaking Aesthetics*
+- `FX-03-028` **Chiaroscuro Painterly Deep-Shadow Key Modeling** — D03 · `photoreal_cinema` · *Master Cinematography Lighting Setups & Ratios*
+- `FX-10-092` **Chiaroscuro Silhouette Key-Contour Framing** — D10 · `photoreal_cinema` · *Composition, Framing & Broadcast Visual Grammar*
+- `FX-03-005` **China Ball Omnidirectional Paper Lantern Glow** — D03 · `photoreal_cinema` · *Master Cinematography Lighting Setups & Ratios*
+- `FX-12-011` **Chroma Subcarrier Smear & Y/C Delay Shift** — D12 · `archival_opt_in` · *Magnetic Tape & Consumer Analog Video Formats*
+- `FX-03-086` **Chromatic Density and Shadow-Black Purity Separation** — D03 · `photoreal_cinema` · *Digital Intermediate (DI) Grading Looks & Harmonies*
+- `FX-09-091` **Chromatic-Aberration Impact-Shake Edge Fringing** — D09 · `hyperreal_hybrid` · *Anime Compositing, Optical Glow & Stylized FX*
+- `FX-03-059` **Chromaticity-Aware Saturation Compression (DRT)** — D03 · `hyperreal_hybrid` · *Color Science, Gamuts & Print Emulation*
+- `FX-06-012` **Chrome-Plating Blister and Under-Rust Peeling** — D06 · `photoreal_cinema` · *Metallic Corrosion, Oxidation & Heat Patina*
+- `FX-01-088` **Chromogenic Dye Fading and Vinegar Syndrome Decay** — D01 · `photoreal_cinema` · *Sensitometry & Film Artifact Physics*
+- `FX-01-020` **CineStill 50D Daylight Halation Stock** — D01 · `hyperreal_hybrid` · *Motion Picture Color Negative Stocks*
+- `FX-01-019` **CineStill 800T Remjet-Removed Negative** — D01 · `hyperreal_hybrid` · *Motion Picture Color Negative Stocks*
+- `FX-02-063` **Circle of Confusion and Hyperfocal Focus Plane** — D02 · `photoreal_cinema` · *Optical Aberrations, Coatings & Bokeh Mechanics*
+- `FX-04-004` **Circumhorizontal Fire-Rainbow Arc** — D04 · `photoreal_cinema` · *Atmospheric Optical Phenomena & Ice-Crystal Halos*
+- `FX-04-003` **Circumzenithal Arc** — D04 · `photoreal_cinema` · *Atmospheric Optical Phenomena & Ice-Crystal Halos*
+- `FX-04-047` **Cirrus Uncinus Mare's-Tail Fallstreaks** — D04 · `photoreal_cinema` · *Meteorological Cloud Formations & Storm Morphology*
+- `FX-04-024` **Civil and Nautical Blue Hour Twilight** — D04 · `photoreal_cinema` · *Atmospheric Optical Phenomena & Ice-Crystal Halos*
+- `FX-03-023` **Clamshell Over-Under Beauty Fill Rig** — D03 · `photoreal_cinema` · *Master Cinematography Lighting Setups & Ratios*
+- `FX-11-018` **Classifier-Free Guidance CFG Fidelity Balance** — D11 · `photoreal_cinema` · *Style Embeddings, Adapters & Conditioned Look-Dev*
+- `FX-05-077` **Clear-Ice Trapped Air-Bubble Columns** — D05 · `photoreal_cinema` · *Ice, Frost, Snow & Cryospheric FX*
+- `FX-11-001` **CLIP ViT-L/14 Visual Style Embedding** — D11 · `hyperreal_hybrid` · *Style Embeddings, Adapters & Conditioned Look-Dev*
+- `FX-11-090` **CLIP-Score Semantic Prompt Adherence Metric** — D11 · `hyperreal_hybrid` · *Quality Metrology, Perceptual Gates & Dataset Hygiene*
+- `FX-02-085` **Close-Up Macro Split and Full Diopter (+1/+2/+3)** — D02 · `photoreal_cinema` · *In-Camera Optical & Matte-Box Filtration*
+- `FX-04-074` **Cloud-to-Ground Stepped-Leader Forked Lightning** — D04 · `photoreal_cinema` · *Severe Weather, Wind & Atmospheric Electricity*
+- `FX-09-055` **CMYK Misregistered Offset-Print Fringing** — D09 · `stylized_highcraft` · *Expressive Linework, Graphic Ink & Comic Shading*
+- `FX-04-053` **Coastal Advection Sea Fog** — D04 · `photoreal_cinema` · *Regional Fog, Haze, Dust & Aerosol Scattering*
+- `FX-04-042` **Coastal Marine-Layer Stratus Bank** — D04 · `photoreal_cinema` · *Meteorological Cloud Formations & Storm Morphology*
+- `FX-04-062` **Coastal Salt-Spray Marine Aerosol** — D04 · `photoreal_cinema` · *Regional Fog, Haze, Dust & Aerosol Scattering*
+- `FX-12-033` **Coaxial RF-Modulator Ghosting & Herringbone** — D12 · `archival_opt_in` · *CRT Phosphor, Broadcast Tubes & Interlacing*
+- `FX-06-062` **Cobblestone and Terrazzo Rounded-Edge Traffic Polish** — D06 · `photoreal_cinema` · *Masonry, Concrete, Stone & Wood Aging*
+- `FX-05-021` **Cobblestone Interstitial Runoff Filaments** — D05 · `photoreal_cinema` · *Rain Micro-Dynamics, Impacts & Surface Runoff*
+- `FX-07-077` **Coherent Laser-Speckle Surface Granulation** — D07 · `photoreal_cinema` · *Electrical, Plasma, Laser & Energy FX*
+- `FX-03-074` **Cold Steel-Blue Nordic Noir Desaturated Grade** — D03 · `photoreal_cinema` · *Digital Intermediate (DI) Grading Looks & Harmonies*
+- `FX-05-061` **Cold-Glass Condensation Sweat Beads** — D05 · `photoreal_cinema` · *Fluid Motion, Waves, Foam & Surges*
+- `FX-03-050` **Color Rendering Index (CRI), TLCI, and SSI Metamerism** — D03 · `photoreal_cinema` · *Color Science, Gamuts & Print Emulation*
+- `FX-03-092` **Color-Density Printer-Lights Offset Primary Grading** — D03 · `photoreal_cinema` · *Digital Intermediate (DI) Grading Looks & Harmonies*
+- `FX-02-093` **Color-Temperature Conversion 85 and 80A Wratten Glass** — D02 · `photoreal_cinema` · *In-Camera Optical & Matte-Box Filtration*
+- `FX-03-055` **ColorChecker 24-Patch Macbeth Matrix Profiling** — D03 · `photoreal_cinema` · *Color Science, Gamuts & Print Emulation*
+- `FX-01-060` **Colored Dye-Coupler Orange Integral Mask** — D01 · `photoreal_cinema` · *Photochemical Processing & Lab Craft*
+- `FX-07-037` **Colored Signal-Smoke Canister Plume** — D07 · `photoreal_cinema` · *Smoke, Soot, Explosions & Shockwaves*
+- `FX-02-053` **Coma Sagittal and Tangential Edge Wings** — D02 · `photoreal_cinema` · *Optical Aberrations, Coatings & Bokeh Mechanics*
+- `FX-10-027` **Concealed Whip-Pan Stitch Transition** — D10 · `photoreal_cinema` · *Editorial Cuts & Seamless Optical Transitions*
+- `FX-05-013` **Concentric Raindrop Capillary Interference Rings** — D05 · `photoreal_cinema` · *Rain Micro-Dynamics, Impacts & Surface Runoff*
+- `FX-06-065` **Concrete Alkali-Silica Reaction Map Cracking** — D06 · `photoreal_cinema` · *Masonry, Concrete, Stone & Wood Aging*
+- `FX-06-070` **Concrete Form-Tie Rust-Cone Bleed Stains** — D06 · `photoreal_cinema` · *Masonry, Concrete, Stone & Wood Aging*
+- `FX-12-074` **Confocal Fluorescence False-Color Micrograph** — D12 · `archival_opt_in` · *Thermal FLIR, Night-Vision, Radar & Scientific Imaging*
+- `FX-07-075` **Constricted Plasma-Torch Ionized Jet** — D07 · `photoreal_cinema` · *Electrical, Plasma, Laser & Energy FX*
+- `FX-10-009` **Context-Revealing Slow Pull-Out** — D10 · `photoreal_cinema` · *Signature Camera Movement & Rig Choreography*
+- `FX-11-084` **Contiguous-Block Holdout Anti-Leakage Split** — D11 · `hyperreal_hybrid` · *Quality Metrology, Perceptual Gates & Dataset Hygiene*
+- `FX-10-002` **Continuous Steadicam Oner Long-Take** — D10 · `photoreal_cinema` · *Signature Camera Movement & Rig Choreography*
+- `FX-12-084` **Continuous-Form Dot-Matrix Tractor-Feed Print** — D12 · `archival_opt_in` · *Historical Print, Vector Displays & Opt-In Lo-Fi Systems*
+- `FX-11-007` **ControlNet Canny/HED Contour Guidance** — D11 · `stylized_highcraft` · *Style Embeddings, Adapters & Conditioned Look-Dev*
+- `FX-11-006` **ControlNet Depth-Map Structural Lock** — D11 · `photoreal_cinema` · *Style Embeddings, Adapters & Conditioned Look-Dev*
+- `FX-11-008` **ControlNet Normal-Bae Surface-Orientation Lock** — D11 · `photoreal_cinema` · *Style Embeddings, Adapters & Conditioned Look-Dev*
+- `FX-11-009` **ControlNet OpenPose Skeleton Motion Anchor** — D11 · `hyperreal_hybrid` · *Style Embeddings, Adapters & Conditioned Look-Dev*
+- `FX-04-082` **Convective Sand Dust-Devil Column** — D04 · `photoreal_cinema` · *Severe Weather, Wind & Atmospheric Electricity*
+- `FX-10-075` **Converging Architectural Leading Lines** — D10 · `photoreal_cinema` · *Composition, Framing & Broadcast Visual Grammar*
+- `FX-02-033` **Cooke Anamorphic/i Full-Frame Special Flare** — D02 · `photoreal_cinema` · *Anamorphic Optical Physics & Glass*
+- `FX-02-002` **Cooke S4/i Warm-Skin Cinema Primes** — D02 · `photoreal_cinema` · *Cinema Spherical & Vintage Glass*
+- `FX-02-001` **Cooke Speed Panchro Classic Double-Gauss** — D02 · `photoreal_cinema` · *Cinema Spherical & Vintage Glass*
+- `FX-02-015` **Cooke Varokinetal Vintage Cinema Zoom** — D02 · `photoreal_cinema` · *Cinema Spherical & Vintage Glass*
+- `FX-06-003` **Copper Carbonate Verdigris Green Patina** — D06 · `photoreal_cinema` · *Metallic Corrosion, Oxidation & Heat Patina*
+- `FX-08-034` **Copperplate Intaglio Etching & Aquatint** — D08 · `stylized_highcraft` · *Fine-Art Physical Media & Printmaking Aesthetics*
+- `FX-06-010` **Corten Weathering-Steel Protective Rust Crust** — D06 · `photoreal_cinema` · *Metallic Corrosion, Oxidation & Heat Patina*
+- `FX-02-059` **Cos⁴ Natural Illumination Radial Falloff** — D02 · `photoreal_cinema` · *Optical Aberrations, Coatings & Bokeh Mechanics*
+- `FX-10-069` **Countdown Tempo Compression Reveal Hook** — D10 · `stylized_highcraft` · *Frame-0 0–5s Cinema Visual Hooks & Retention Pacing*
+- `FX-10-023` **Counter-Tracking Arcing Pedestal Reveal** — D10 · `photoreal_cinema` · *Signature Camera Movement & Rig Choreography*
+- `FX-07-061` **Countermeasure Chaff & IR-Flare Salvo** — D07 · `photoreal_cinema` · *Sparks, Embers, Debris & Ballistics*
+- `FX-07-058` **Cratered Sand & Soil Ejecta Curtain** — D07 · `photoreal_cinema` · *Sparks, Embers, Debris & Ballistics*
+- `FX-04-022` **Crepuscular Cloud-Gap Sunbeams** — D04 · `photoreal_cinema` · *Atmospheric Optical Phenomena & Ice-Crystal Halos*
+- `FX-08-067` **Critical-Regionalist Rammed-Earth Desert Pavilion** — D08 · `photoreal_cinema` · *Architectural & Industrial Design Movements*
+- `FX-10-060` **Critically Damped Spring Camera Follow** — D10 · `hyperreal_hybrid` · *Frame-0 0–5s Cinema Visual Hooks & Retention Pacing*
+- `FX-09-069` **Cross-Contour Form-Following Pen Strokes** — D09 · `stylized_highcraft` · *Expressive Linework, Graphic Ink & Comic Shading*
+- `FX-11-030` **Cross-Frame Attention Anchor-Keyframe Conditioning** — D11 · `hyperreal_hybrid` · *Temporal Consistency, UV Anchoring & Anti-Shimmer*
+- `FX-03-007` **Cross-Key Dual-Subject Dialogue Lighting Rig** — D03 · `photoreal_cinema` · *Master Cinematography Lighting Setups & Ratios*
+- `FX-03-087` **Cross-Processed Cyan-Midtone and Magenta-Shadow DI** — D03 · `hyperreal_hybrid` · *Digital Intermediate (DI) Grading Looks & Harmonies*
+- `FX-01-052` **Cross-Processing E-6 Reversal in C-41 Negative** — D01 · `hyperreal_hybrid` · *Photochemical Processing & Lab Craft*
+- `FX-02-081` **Cross-Screen 4-Point and 6-Point Star Filter** — D02 · `hyperreal_hybrid` · *In-Camera Optical & Matte-Box Filtration*
+- `FX-12-023` **CRT Electron-Beam Scanline Highlight Bloom** — D12 · `archival_opt_in` · *CRT Phosphor, Broadcast Tubes & Interlacing*
+- `FX-12-037` **CRT High-Voltage HV-Blooming Geometry Breathing** — D12 · `archival_opt_in` · *CRT Phosphor, Broadcast Tubes & Interlacing*
+- `FX-12-032` **CRT Magnetic-Degauss Purity-Ring Color Shift** — D12 · `archival_opt_in` · *CRT Phosphor, Broadcast Tubes & Interlacing*
+- `FX-06-052` **Crustose Lichen and Velvet Moss Colonization** — D06 · `photoreal_cinema` · *Masonry, Concrete, Stone & Wood Aging*
+- `FX-07-019` **Cryogenic LOX-RP1 Fuel-Rich Orange Core Plume** — D07 · `photoreal_cinema` · *Combustion Physics, Flame & Blackbody Radiation*
+- `FX-06-061` **Cubical Dry-Rot Wood Cracking** — D06 · `photoreal_cinema` · *Masonry, Concrete, Stone & Wood Aging*
+- `FX-04-044` **Cumulonimbus Overshooting Anvil Dome** — D04 · `photoreal_cinema` · *Meteorological Cloud Formations & Storm Morphology*
+- `FX-04-049` **Cumulus Castellanus High-Base Turrets** — D04 · `photoreal_cinema` · *Meteorological Cloud Formations & Storm Morphology*
+- `FX-07-051` **Curl-Advected Floating Hearth Embers** — D07 · `photoreal_cinema` · *Sparks, Embers, Debris & Ballistics*
+- `FX-07-032` **Curling Toroidal Vortex-Ring Smoke** — D07 · `photoreal_cinema` · *Smoke, Soot, Explosions & Shockwaves*
+- `FX-12-031` **Curved-Glass Bezel Overscan Safe-Area Mask** — D12 · `archival_opt_in` · *CRT Phosphor, Broadcast Tubes & Interlacing*
+- `FX-02-024` **Custom Tuned Detuned-Element Signature Cinema Optics** — D02 · `hyperreal_hybrid` · *Cinema Spherical & Vintage Glass*
+- `FX-01-045` **Cyanotype Ferric-Salt Prussian Blue Print** — D01 · `photoreal_cinema` · *Print, Reversal & Still Emulsions*
+- `FX-12-093` **Cyanotype Prussian-Blue Iron-Salt Contact Print** — D12 · `archival_opt_in` · *Historical Print, Vector Displays & Opt-In Lo-Fi Systems*
+- `FX-08-045` **Cyanotype Prussian-Blue Photogram Contact Print** — D08 · `stylized_highcraft` · *Fine-Art Physical Media & Printmaking Aesthetics*
+- `FX-08-022` **Cézanne Constructive Planar Color Modulation** — D08 · `stylized_highcraft` · *Old Masters & Classical Fine-Art Movements*
+
+## D (60)
+
+- `FX-01-073` **D-Min and D-Max Optical Density Span** — D01 · `photoreal_cinema` · *Sensitometry & Film Artifact Physics*
+- `FX-03-058` **D65 vs. DCI-P3-Theater 6300K White-Point Calibration** — D03 · `photoreal_cinema` · *Color Science, Gamuts & Print Emulation*
+- `FX-01-043` **Daguerreotype Silver-Mercury Amalgam Plate** — D01 · `photoreal_cinema` · *Print, Reversal & Still Emulsions*
+- `FX-05-070` **Dam-Spillway Aerated Chute Skimming Flow** — D05 · `photoreal_cinema` · *Fluid Motion, Waves, Foam & Surges*
+- `FX-06-059` **Dark Iron-Tannin Water-Ring Timber Stains** — D06 · `photoreal_cinema` · *Masonry, Concrete, Stone & Wood Aging*
+- `FX-03-040` **DaVinci Wide Gamut Intermediate (DWG) Working Space** — D03 · `photoreal_cinema` · *Color Science, Gamuts & Print Emulation*
+- `FX-02-088` **Day-for-Night 85B and Polarizer Optical Stack** — D02 · `photoreal_cinema` · *In-Camera Optical & Matte-Box Filtration*
+- `FX-08-014` **De Chirico Metaphysical Long-Shadow Stillness** — D08 · `stylized_highcraft` · *Old Masters & Classical Fine-Art Movements*
+- `FX-08-072` **Decisive-Moment Monochrome Street Photography** — D08 · `photoreal_cinema` · *Editorial, Documentary & Photographic Movements*
+- `FX-08-058` **Deconstructivist Fractured Titanium Planes** — D08 · `photoreal_cinema` · *Architectural & Industrial Design Movements*
+- `FX-12-030` **Deinterlace Bob-vs-Weave Resolution Loss** — D12 · `archival_opt_in` · *CRT Phosphor, Broadcast Tubes & Interlacing*
+- `FX-06-026` **Delaminating Peeling Clearcoat Flakes** — D06 · `photoreal_cinema` · *Paint, Coating & Composite Degradation*
+- `FX-11-088` **Delta-E CIEDE2000 Color-Accuracy Tolerance Gate** — D11 · `photoreal_cinema` · *Quality Metrology, Perceptual Gates & Dataset Hygiene*
+- `FX-05-072` **Dendritic Hoarfrost Crystalline Accretion** — D05 · `photoreal_cinema` · *Ice, Frost, Snow & Cryospheric FX*
+- `FX-07-025` **Dense Hydrocarbon Black Oil-Fire Plume** — D07 · `photoreal_cinema` · *Smoke, Soot, Explosions & Shockwaves*
+- `FX-11-058` **Depth-Anything-V2 Metric Depth Fog & Bokeh Pass** — D11 · `photoreal_cinema` · *Neural Relighting, Material & Inverse Look-Dev*
+- `FX-11-056` **Detail-Preserving Neural Video Super-Resolution** — D11 · `photoreal_cinema` · *Neural Relighting, Material & Inverse Look-Dev*
+- `FX-07-021` **Detonation Chapman-Jouguet Luminous Front** — D07 · `photoreal_cinema` · *Combustion Physics, Flame & Blackbody Radiation*
+- `FX-11-085` **dHash Perceptual Frame Deduplication** — D11 · `hyperreal_hybrid` · *Quality Metrology, Perceptual Gates & Dataset Hygiene*
+- `FX-03-084` **DI Red-Channel Highlight Halation Glow Finish** — D03 · `hyperreal_hybrid` · *Digital Intermediate (DI) Grading Looks & Harmonies*
+- `FX-10-093` **Diagonal Dynamic Composition Tension Vector** — D10 · `photoreal_cinema` · *Composition, Framing & Broadcast Visual Grammar*
+- `FX-04-067` **Diamond-Dust Sparkling Ice-Crystal Air** — D04 · `photoreal_cinema` · *Regional Fog, Haze, Dust & Aerosol Scattering*
+- `FX-12-091` **Diazo Architectural Blueline Blueprint** — D12 · `archival_opt_in` · *Historical Print, Vector Displays & Opt-In Lo-Fi Systems*
+- `FX-02-087` **Didymium Redhancer Spectral Foliage-Boost Filter** — D02 · `photoreal_cinema` · *In-Camera Optical & Matte-Box Filtration*
+- `FX-09-064` **Diegetic Stylized Onomatopoeia Sound-Text** — D09 · `stylized_highcraft` · *Expressive Linework, Graphic Ink & Comic Shading*
+- `FX-08-069` **Dieter-Rams Braun Functionalist Product Grids** — D08 · `photoreal_cinema` · *Architectural & Industrial Design Movements*
+- `FX-11-055` **Differentiable Film-Emulation Curve Optimization** — D11 · `photoreal_cinema` · *Neural Relighting, Material & Inverse Look-Dev*
+- `FX-11-070` **Differentiable Tone-Curve Exposure Harmonization** — D11 · `photoreal_cinema` · *Neural Relighting, Material & Inverse Look-Dev*
+- `FX-02-068` **Diffraction Airy-Disk Resolution Limit** — D02 · `photoreal_cinema` · *Optical Aberrations, Coatings & Bokeh Mechanics*
+- `FX-11-052` **Diffusion Single-Image Normal & Roughness Estimation** — D11 · `photoreal_cinema` · *Neural Relighting, Material & Inverse Look-Dev*
+- `FX-07-003` **Diffusion Yellow-Orange Soot Flame** — D07 · `photoreal_cinema` · *Combustion Physics, Flame & Blackbody Radiation*
+- `FX-11-066` **Diffusion-Guided Ambient-Occlusion Hallucination Pass** — D11 · `hyperreal_hybrid` · *Neural Relighting, Material & Inverse Look-Dev*
+- `FX-03-067` **Digital Day-for-Night Spectral Moonlight Grade** — D03 · `hyperreal_hybrid` · *Digital Intermediate (DI) Grading Looks & Harmonies*
+- `FX-03-045` **Digital Kodak 2383 Print-Film Emulation (PFE)** — D03 · `hyperreal_hybrid` · *Color Science, Gamuts & Print Emulation*
+- `FX-03-066` **Digital Silver-Retention Bleach-Bypass DI Emulation** — D03 · `hyperreal_hybrid` · *Digital Intermediate (DI) Grading Looks & Harmonies*
+- `FX-12-019` **Digital8 FireWire DV-Over-Hi8 Hybrid Look** — D12 · `archival_opt_in` · *Magnetic Tape & Consumer Analog Video Formats*
+- `FX-11-003` **DINOv2 Self-Supervised Dense Patch Features** — D11 · `hyperreal_hybrid` · *Style Embeddings, Adapters & Conditioned Look-Dev*
+- `FX-10-034` **Direct-Line Focal-Length Axial Cut** — D10 · `photoreal_cinema` · *Editorial Cuts & Seamless Optical Transitions*
+- `FX-09-028` **Direction-Field Flow-Aligned Paint-Dab Synthesis** — D09 · `stylized_highcraft` · *Painterly Filtering, Brushwork & Surface Stylization*
+- `FX-03-061` **Display-Referred Gamma 2.4 Rec.1886 Dim-Surround Mastering** — D03 · `photoreal_cinema` · *Color Science, Gamuts & Print Emulation*
+- `FX-10-045` **Dissolve Cross-Fade Time Passage** — D10 · `photoreal_cinema` · *Editorial Cuts & Seamless Optical Transitions*
+- `FX-11-024` **DiT Cross-Attention Style-Vector Modulation** — D11 · `hyperreal_hybrid` · *Style Embeddings, Adapters & Conditioned Look-Dev*
+- `FX-03-048` **Dolby Vision HDR PQ ST-2084 Dynamic Trim Pass** — D03 · `photoreal_cinema` · *Color Science, Gamuts & Print Emulation*
+- `FX-10-001` **Dolly Zoom / Vertigo Zolly Perspective Shift** — D10 · `photoreal_cinema` · *Signature Camera Movement & Rig Choreography*
+- `FX-10-076` **Doorway Frame-Within-a-Frame Voyeurism** — D10 · `photoreal_cinema` · *Composition, Framing & Broadcast Visual Grammar*
+- `FX-12-075` **Doppler Weather-Radar Reflectivity Sweep Plot** — D12 · `archival_opt_in` · *Thermal FLIR, Night-Vision, Radar & Scientific Imaging*
+- `FX-11-011` **DoRA Weight-Decomposed Low-Rank Adaptation** — D11 · `hyperreal_hybrid` · *Style Embeddings, Adapters & Conditioned Look-Dev*
+- `FX-10-008` **Dramatic Psychological Push-In** — D10 · `photoreal_cinema` · *Signature Camera Movement & Rig Choreography*
+- `FX-11-013` **DreamBooth Subject-Identity Fine-Tuning** — D11 · `photoreal_cinema` · *Style Embeddings, Adapters & Conditioned Look-Dev*
+- `FX-06-068` **Driftwood Abraded Raised-Latewood Grain Relief** — D06 · `photoreal_cinema` · *Masonry, Concrete, Stone & Wood Aging*
+- `FX-09-031` **Dry-Brush Broken-Edge Paint Scumbling** — D09 · `stylized_highcraft` · *Painterly Filtering, Brushwork & Surface Stylization*
+- `FX-07-041` **Dry-Ice Heavy Carbon-Dioxide Floor Fog** — D07 · `photoreal_cinema` · *Smoke, Soot, Explosions & Shockwaves*
+- `FX-07-070` **Dry-Leaf & Bark Convection Wildfire Lofting** — D07 · `photoreal_cinema` · *Sparks, Embers, Debris & Ballistics*
+- `FX-04-090` **Dry-Lightning Virga Arid Sky Strike** — D04 · `photoreal_cinema` · *Severe Weather, Wind & Atmospheric Electricity*
+- `FX-08-044` **Drypoint Velvety Ink-Burr Engraved Line** — D08 · `stylized_highcraft` · *Fine-Art Physical Media & Printmaking Aesthetics*
+- `FX-05-042` **Dual-Pass Surface-to-Bed Refractive Depth Shift** — D05 · `photoreal_cinema` · *Optical Caustics, Refraction & Underwater Optics*
+- `FX-10-070` **Dual-Timeline Synchronous Contrast Hook** — D10 · `photoreal_cinema` · *Frame-0 0–5s Cinema Visual Hooks & Retention Pacing*
+- `FX-12-065` **Dual-Tube Circular Binocular Vignette Mask** — D12 · `archival_opt_in` · *Thermal FLIR, Night-Vision, Radar & Scientific Imaging*
+- `FX-10-004` **Dutch-Angle Canted Horizon Unease** — D10 · `photoreal_cinema` · *Signature Camera Movement & Rig Choreography*
+- `FX-01-095` **Dye-Cloud Clumping and Shadow Chroma Grain** — D01 · `photoreal_cinema` · *Sensitometry & Film Artifact Physics*
+
+## E (30)
+
+- `FX-01-058` **E-6 First-and-Color Reversal Chemistry** — D01 · `photoreal_cinema` · *Photochemical Processing & Lab Craft*
+- `FX-10-059` **EaseOutExpo Spring-Settle Motion Curve** — D10 · `hyperreal_hybrid` · *Frame-0 0–5s Cinema Visual Hooks & Retention Pacing*
+- `FX-12-055` **Eastmancolor Magenta-Fade Archival Print Decay** — D12 · `archival_opt_in` · *Small-Gauge Archival Film & Home-Movie Gauges*
+- `FX-01-080` **Eberhard and Mackie-Line Adjacency Edge Effect** — D01 · `photoreal_cinema` · *Sensitometry & Film Artifact Physics*
+- `FX-11-041` **EbSynth Keyframe-Guided PatchMatch Propagation** — D11 · `stylized_highcraft` · *Temporal Consistency, UV Anchoring & Anti-Shimmer*
+- `FX-01-055` **ECN-2 Color Negative Cinema Chemistry** — D01 · `photoreal_cinema` · *Photochemical Processing & Lab Craft*
+- `FX-01-056` **ECP-2E Motion-Picture Print Chemistry** — D01 · `photoreal_cinema` · *Photochemical Processing & Lab Craft*
+- `FX-02-045` **Edge Field Curvature Cylindrical Roll-Off** — D02 · `photoreal_cinema` · *Anamorphic Optical Physics & Glass*
+- `FX-01-084` **Edge Fog and Sprocket-Hole Light Leak** — D01 · `photoreal_cinema` · *Sensitometry & Film Artifact Physics*
+- `FX-11-038` **Edge-Aware Guided-Filter Mask Feathering** — D11 · `photoreal_cinema` · *Temporal Consistency, UV Anchoring & Anti-Shimmer*
+- `FX-08-075` **Editorial Fashion Ring-Flash High-Contrast Gloss** — D08 · `photoreal_cinema` · *Editorial, Documentary & Photographic Movements*
+- `FX-08-083` **Editorial Food Backlit Steam & Shallow-DOF Styling** — D08 · `photoreal_cinema` · *Editorial, Documentary & Photographic Movements*
+- `FX-03-030` **Egg-Crate Fabric Grid Directional Spill Control** — D03 · `photoreal_cinema` · *Master Cinematography Lighting Setups & Ratios*
+- `FX-08-030` **Egg-Tempera Crisp Cross-Hatched Luminosity** — D08 · `stylized_highcraft` · *Fine-Art Physical Media & Printmaking Aesthetics*
+- `FX-07-050` **Electric Welding-Arc UV-Blue Core & Spatter** — D07 · `photoreal_cinema` · *Sparks, Embers, Debris & Ballistics*
+- `FX-07-088` **Electrostatic Dust-Discharge Micro-Sparks** — D07 · `photoreal_cinema` · *Electrical, Plasma, Laser & Energy FX*
+- `FX-12-068` **Elevation-Colored LiDAR Point-Cloud Scan** — D12 · `archival_opt_in` · *Thermal FLIR, Night-Vision, Radar & Scientific Imaging*
+- `FX-10-032` **Elliptical Time-Compression Jump Cut** — D10 · `stylized_highcraft` · *Editorial Cuts & Seamless Optical Transitions*
+- `FX-03-072` **Emerald Green-Cast Cyber-Noir DI Grade** — D03 · `hyperreal_hybrid` · *Digital Intermediate (DI) Grading Looks & Harmonies*
+- `FX-07-081` **EMP Ionizing Air-Glow Shock Halo** — D07 · `hyperreal_hybrid` · *Electrical, Plasma, Laser & Energy FX*
+- `FX-01-083` **Emulsion Splice Cement Flash and Frame Bump** — D01 · `photoreal_cinema` · *Sensitometry & Film Artifact Physics*
+- `FX-08-042` **Encaustic Beeswax Translucent Heat-Fused Layer** — D08 · `stylized_highcraft` · *Fine-Art Physical Media & Printmaking Aesthetics*
+- `FX-05-034` **Entrained Micro-Bubble Subsurface Foam Veil** — D05 · `photoreal_cinema` · *Optical Caustics, Refraction & Underwater Optics*
+- `FX-02-062` **Entrance Pupil Nodal No-Parallax Pivot** — D02 · `photoreal_cinema` · *Optical Aberrations, Coatings & Bokeh Mechanics*
+- `FX-05-069` **Estuarine Halocline Fresh-Salt Confluence Front** — D05 · `photoreal_cinema` · *Fluid Motion, Waves, Foam & Surges*
+- `FX-06-007` **Exhaust-Manifold Temper-Color Heat Bluing** — D06 · `photoreal_cinema` · *Metallic Corrosion, Oxidation & Heat Patina*
+- `FX-07-040` **Exhaust-Stack Buoyant Plume Dispersion** — D07 · `photoreal_cinema` · *Smoke, Soot, Explosions & Shockwaves*
+- `FX-12-088` **Expired Instant-Film Chemical Pod Bleed** — D12 · `archival_opt_in` · *Historical Print, Vector Displays & Opt-In Lo-Fi Systems*
+- `FX-07-069` **Explosive Shrapnel Incandescent Fragment Arcs** — D07 · `photoreal_cinema` · *Sparks, Embers, Debris & Ballistics*
+- `FX-04-091` **Eyewall Stadium-Effect Hurricane Vortex** — D04 · `hyperreal_hybrid` · *Severe Weather, Wind & Atmospheric Electricity*
+
+## F (63)
+
+- `FX-05-016` **Fabric and Canopy Water-Shedding Runoff** — D05 · `photoreal_cinema` · *Rain Micro-Dynamics, Impacts & Surface Runoff*
+- `FX-12-085` **Faded Thermal-Receipt Paper Contrast Curve** — D12 · `archival_opt_in` · *Historical Print, Vector Displays & Opt-In Lo-Fi Systems*
+- `FX-04-040` **Fallstreak Hole-Punch Glaciation Cloud** — D04 · `photoreal_cinema` · *Meteorological Cloud Formations & Storm Morphology*
+- `FX-03-008` **Far-Side Upstage Key Shadow-Side Modeling** — D03 · `photoreal_cinema` · *Master Cinematography Lighting Setups & Ratios*
+- `FX-04-018` **Fata Morgana Superior Complex Mirage** — D04 · `photoreal_cinema` · *Atmospheric Optical Phenomena & Ice-Crystal Halos*
+- `FX-05-073` **Fern-Pattern Windowpane Ice-Flower Growth** — D05 · `photoreal_cinema` · *Ice, Frost, Snow & Cryospheric FX*
+- `FX-06-001` **Ferrous Red-Orange Rust Pitting and Flaking** — D06 · `photoreal_cinema` · *Metallic Corrosion, Oxidation & Heat Patina*
+- `FX-06-041` **Fiberglass Gelcoat Spider-Web Stress Crazing** — D06 · `photoreal_cinema` · *Paint, Coating & Composite Degradation*
+- `FX-07-056` **Fibrous Wood-Splinter Shatter Burst** — D07 · `photoreal_cinema` · *Sparks, Embers, Debris & Ballistics*
+- `FX-11-078` **FID Fréchet Inception Distance Aesthetic Match** — D11 · `hyperreal_hybrid` · *Quality Metrology, Perceptual Gates & Dataset Hygiene*
+- `FX-11-063` **Fidelity-Guarded PBR-Residual Material Swap** — D11 · `hyperreal_hybrid` · *Neural Relighting, Material & Inverse Look-Dev*
+- `FX-06-036` **Field-Repaint Brushstroke Overlap and Feathering** — D06 · `photoreal_cinema` · *Paint, Coating & Composite Degradation*
+- `FX-01-082` **Film Breath and Focal-Plane Gate Flutter** — D01 · `photoreal_cinema` · *Sensitometry & Film Artifact Physics*
+- `FX-01-021` **Film Ferrania P30 Alpha Panchromatic** — D01 · `photoreal_cinema` · *Motion Picture Color Negative Stocks*
+- `FX-01-086` **Film Modulation Transfer Function (Film MTF)** — D01 · `photoreal_cinema` · *Sensitometry & Film Artifact Physics*
+- `FX-03-076` **Filmic S-Curve Midtone Pivot Contrast Shaping** — D03 · `photoreal_cinema` · *Digital Intermediate (DI) Grading Looks & Harmonies*
+- `FX-07-047` **Fire-Extinguisher CO2 Jet Dry-Snow Plume** — D07 · `photoreal_cinema` · *Smoke, Soot, Explosions & Shockwaves*
+- `FX-07-064` **Fireworks Gold-Willow Trailing Brocade** — D07 · `photoreal_cinema` · *Sparks, Embers, Debris & Ballistics*
+- `FX-11-035` **First-Frame Anchor Drift Prevention** — D11 · `hyperreal_hybrid` · *Temporal Consistency, UV Anchoring & Anti-Shimmer*
+- `FX-11-045` **Flicker-Free Temporal Bilateral Latent Filter** — D11 · `hyperreal_hybrid` · *Temporal Consistency, UV Anchoring & Anti-Shimmer*
+- `FX-11-075` **FLIP HDR/LDR Human-Vision Error Map** — D11 · `photoreal_cinema` · *Quality Metrology, Perceptual Gates & Dataset Hygiene*
+- `FX-12-058` **FLIR Black-Hot Targeting-Pod Thermal Polarity** — D12 · `archival_opt_in` · *Thermal FLIR, Night-Vision, Radar & Scientific Imaging*
+- `FX-05-044` **Floating Dewdrop Lens Micro-Caustic Bright Spot** — D05 · `photoreal_cinema` · *Optical Caustics, Refraction & Underwater Optics*
+- `FX-09-092` **Floating Dust-Mote & Cherry-Petal Parallax Layer** — D09 · `stylized_highcraft` · *Anime Compositing, Optical Glow & Stylized FX*
+- `FX-12-080` **Floyd-Steinberg 1-Bit Error-Diffusion Dither** — D12 · `archival_opt_in` · *Historical Print, Vector Displays & Opt-In Lo-Fi Systems*
+- `FX-02-067` **Focus Shift Under Stopping-Down Aperture** — D02 · `photoreal_cinema` · *Optical Aberrations, Coatings & Bokeh Mechanics*
+- `FX-02-043` **Focus-Linked Astigmatism Edge Falloff** — D02 · `photoreal_cinema` · *Anamorphic Optical Physics & Glass*
+- `FX-04-043` **Foehn Wall and Chinook Arch Cloud** — D04 · `photoreal_cinema` · *Meteorological Cloud Formations & Storm Morphology*
+- `FX-09-076` **Foreground-Background Aerial Color-Wash Split** — D09 · `stylized_highcraft` · *Anime Compositing, Optical Glow & Stylized FX*
+- `FX-11-043` **Foreground-Background Disentangled Flow Matte** — D11 · `hyperreal_hybrid` · *Temporal Consistency, UV Anchoring & Anti-Shimmer*
+- `FX-10-089` **Foreground-Midground-Background Depth Layering** — D10 · `photoreal_cinema` · *Composition, Framing & Broadcast Visual Grammar*
+- `FX-10-028` **Foreground-Occlusion Invisible Wipe Cut** — D10 · `photoreal_cinema` · *Editorial Cuts & Seamless Optical Transitions*
+- `FX-10-017` **Foreground-to-Background Rack Focus** — D10 · `photoreal_cinema` · *Signature Camera Movement & Rig Choreography*
+- `FX-04-064` **Forest-Canopy Tyndall Particulate Beams** — D04 · `photoreal_cinema` · *Regional Fog, Haze, Dust & Aerosol Scattering*
+- `FX-06-002` **Forged-Steel Blue-Black Mill-Scale Oxide** — D06 · `photoreal_cinema` · *Metallic Corrosion, Oxidation & Heat Patina*
+- `FX-09-073` **Four-Point Specular Star-Cross Anime Glint** — D09 · `stylized_highcraft` · *Anime Compositing, Optical Glow & Stylized FX*
+- `FX-10-011` **FPV Cinewhoop Dive & Micro-Gap Fly-Through** — D10 · `hyperreal_hybrid` · *Signature Camera Movement & Rig Choreography*
+- `FX-10-067` **Frame-0 Focal-Subject Eye-Line Gaze Lock** — D10 · `photoreal_cinema` · *Frame-0 0–5s Cinema Visual Hooks & Retention Pacing*
+- `FX-10-049` **Frame-0 High-Luminance Pattern Interrupt** — D10 · `hyperreal_hybrid` · *Frame-0 0–5s Cinema Visual Hooks & Retention Pacing*
+- `FX-10-044` **Frame-Accurate Rhythm Hard Cut** — D10 · `photoreal_cinema` · *Editorial Cuts & Seamless Optical Transitions*
+- `FX-05-093` **Frazil-Ice Supercooled Turbulent River Slurry** — D05 · `photoreal_cinema` · *Ice, Frost, Snow & Cryospheric FX*
+- `FX-04-057` **Freezing Fog and Suspended Rime Haze** — D04 · `photoreal_cinema` · *Regional Fog, Haze, Dust & Aerosol Scattering*
+- `FX-05-086` **Freezing-Rain Clear Glaze Encapsulation** — D05 · `photoreal_cinema` · *Ice, Frost, Snow & Cryospheric FX*
+- `FX-04-093` **Freezing-Rain Supercooled Drizzle Veil** — D04 · `photoreal_cinema` · *Severe Weather, Wind & Atmospheric Electricity*
+- `FX-05-081` **Fresh Powder-Snow Subsurface Blue-Shadow Scatter** — D05 · `photoreal_cinema` · *Ice, Frost, Snow & Cryospheric FX*
+- `FX-07-063` **Friction Brake-Rotor Glowing Spark Tail** — D07 · `photoreal_cinema` · *Sparks, Embers, Debris & Ballistics*
+- `FX-08-006` **Friedrich Romantic Sublime Backlit Mist** — D08 · `stylized_highcraft` · *Old Masters & Classical Fine-Art Movements*
+- `FX-02-037` **Front Cylindrical Anamorphic Squeeze Architecture** — D02 · `photoreal_cinema` · *Anamorphic Optical Physics & Glass*
+- `FX-05-091` **Frozen-Lake Pressure-Ridge Stress Buckling** — D05 · `photoreal_cinema` · *Ice, Frost, Snow & Cryospheric FX*
+- `FX-07-005` **Fuel-Air Vapor Flashover Ignition** — D07 · `photoreal_cinema` · *Combustion Physics, Flame & Blackbody Radiation*
+- `FX-01-039` **Fujichrome Provia 100F Neutral Reversal** — D01 · `photoreal_cinema` · *Print, Reversal & Still Emulsions*
+- `FX-01-038` **Fujichrome Velvia 50 High-Chroma Transparency** — D01 · `photoreal_cinema` · *Print, Reversal & Still Emulsions*
+- `FX-01-013` **Fujifilm Eterna 250D 8563** — D01 · `photoreal_cinema` · *Motion Picture Color Negative Stocks*
+- `FX-01-012` **Fujifilm Eterna 500T 8573** — D01 · `photoreal_cinema` · *Motion Picture Color Negative Stocks*
+- `FX-01-015` **Fujifilm Eterna Reala 500D 8592** — D01 · `photoreal_cinema` · *Motion Picture Color Negative Stocks*
+- `FX-01-014` **Fujifilm Eterna Vivid 160T 8543** — D01 · `photoreal_cinema` · *Motion Picture Color Negative Stocks*
+- `FX-01-027` **Fujifilm Eterna-CP 3513DI Digital Intermediate Print** — D01 · `photoreal_cinema` · *Print, Reversal & Still Emulsions*
+- `FX-01-041` **Fujifilm FP-100C Peel-Apart Diffusion Transfer** — D01 · `photoreal_cinema` · *Print, Reversal & Still Emulsions*
+- `FX-01-016` **Fujifilm Super F-64D 8522** — D01 · `photoreal_cinema` · *Motion Picture Color Negative Stocks*
+- `FX-06-072` **Full-Grain Leather Pull-Up Crease Patina** — D06 · `photoreal_cinema` · *Textile, Leather, Glass & Organic Wear*
+- `FX-02-083` **Full-Spectrum IRND Infrared Neutral Density** — D02 · `photoreal_cinema` · *In-Camera Optical & Matte-Box Filtration*
+- `FX-07-022` **Furnace Kiln Thermal Cavity Radiation** — D07 · `photoreal_cinema` · *Combustion Physics, Flame & Blackbody Radiation*
+- `FX-11-077` **FVD Fréchet Video Distance Temporal Realism** — D11 · `hyperreal_hybrid` · *Quality Metrology, Perceptual Gates & Dataset Hygiene*
+
+## G (34)
+
+- `FX-09-052` **G-Pen Tapered Calligraphy Pressure Linework** — D09 · `stylized_highcraft` · *Expressive Linework, Graphic Ink & Comic Shading*
+- `FX-06-009` **Galvanic Dissimilar-Metal Seam Corrosion** — D06 · `photoreal_cinema` · *Metallic Corrosion, Oxidation & Heat Patina*
+- `FX-06-006` **Galvanized Zinc Spangle Crystalline Finish** — D06 · `photoreal_cinema` · *Metallic Corrosion, Oxidation & Heat Patina*
+- `FX-06-044` **Galvanized-Steel Peeling Alkyd-Paint Saponification** — D06 · `photoreal_cinema` · *Paint, Coating & Composite Degradation*
+- `FX-12-094` **Game-Boy 4-Shade Olive-LCD Dot-Matrix Ghosting** — D12 · `archival_opt_in` · *Historical Print, Vector Displays & Opt-In Lo-Fi Systems*
+- `FX-03-056` **Gamut-Mapping Roll-Off and Out-of-Gamut Cyan Protection** — D03 · `hyperreal_hybrid` · *Color Science, Gamuts & Print Emulation*
+- `FX-01-081` **Gate Weave Pin-Registration Mechanical Jitter** — D01 · `photoreal_cinema` · *Sensitometry & Film Artifact Physics*
+- `FX-12-061` **Gen-3 Green P43 Phosphor Night-Vision NVG** — D12 · `archival_opt_in` · *Thermal FLIR, Night-Vision, Radar & Scientific Imaging*
+- `FX-08-020` **Georges de La Tour Candlelit Chiaroscuro Geometry** — D08 · `stylized_highcraft` · *Old Masters & Classical Fine-Art Movements*
+- `FX-08-064` **Georgian Brick & Sash-Window Proportion** — D08 · `photoreal_cinema` · *Architectural & Industrial Design Movements*
+- `FX-09-007` **Ghibli Gouache-Background & Cel-Character Harmony** — D09 · `stylized_highcraft` · *High-Craft Painterly-3D Cinema Pipelines*
+- `FX-05-078` **Glacial Crevasse Deep-Blue Absorption Ice** — D05 · `photoreal_cinema` · *Ice, Frost, Snow & Cryospheric FX*
+- `FX-05-038` **Glacial-Flour Turquoise Mie Water Scatter** — D05 · `photoreal_cinema` · *Optical Caustics, Refraction & Underwater Optics*
+- `FX-10-016` **God's-Eye Top-Down Overhead Framing** — D10 · `photoreal_cinema` · *Signature Camera Movement & Rig Choreography*
+- `FX-08-048` **Gold-Leaf Verre-Églomisé & Panel Gilding** — D08 · `stylized_highcraft` · *Fine-Art Physical Media & Printmaking Aesthetics*
+- `FX-04-025` **Golden Hour Low-Angle Grazing Sun** — D04 · `photoreal_cinema` · *Atmospheric Optical Phenomena & Ice-Crystal Halos*
+- `FX-10-073` **Golden-Ratio Phi-Grid Logarithmic Framing** — D10 · `photoreal_cinema` · *Composition, Framing & Broadcast Visual Grammar*
+- `FX-08-055` **Gothic Revival Ribbed-Vault Verticality** — D08 · `photoreal_cinema` · *Architectural & Industrial Design Movements*
+- `FX-09-038` **Gouache Matte-Sky & Soft-Cloud Gradients** — D09 · `stylized_highcraft` · *Painterly Filtering, Brushwork & Surface Stylization*
+- `FX-09-080` **Gouache Water-Surface Horizontal Sparkle Bands** — D09 · `stylized_highcraft` · *Anime Compositing, Optical Glow & Stylized FX*
+- `FX-08-018` **Goya Black-Paintings Ochre-Charcoal Drama** — D08 · `stylized_highcraft` · *Old Masters & Classical Fine-Art Movements*
+- `FX-11-020` **Gram-Matrix Gatys Neural Style Correlation** — D11 · `stylized_highcraft` · *Style Embeddings, Adapters & Conditioned Look-Dev*
+- `FX-09-067` **Graphic Feather-Ink Shadow-Edge Transition** — D09 · `stylized_highcraft` · *Expressive Linework, Graphic Ink & Comic Shading*
+- `FX-09-093` **Graphic Shockwave Concentric Ink-Ring Burst** — D09 · `stylized_highcraft` · *Anime Compositing, Optical Glow & Stylized FX*
+- `FX-10-025` **Graphic-Shape Continuity Match Cut** — D10 · `photoreal_cinema` · *Editorial Cuts & Seamless Optical Transitions*
+- `FX-04-084` **Graupel and Hailstorm Impact Bounce Spray** — D04 · `photoreal_cinema` · *Severe Weather, Wind & Atmospheric Electricity*
+- `FX-05-006` **Gravity-Driven Windowpane Rivulet Beads** — D05 · `photoreal_cinema` · *Rain Micro-Dynamics, Impacts & Surface Runoff*
+- `FX-07-010` **Grease Boil-Over Flash Column** — D07 · `photoreal_cinema` · *Combustion Physics, Flame & Blackbody Radiation*
+- `FX-12-024` **Green P1/P31 Long-Persistence Phosphor Afterglow** — D12 · `archival_opt_in` · *CRT Phosphor, Broadcast Tubes & Interlacing*
+- `FX-04-085` **Ground-Blizzard Blowing Spindrift Snow** — D04 · `photoreal_cinema` · *Severe Weather, Wind & Atmospheric Electricity*
+- `FX-05-003` **Ground-Level Bounce-Spray Micro-Mist** — D05 · `photoreal_cinema` · *Rain Micro-Dynamics, Impacts & Surface Runoff*
+- `FX-08-080` **Group f/64 Straight-Photography Deep-Focus Sharpness** — D08 · `photoreal_cinema` · *Editorial, Documentary & Photographic Movements*
+- `FX-01-064` **Gum Bichromate Dichromate Pigment Printing** — D01 · `photoreal_cinema` · *Photochemical Processing & Lab Craft*
+- `FX-07-034` **Gunpowder Muzzle-Flash Starburst & Cordite Haze** — D07 · `photoreal_cinema` · *Smoke, Soot, Explosions & Shockwaves*
+
+## H (46)
+
+- `FX-04-069` **Haboob Advancing Desert Dust-Wall Front** — D04 · `hyperreal_hybrid` · *Regional Fog, Haze, Dust & Aerosol Scattering*
+- `FX-03-010` **Hair-Light and Shoulder Kicker Separation** — D03 · `photoreal_cinema` · *Master Cinematography Lighting Setups & Ratios*
+- `FX-08-024` **Hammershøi Muted-Grey Nordic Interior Quietude** — D08 · `stylized_highcraft` · *Old Masters & Classical Fine-Art Movements*
+- `FX-09-060` **Hand-Drawn Boiled-Line Frame Jitter** — D09 · `stylized_highcraft` · *Expressive Linework, Graphic Ink & Comic Shading*
+- `FX-09-077` **Hand-Drawn Sakuga Billowing Smoke & Debris** — D09 · `stylized_highcraft` · *Anime Compositing, Optical Glow & Stylized FX*
+- `FX-09-045` **Hand-Painted Albedo Baked-Occlusion Light-Proxy** — D09 · `hyperreal_hybrid` · *Painterly Filtering, Brushwork & Surface Stylization*
+- `FX-09-089` **Hand-Painted Lens-Bokeh Hexagonal Diffusion Discs** — D09 · `hyperreal_hybrid` · *Anime Compositing, Optical Glow & Stylized FX*
+- `FX-10-013` **Handheld Documentary Micro-Sway Breathing** — D10 · `photoreal_cinema` · *Signature Camera Movement & Rig Choreography*
+- `FX-03-019` **Hard Fresnel Lens Specular Shadow Edge** — D03 · `photoreal_cinema` · *Master Cinematography Lighting Setups & Ratios*
+- `FX-03-009` **Hard Silhouette and Edge-Rim Backlight** — D03 · `photoreal_cinema` · *Master Cinematography Lighting Setups & Ratios*
+- `FX-06-080` **Hard-Water Limescale Mineral Spots on Glass** — D06 · `photoreal_cinema` · *Textile, Leather, Glass & Organic Wear*
+- `FX-02-028` **Hawk V-Lite 2x Anamorphic Cinema Primes** — D02 · `photoreal_cinema` · *Anamorphic Optical Physics & Glass*
+- `FX-02-029` **Hawk V-Plus Classical 2x Anamorphic Glass** — D02 · `photoreal_cinema` · *Anamorphic Optical Physics & Glass*
+- `FX-06-043` **Heat-Blistered Engine-Cowl Paint Bubbling** — D06 · `photoreal_cinema` · *Paint, Coating & Composite Degradation*
+- `FX-09-063` **Heavy Graphic Black-Spotting Comic Shadows** — D09 · `stylized_highcraft` · *Expressive Linework, Graphic Ink & Comic Shading*
+- `FX-12-014` **Helical-Scan Pause-Frame Static Noise Bar** — D12 · `archival_opt_in` · *Magnetic Tape & Consumer Analog Video Formats*
+- `FX-02-013` **Helios 44-2 Biotar Optical Swirl Formula** — D02 · `photoreal_cinema` · *Cinema Spherical & Vintage Glass*
+- `FX-10-015` **Heroic Low-Angle Worm's-Eye Elevation** — D10 · `photoreal_cinema` · *Signature Camera Movement & Rig Choreography*
+- `FX-12-006` **Hi8 & Video8 Consumer Camcorder Optics** — D12 · `archival_opt_in` · *Magnetic Tape & Consumer Analog Video Formats*
+- `FX-07-080` **High-Altitude Auroral Electron-Excitation Flicker** — D07 · `photoreal_cinema` · *Electrical, Plasma, Laser & Energy FX*
+- `FX-10-090` **High-Angle Vulnerability Diminution Framing** — D10 · `photoreal_cinema` · *Composition, Framing & Broadcast Visual Grammar*
+- `FX-12-052` **High-Contrast Archival Microfilm Document Scan** — D12 · `archival_opt_in` · *Small-Gauge Archival Film & Home-Movie Gauges*
+- `FX-03-094` **High-Contrast Chiaroscuro Crushed-Toe Noir Finish** — D03 · `photoreal_cinema` · *Digital Intermediate (DI) Grading Looks & Harmonies*
+- `FX-12-060` **High-Contrast Scientific Thermogram Palette** — D12 · `archival_opt_in` · *Thermal FLIR, Night-Vision, Radar & Scientific Imaging*
+- `FX-10-043` **High-Energy Peak Dip-to-White Cut** — D10 · `hyperreal_hybrid` · *Editorial Cuts & Seamless Optical Transitions*
+- `FX-03-002` **High-Key Even Commercial Low-Ratio Lighting** — D03 · `photoreal_cinema` · *Master Cinematography Lighting Setups & Ratios*
+- `FX-08-090` **High-Key Seamless White-Cyclorama Editorial Portrait** — D08 · `photoreal_cinema` · *Editorial, Documentary & Photographic Movements*
+- `FX-07-048` **High-Speed Schlieren Thermal-Plume Refraction** — D07 · `photoreal_cinema` · *Smoke, Soot, Explosions & Shockwaves*
+- `FX-08-057` **High-Tech Structural Exoskeleton Steel & Glass** — D08 · `photoreal_cinema` · *Architectural & Industrial Design Movements*
+- `FX-06-055` **High-Traffic Marble and Stone Specular Polish** — D06 · `photoreal_cinema` · *Masonry, Concrete, Stone & Wood Aging*
+- `FX-03-083` **Highlight Knee Soft Roll-Off Compression** — D03 · `photoreal_cinema` · *Digital Intermediate (DI) Grading Looks & Harmonies*
+- `FX-03-016` **HMI Cyan-Blue Moonlight Overhead Backlight** — D03 · `photoreal_cinema` · *Master Cinematography Lighting Setups & Ratios*
+- `FX-12-090` **Holga Plastic-Lens Edge-Blur Toy Camera** — D12 · `archival_opt_in` · *Historical Print, Vector Displays & Opt-In Lo-Fi Systems*
+- `FX-08-005` **Hopper Solitary Architectural Sunlight** — D08 · `hyperreal_hybrid` · *Old Masters & Classical Fine-Art Movements*
+- `FX-02-040` **Horizontal Anamorphic Cylindrical Streak Flare** — D02 · `photoreal_cinema` · *Anamorphic Optical Physics & Glass*
+- `FX-06-094` **Horn, Bone and Ivory Hairline Desiccation Checking** — D06 · `photoreal_cinema` · *Textile, Leather, Glass & Organic Wear*
+- `FX-08-082` **Horology Focus-Stacked Macro Bevel Precision** — D08 · `photoreal_cinema` · *Editorial, Documentary & Photographic Movements*
+- `FX-05-071` **Hot-Spring Silica-Pool Rim Ripple Sheen** — D05 · `photoreal_cinema` · *Fluid Motion, Waves, Foam & Surges*
+- `FX-03-082` **HSL Qualifier and Tracked Power-Window Isolation** — D03 · `photoreal_cinema` · *Digital Intermediate (DI) Grading Looks & Harmonies*
+- `FX-03-079` **Hue-vs-Hue, Hue-vs-Sat, and Lum-vs-Sat Vector Curves** — D03 · `photoreal_cinema` · *Digital Intermediate (DI) Grading Looks & Harmonies*
+- `FX-04-066` **Humid Tropical Wet-Bulb Mist** — D04 · `photoreal_cinema` · *Regional Fog, Haze, Dust & Aerosol Scattering*
+- `FX-01-072` **Hurter-Driffield H&D Characteristic Curve** — D01 · `photoreal_cinema` · *Sensitometry & Film Artifact Physics*
+- `FX-03-049` **Hybrid Log-Gamma (HLG) Broadcast Scene-Referred OETF** — D03 · `photoreal_cinema` · *Color Science, Gamuts & Print Emulation*
+- `FX-07-071` **Hydraulic High-Pressure Mist & Paint Atomization** — D07 · `photoreal_cinema` · *Sparks, Embers, Debris & Ballistics*
+- `FX-05-008` **Hydrophilic Wetting-Film Albedo Darkening** — D05 · `photoreal_cinema` · *Rain Micro-Dynamics, Impacts & Surface Runoff*
+- `FX-05-007` **Hydrophobic High-Contact-Angle Beading** — D05 · `photoreal_cinema` · *Rain Micro-Dynamics, Impacts & Surface Runoff*
+
+## I (38)
+
+- `FX-11-049` **IC-Light Illumination-Consistent Neural Relighting** — D11 · `photoreal_cinema` · *Neural Relighting, Material & Inverse Look-Dev*
+- `FX-05-076` **Icicle Stalactite Drip-Ring Stratification** — D05 · `photoreal_cinema` · *Ice, Frost, Snow & Cryospheric FX*
+- `FX-01-033` **Ilford Delta 3200 Tabular-Grain Emulsion** — D01 · `photoreal_cinema` · *Print, Reversal & Still Emulsions*
+- `FX-01-032` **Ilford HP5 Plus 400 Cubic-Grain Monochrome** — D01 · `photoreal_cinema` · *Print, Reversal & Still Emulsions*
+- `FX-12-063` **Image-Intensifier Photon Scintillation Noise** — D12 · `archival_opt_in` · *Thermal FLIR, Night-Vision, Radar & Scientific Imaging*
+- `FX-12-028` **Image-Orthicon Classic Television Black-Halo** — D12 · `archival_opt_in` · *CRT Phosphor, Broadcast Tubes & Interlacing*
+- `FX-10-086` **IMAX 1.43:1 Full-Height Vertical Immersion** — D10 · `photoreal_cinema` · *Composition, Framing & Broadcast Visual Grammar*
+- `FX-09-057` **Impact-Frame Monochrome High-Contrast Flash** — D09 · `stylized_highcraft` · *Expressive Linework, Graphic Ink & Comic Shading*
+- `FX-06-037` **Impact-Spalled Powder-Coat Chipping** — D06 · `photoreal_cinema` · *Paint, Coating & Composite Degradation*
+- `FX-09-048` **Impasto Specular Ridge-Catching Brush-Height Rim** — D09 · `hyperreal_hybrid` · *Painterly Filtering, Brushwork & Surface Stylization*
+- `FX-08-025` **Impasto Thick Palette-Knife Oil Relief** — D08 · `stylized_highcraft` · *Fine-Art Physical Media & Printmaking Aesthetics*
+- `FX-09-003` **Impressionist Brushstroke-LOD Feature Animation** — D09 · `hyperreal_hybrid` · *High-Craft Painterly-3D Cinema Pipelines*
+- `FX-10-050` **In-Medias-Res Cold-Open Visual Stakes** — D10 · `photoreal_cinema` · *Frame-0 0–5s Cinema Visual Hooks & Retention Pacing*
+- `FX-07-013` **Incandescent Charcoal & Ember-Bed Glow** — D07 · `photoreal_cinema` · *Combustion Physics, Flame & Blackbody Radiation*
+- `FX-04-071` **Industrial Cooling-Tower Condensation Plume** — D04 · `photoreal_cinema` · *Regional Fog, Haze, Dust & Aerosol Scattering*
+- `FX-06-046` **Industrial Enamel Solvent-Drip Run Curtains** — D06 · `photoreal_cinema` · *Paint, Coating & Composite Degradation*
+- `FX-04-019` **Inferior Highway Thermal Mirage** — D04 · `photoreal_cinema` · *Atmospheric Optical Phenomena & Ice-Crystal Halos*
+- `FX-12-089` **Infinite-DOF Vignetted Pinhole Camera Blur** — D12 · `archival_opt_in` · *Historical Print, Vector Displays & Opt-In Lo-Fi Systems*
+- `FX-08-092` **Infrared Wood-Effect Foliage Monochrome Landscape** — D08 · `hyperreal_hybrid` · *Editorial, Documentary & Photographic Movements*
+- `FX-09-021` **Ink-Wash Guofeng 3D Volumetric Brush-Stroke Cinema** — D09 · `hyperreal_hybrid` · *High-Craft Painterly-3D Cinema Pipelines*
+- `FX-11-039` **InstantID / FaceID Identity-Preserving Lock** — D11 · `photoreal_cinema` · *Temporal Consistency, UV Anchoring & Anti-Shimmer*
+- `FX-11-005` **InstantStyle Decoupled Style-Block Injection** — D11 · `stylized_highcraft` · *Style Embeddings, Adapters & Conditioned Look-Dev*
+- `FX-12-029` **Interlaced 480i/576i Field-Combing Motion Teeth** — D12 · `archival_opt_in` · *CRT Phosphor, Broadcast Tubes & Interlacing*
+- `FX-01-079` **Interlayer Interimage Effects (IIE) Color Correction** — D01 · `photoreal_cinema` · *Sensitometry & Film Artifact Physics*
+- `FX-01-078` **Internal Emulsion Irradiation Light Scatter** — D01 · `photoreal_cinema` · *Sensitometry & Film Artifact Physics*
+- `FX-05-079` **Internal Thermal-Stress Ice Fracture Planes** — D05 · `photoreal_cinema` · *Ice, Frost, Snow & Cryospheric FX*
+- `FX-04-075` **Intra-Cloud Anvil-Crawler Sheet Lightning** — D04 · `photoreal_cinema` · *Severe Weather, Wind & Atmospheric Electricity*
+- `FX-11-064` **Inverse-Rendering SVBRDF Specular Separation** — D11 · `photoreal_cinema` · *Neural Relighting, Material & Inverse Look-Dev*
+- `FX-03-034` **Inverse-Square Distance Falloff Contrast Sculpting** — D03 · `photoreal_cinema` · *Master Cinematography Lighting Setups & Ratios*
+- `FX-12-071` **Inverted-Density X-Ray Radiograph Plate** — D12 · `archival_opt_in` · *Thermal FLIR, Night-Vision, Radar & Scientific Imaging*
+- `FX-09-050` **Inverted-Hull Extruded Silhouette Outline** — D09 · `stylized_highcraft` · *Expressive Linework, Graphic Ink & Comic Shading*
+- `FX-10-046` **Invisible Matte-Split Screen Transition** — D10 · `hyperreal_hybrid` · *Editorial Cuts & Seamless Optical Transitions*
+- `FX-11-004` **IP-Adapter Image-Prompt Cross-Attention** — D11 · `hyperreal_hybrid` · *Style Embeddings, Adapters & Conditioned Look-Dev*
+- `FX-04-011` **Iridescent Pileus and Nacreous Mother-of-Pearl Clouds** — D04 · `hyperreal_hybrid` · *Atmospheric Optical Phenomena & Ice-Crystal Halos*
+- `FX-09-053` **Iro-Toresu Colored Self-Tinted Inner-Line Art** — D09 · `stylized_highcraft` · *Expressive Linework, Graphic Ink & Comic Shading*
+- `FX-12-059` **Ironbow False-Color Thermographic Palette** — D12 · `archival_opt_in` · *Thermal FLIR, Night-Vision, Radar & Scientific Imaging*
+- `FX-08-068` **Islamic Muqarnas Geometric Lattice Daylight** — D08 · `photoreal_cinema` · *Architectural & Industrial Design Movements*
+- `FX-09-079` **Itano-Circus Swirling Missile-Smoke Trails** — D09 · `stylized_highcraft` · *Anime Compositing, Optical Glow & Stylized FX*
+
+## J (7)
+
+- `FX-07-072` **Jacob's Ladder Rising High-Voltage Plasma Arc** — D07 · `photoreal_cinema` · *Electrical, Plasma, Laser & Energy FX*
+- `FX-08-053` **Japanese Wabi-Sabi Imperfect Natural Patina** — D08 · `photoreal_cinema` · *Architectural & Industrial Design Movements*
+- `FX-02-036` **JDC Xtal Xpress Crystal-Tuned Anamorphic** — D02 · `photoreal_cinema` · *Anamorphic Optical Physics & Glass*
+- `FX-05-030` **Jerlov Optical Water-Clarity Classification** — D05 · `photoreal_cinema` · *Optical Caustics, Refraction & Underwater Optics*
+- `FX-07-006` **Jet Afterburner Mach Shock Diamonds** — D07 · `photoreal_cinema` · *Combustion Physics, Flame & Blackbody Radiation*
+- `FX-10-006` **Jib Arc Push-In Emphasis** — D10 · `photoreal_cinema` · *Signature Camera Movement & Rig Choreography*
+- `FX-08-074` **Julius-Shulman Twilight Architectural Dusk-Balance** — D08 · `photoreal_cinema` · *Editorial, Documentary & Photographic Movements*
+
+## K (34)
+
+- `FX-04-086` **Katabatic Glacial Downslope Wind Plume** — D04 · `photoreal_cinema` · *Severe Weather, Wind & Atmospheric Electricity*
+- `FX-05-050` **Kelvin V-Angle Ship-Wake Wave Train** — D05 · `photoreal_cinema` · *Fluid Motion, Waves, Foam & Surges*
+- `FX-04-033` **Kelvin-Helmholtz Shear-Wave Billows** — D04 · `photoreal_cinema` · *Meteorological Cloud Formations & Storm Morphology*
+- `FX-06-091` **Keycap ABS Plastic Shine-Polish Smoothing** — D06 · `photoreal_cinema` · *Textile, Leather, Glass & Organic Wear*
+- `FX-11-047` **Keyframe-Interpolated Residual Style Morphing** — D11 · `stylized_highcraft` · *Temporal Consistency, UV Anchoring & Anti-Shimmer*
+- `FX-12-053` **Kinescope Filmed-Off-CRT Broadcast Preservation** — D12 · `archival_opt_in` · *Small-Gauge Archival Film & Home-Movie Gauges*
+- `FX-10-066` **Kinetic Callout Pointer Tracking Overlay** — D10 · `hyperreal_hybrid` · *Frame-0 0–5s Cinema Visual Hooks & Retention Pacing*
+- `FX-10-026` **Kinetic Match-on-Action Bridge Cut** — D10 · `photoreal_cinema` · *Editorial Cuts & Seamless Optical Transitions*
+- `FX-09-056` **Kirby-Krackle Negative-Space Energy Dots** — D09 · `stylized_highcraft` · *Expressive Linework, Graphic Ink & Comic Shading*
+- `FX-08-007` **Klimt Gold-Leaf Ornamental Flatness** — D08 · `stylized_highcraft` · *Old Masters & Classical Fine-Art Movements*
+- `FX-01-029` **Kodachrome 64 K-14 Substantive Reversal** — D01 · `photoreal_cinema` · *Print, Reversal & Still Emulsions*
+- `FX-01-047` **Kodak Aerochrome Infrared False-Color Emulsion** — D01 · `hyperreal_hybrid` · *Print, Reversal & Still Emulsions*
+- `FX-03-041` **Kodak Cineon 10-Bit Printing-Density Log Encoding** — D03 · `photoreal_cinema` · *Color Science, Gamuts & Print Emulation*
+- `FX-01-008` **Kodak Eastman 5247 100T** — D01 · `photoreal_cinema` · *Motion Picture Color Negative Stocks*
+- `FX-01-009` **Kodak Eastman Double-X 5222** — D01 · `photoreal_cinema` · *Motion Picture Color Negative Stocks*
+- `FX-01-010` **Kodak Eastman Plus-X 5231** — D01 · `photoreal_cinema` · *Motion Picture Color Negative Stocks*
+- `FX-01-011` **Kodak Eastman Tri-X 7266 Reversal** — D01 · `photoreal_cinema` · *Motion Picture Color Negative Stocks*
+- `FX-01-028` **Kodak Ektachrome 100D 5294 Color Reversal** — D01 · `photoreal_cinema` · *Print, Reversal & Still Emulsions*
+- `FX-01-037` **Kodak Ektar 100 Ultra-Fine Saturated Negative** — D01 · `photoreal_cinema` · *Print, Reversal & Still Emulsions*
+- `FX-01-007` **Kodak EXR 5245 50D** — D01 · `photoreal_cinema` · *Motion Picture Color Negative Stocks*
+- `FX-01-006` **Kodak EXR 5293 200T** — D01 · `photoreal_cinema` · *Motion Picture Color Negative Stocks*
+- `FX-01-036` **Kodak Portra 160 Low-Contrast Skin Negative** — D01 · `photoreal_cinema` · *Print, Reversal & Still Emulsions*
+- `FX-01-035` **Kodak Portra 400 Portrait Color Negative** — D01 · `photoreal_cinema` · *Print, Reversal & Still Emulsions*
+- `FX-01-034` **Kodak Tri-X 400 Classic Panchromatic Still** — D01 · `photoreal_cinema` · *Print, Reversal & Still Emulsions*
+- `FX-01-025` **Kodak Vision 2383 Color Print Stock** — D01 · `photoreal_cinema` · *Print, Reversal & Still Emulsions*
+- `FX-01-026` **Kodak Vision Premier 2393 High-Contrast Print** — D01 · `photoreal_cinema` · *Print, Reversal & Still Emulsions*
+- `FX-01-005` **Kodak Vision2 500T 5218** — D01 · `photoreal_cinema` · *Motion Picture Color Negative Stocks*
+- `FX-01-004` **Kodak Vision3 200T 5213** — D01 · `photoreal_cinema` · *Motion Picture Color Negative Stocks*
+- `FX-01-002` **Kodak Vision3 250D 5207** — D01 · `photoreal_cinema` · *Motion Picture Color Negative Stocks*
+- `FX-01-001` **Kodak Vision3 500T 5219** — D01 · `photoreal_cinema` · *Motion Picture Color Negative Stocks*
+- `FX-01-003` **Kodak Vision3 50D 5203** — D01 · `photoreal_cinema` · *Motion Picture Color Negative Stocks*
+- `FX-09-088` **Komorebi Dappled Cel-Foliage Light-Shaft Filter** — D09 · `stylized_highcraft` · *Anime Compositing, Optical Glow & Stylized FX*
+- `FX-02-032` **Kowa Prominar Vintage Compact Anamorphic** — D02 · `photoreal_cinema` · *Anamorphic Optical Physics & Glass*
+- `FX-09-009` **Kyoto-Animation Soft-Focus Hair-Bloom & Atmospheric Light** — D09 · `stylized_highcraft` · *High-Craft Painterly-3D Cinema Pipelines*
+
+## L (41)
+
+- `FX-07-033` **Laminar Incense & Cigarette Smoke Ribbon** — D07 · `photoreal_cinema` · *Smoke, Soot, Explosions & Shockwaves*
+- `FX-05-060` **Langmuir Wind-Streak Foam Filament Lines** — D05 · `photoreal_cinema` · *Fluid Motion, Waves, Foam & Surges*
+- `FX-02-016` **Laowa Periprobe Waterproof Macro Periscope** — D02 · `hyperreal_hybrid` · *Cinema Spherical & Vintage Glass*
+- `FX-11-091` **Laplacian-Variance Motion-Blur Rejection Filter** — D11 · `photoreal_cinema` · *Quality Metrology, Perceptual Gates & Dataset Hygiene*
+- `FX-08-087` **Large-Format 8x10 Scheimpflug Tilt-Shift Architecture** — D08 · `photoreal_cinema` · *Editorial, Documentary & Photographic Movements*
+- `FX-12-018` **LaserDisc Analog Composite FM Shimmer** — D12 · `archival_opt_in` · *Magnetic Tape & Consumer Analog Video Formats*
+- `FX-01-089` **Latent Image Regression and Thermal Fogging** — D01 · `photoreal_cinema` · *Sensitometry & Film Artifact Physics*
+- `FX-11-042` **Latent-Space Temporal-Attention Conv3D Smoothing** — D11 · `hyperreal_hybrid` · *Temporal Consistency, UV Anchoring & Anti-Shimmer*
+- `FX-02-055` **Lateral Chromatic Aberration (TCA) Radial Fringing** — D02 · `photoreal_cinema` · *Optical Aberrations, Coatings & Bokeh Mechanics*
+- `FX-10-007` **Lateral Tracking Truck Parallax Slide** — D10 · `photoreal_cinema` · *Signature Camera Movement & Rig Choreography*
+- `FX-11-028` **Layer-Between-Layer LBL Decomposed Pass Stylization** — D11 · `hyperreal_hybrid` · *Temporal Consistency, UV Anchoring & Anti-Shimmer*
+- `FX-06-017` **Lead-Roofing Chalky Carbonate Patina** — D06 · `photoreal_cinema` · *Metallic Corrosion, Oxidation & Heat Patina*
+- `FX-05-017` **Leaf-Tip Drip-Point Coalescence** — D05 · `photoreal_cinema` · *Rain Micro-Dynamics, Impacts & Surface Runoff*
+- `FX-07-012` **Lean Oxidizing Blowtorch Feather Cone** — D07 · `photoreal_cinema` · *Combustion Physics, Flame & Blackbody Radiation*
+- `FX-11-083` **Leave-One-Video-Out Temporal Split Hygiene** — D11 · `hyperreal_hybrid` · *Quality Metrology, Perceptual Gates & Dataset Hygiene*
+- `FX-02-019` **Leica Noctilux f/0.95 Ultra-Fast Spherical Glass** — D02 · `photoreal_cinema` · *Cinema Spherical & Vintage Glass*
+- `FX-02-007` **Leica Summilux-C Neutral Micro-Contrast Primes** — D02 · `photoreal_cinema` · *Cinema Spherical & Vintage Glass*
+- `FX-02-008` **Leica Thalia Large-Format 65mm Coverage** — D02 · `photoreal_cinema` · *Cinema Spherical & Vintage Glass*
+- `FX-04-030` **Lenticular Orographic Standing-Wave Clouds** — D04 · `photoreal_cinema` · *Meteorological Cloud Formations & Storm Morphology*
+- `FX-07-092` **Lichtenberg Dielectric Treeing Breakdown Arc** — D07 · `photoreal_cinema` · *Electrical, Plasma, Laser & Energy FX*
+- `FX-03-077` **Lift-Gamma-Gain Primaries Three-Way Balance** — D03 · `photoreal_cinema` · *Digital Intermediate (DI) Grading Looks & Harmonies*
+- `FX-03-071` **Lifted-Blacks Pastel Indie Film Look Grade** — D03 · `photoreal_cinema` · *Digital Intermediate (DI) Grading Looks & Harmonies*
+- `FX-09-020` **Ligne-Claire Flat-Fill Architectural Graphic Animation** — D09 · `stylized_highcraft` · *High-Craft Painterly-3D Cinema Pipelines*
+- `FX-02-082` **Linear and Circular Polarizer Specular Extinction** — D02 · `photoreal_cinema` · *In-Camera Optical & Matte-Box Filtration*
+- `FX-08-036` **Linocut High-Contrast Gouge Texture** — D08 · `stylized_highcraft` · *Fine-Art Physical Media & Printmaking Aesthetics*
+- `FX-01-063` **Lith Infectious Hydroquinone Development** — D01 · `photoreal_cinema` · *Photochemical Processing & Lab Craft*
+- `FX-08-043` **Lithograph Limestone Greasy Crayon Grain** — D08 · `stylized_highcraft` · *Fine-Art Physical Media & Printmaking Aesthetics*
+- `FX-10-055` **Live-Delta Tabular Telemetry Counter Hook** — D10 · `hyperreal_hybrid` · *Frame-0 0–5s Cinema Visual Hooks & Retention Pacing*
+- `FX-10-014` **Locked-Off Tripod Deadpan Framing** — D10 · `photoreal_cinema` · *Signature Camera Movement & Rig Choreography*
+- `FX-02-035` **Lomo Round-Front and Square-Front Anamorphic** — D02 · `photoreal_cinema` · *Anamorphic Optical Physics & Glass*
+- `FX-02-022` **Lomo Standard Speed Soviet Warm-Amber Cine Primes** — D02 · `photoreal_cinema` · *Cinema Spherical & Vintage Glass*
+- `FX-02-054` **Longitudinal Chromatic Aberration (LoCA) Bokeh Fringing** — D02 · `photoreal_cinema` · *Optical Aberrations, Coatings & Bokeh Mechanics*
+- `FX-11-010` **LoRA Low-Rank Style-Weight Adaptation** — D11 · `stylized_highcraft` · *Style Embeddings, Adapters & Conditioned Look-Dev*
+- `FX-02-086` **Low-Contrast and Ultra-Contrast Ambient Flare Filter** — D02 · `photoreal_cinema` · *In-Camera Optical & Matte-Box Filtration*
+- `FX-09-085` **Low-Frequency Composite Paper-Grain Texture** — D09 · `stylized_highcraft` · *Anime Compositing, Optical Glow & Stylized FX*
+- `FX-03-001` **Low-Key Film Noir High-Ratio Contrast Lighting** — D03 · `photoreal_cinema` · *Master Cinematography Lighting Setups & Ratios*
+- `FX-06-033` **Lower-Rocker Winter Road-Salt Crust** — D06 · `photoreal_cinema` · *Paint, Coating & Composite Degradation*
+- `FX-11-033` **Luminance-Histogram Temporal Deflicker Pass** — D11 · `photoreal_cinema` · *Temporal Consistency, UV Anchoring & Anti-Shimmer*
+- `FX-03-093` **Luminance-Preserving Chroma Roll-Off in Speculars** — D03 · `photoreal_cinema` · *Digital Intermediate (DI) Grading Looks & Harmonies*
+- `FX-04-016` **Lunar Moonbow Night Rainbow** — D04 · `photoreal_cinema` · *Atmospheric Optical Phenomena & Ice-Crystal Halos*
+- `FX-12-057` **LWIR FLIR White-Hot Thermal Polarity** — D12 · `archival_opt_in` · *Thermal FLIR, Night-Vision, Radar & Scientific Imaging*
+
+## M (57)
+
+- `FX-03-057` **Macbeth Neutral-Axis White-Balance Chromaticity Lock** — D03 · `photoreal_cinema` · *Color Science, Gamuts & Print Emulation*
+- `FX-10-020` **Macro-Probe Tunneling Parallax Slide** — D10 · `hyperreal_hybrid` · *Signature Camera Movement & Rig Choreography*
+- `FX-12-013` **Macrovision Copy-Protection AGC Brightness Pump** — D12 · `archival_opt_in` · *Magnetic Tape & Consumer Analog Video Formats*
+- `FX-07-017` **Magnesium Flare Blinding White-Core Combustion** — D07 · `photoreal_cinema` · *Combustion Physics, Flame & Blackbody Radiation*
+- `FX-08-073` **Magnum Natural-Light Documentary Reportage** — D08 · `photoreal_cinema` · *Editorial, Documentary & Photographic Movements*
+- `FX-08-015` **Magritte Deadpan Surrealist Daylight** — D08 · `stylized_highcraft` · *Old Masters & Classical Fine-Art Movements*
+- `FX-09-008` **Makoto-Shinkai Hyper-Detailed Cloud & Lens-Flare Realism** — D09 · `hyperreal_hybrid` · *High-Craft Painterly-3D Cinema Pipelines*
+- `FX-04-031` **Mammatus Storm-Underside Pouches** — D04 · `photoreal_cinema` · *Meteorological Cloud Formations & Storm Morphology*
+- `FX-09-058` **Manga Speedlines & Radial Focus-Line Framing** — D09 · `stylized_highcraft` · *Expressive Linework, Graphic Ink & Comic Shading*
+- `FX-09-013` **MAPPA Gritty Desaturated Rotoscope Motion Realism** — D09 · `hyperreal_hybrid` · *High-Craft Painterly-3D Cinema Pipelines*
+- `FX-07-083` **Marine Bioluminescent Dinoflagellate Wave Glow** — D07 · `photoreal_cinema` · *Electrical, Plasma, Laser & Energy FX*
+- `FX-06-038` **Marine Hull Waterline Algae and Scum Band** — D06 · `photoreal_cinema` · *Paint, Coating & Composite Degradation*
+- `FX-04-081` **Marine Waterspout Spray-Vortex Ring** — D04 · `photoreal_cinema` · *Severe Weather, Wind & Atmospheric Electricity*
+- `FX-05-032` **Marine-Snow Suspended Organic Detritus** — D05 · `photoreal_cinema` · *Optical Caustics, Refraction & Underwater Optics*
+- `FX-06-048` **Masonry Efflorescence White Salt-Mineral Bloom** — D06 · `photoreal_cinema` · *Masonry, Concrete, Stone & Wood Aging*
+- `FX-06-032` **Matte-Charcoal Wheel Brake-Dust Coating** — D06 · `photoreal_cinema` · *Paint, Coating & Composite Degradation*
+- `FX-02-058` **Mechanical Cat's-Eye Swirl Vignetting** — D02 · `photoreal_cinema` · *Optical Aberrations, Coatings & Bokeh Mechanics*
+- `FX-08-060` **Mediterranean Limewash & Terracotta Vernacular** — D08 · `photoreal_cinema` · *Architectural & Industrial Design Movements*
+- `FX-05-083` **Melt-Freeze Corn-Snow Specular Granules** — D05 · `photoreal_cinema` · *Ice, Frost, Snow & Cryospheric FX*
+- `FX-08-059` **Metabolist Modular Concrete Capsule Towers** — D08 · `photoreal_cinema` · *Architectural & Industrial Design Movements*
+- `FX-05-020` **Metal-Roof Raindrop Micro-Mist Atomization** — D05 · `photoreal_cinema` · *Rain Micro-Dynamics, Impacts & Surface Runoff*
+- `FX-07-020` **Metal-Salt Chemiluminescent Spectral Flame** — D07 · `hyperreal_hybrid` · *Combustion Physics, Flame & Blackbody Radiation*
+- `FX-07-057` **Metallic Ricochet Spark-Streak Deflection** — D07 · `photoreal_cinema` · *Sparks, Embers, Debris & Ballistics*
+- `FX-08-035` **Mezzotint Velvety Rocker-Ground Darkness** — D08 · `stylized_highcraft` · *Fine-Art Physical Media & Printmaking Aesthetics*
+- `FX-09-023` **Mezzotint-Noir Graphic-Novel Illuminated 3D Hybrid** — D09 · `stylized_highcraft` · *High-Craft Painterly-3D Cinema Pipelines*
+- `FX-10-065` **Micro-Pattern Interrupt Every 4-6 Seconds** — D10 · `hyperreal_hybrid` · *Frame-0 0–5s Cinema Visual Hooks & Retention Pacing*
+- `FX-04-078` **Microburst Rain-Foot Outflow Curl** — D04 · `photoreal_cinema` · *Severe Weather, Wind & Atmospheric Electricity*
+- `FX-08-052` **Mid-Century Modern Post-and-Beam Warmth** — D08 · `photoreal_cinema` · *Architectural & Industrial Design Movements*
+- `FX-03-085` **Midtone Micro-Contrast Clarity Frequency Sculpting** — D03 · `hyperreal_hybrid` · *Digital Intermediate (DI) Grading Looks & Harmonies*
+- `FX-12-007` **MiniDV 4:1:1 Block-DCT Digital Tape** — D12 · `archival_opt_in` · *Magnetic Tape & Consumer Analog Video Formats*
+- `FX-02-078` **Mitchell Diffusion and Black Silk Rear-Net Stocking** — D02 · `photoreal_cinema` · *In-Camera Optical & Matte-Box Filtration*
+- `FX-03-013` **Mixed Sodium-Vapor and Mercury-Vapor Street Lighting** — D03 · `photoreal_cinema` · *Master Cinematography Lighting Setups & Ratios*
+- `FX-09-059` **Moiré-Free Screen-Space Screentone Pattern** — D09 · `stylized_highcraft` · *Expressive Linework, Graphic Ink & Comic Shading*
+- `FX-07-014` **Molten-Metal Slag Pour & Radiative Glow** — D07 · `photoreal_cinema` · *Combustion Physics, Flame & Blackbody Radiation*
+- `FX-08-009` **Monet En-Plein-Air Chromatic Shadow Split** — D08 · `stylized_highcraft` · *Old Masters & Classical Fine-Art Movements*
+- `FX-03-069` **Monochrome Channel-Mixer Silver-Gelatin DI Grade** — D03 · `photoreal_cinema` · *Digital Intermediate (DI) Grading Looks & Harmonies*
+- `FX-12-077` **Monochrome Green-Screen CAD Line-Plot Display** — D12 · `archival_opt_in` · *Historical Print, Vector Displays & Opt-In Lo-Fi Systems*
+- `FX-03-089` **Monochrome Infrared Foliage-Glow Channel Inversion** — D03 · `hyperreal_hybrid` · *Digital Intermediate (DI) Grading Looks & Harmonies*
+- `FX-04-083` **Monsoon Torrential Rain-Curtain Wall** — D04 · `photoreal_cinema` · *Severe Weather, Wind & Atmospheric Electricity*
+- `FX-04-039` **Morning Glory Solitary Roll Cloud** — D04 · `photoreal_cinema` · *Meteorological Cloud Formations & Storm Morphology*
+- `FX-10-024` **Motion-Control Milo Repeat-Pass Rig** — D10 · `hyperreal_hybrid` · *Signature Camera Movement & Rig Choreography*
+- `FX-11-034` **Motion-Correlated Latent Noise Schedule** — D11 · `hyperreal_hybrid` · *Temporal Consistency, UV Anchoring & Anti-Shimmer*
+- `FX-10-048` **Motion-Matched Zoom-Through Portal Cut** — D10 · `hyperreal_hybrid` · *Editorial Cuts & Seamless Optical Transitions*
+- `FX-11-037` **Motion-Vector Reprojected History Clamping** — D11 · `hyperreal_hybrid` · *Temporal Consistency, UV Anchoring & Anti-Shimmer*
+- `FX-03-003` **Motivated Practical-Source Diegetic Lighting** — D03 · `photoreal_cinema` · *Master Cinematography Lighting Setups & Ratios*
+- `FX-03-033` **Moving-Head Automobile Headlight Sweep Practical** — D03 · `photoreal_cinema` · *Master Cinematography Lighting Setups & Ratios*
+- `FX-11-073` **MS-SSIM Multi-Scale Perceptual Structural Score** — D11 · `photoreal_cinema` · *Quality Metrology, Perceptual Gates & Dataset Hygiene*
+- `FX-06-045` **Mud-Splatter Dried Wheel-Arch Crusting** — D06 · `photoreal_cinema` · *Paint, Coating & Composite Degradation*
+- `FX-11-016` **Multi-Adapter Dual-Conditioned Weight Blending** — D11 · `hyperreal_hybrid` · *Style Embeddings, Adapters & Conditioned Look-Dev*
+- `FX-12-012` **Multi-Dub Analog Generation-Loss Decay** — D12 · `archival_opt_in` · *Magnetic Tape & Consumer Analog Video Formats*
+- `FX-02-066` **Multi-Element Ghosting Aperture Reflections** — D02 · `photoreal_cinema` · *Optical Aberrations, Coatings & Bokeh Mechanics*
+- `FX-06-028` **Multi-Layer Chipped Paint Primer Reveal** — D06 · `photoreal_cinema` · *Paint, Coating & Composite Degradation*
+- `FX-10-018` **Multi-Plane Deep-Focus Staging** — D10 · `photoreal_cinema` · *Signature Camera Movement & Rig Choreography*
+- `FX-11-094` **Multi-View Epipolar Reprojection Consistency Gate** — D11 · `photoreal_cinema` · *Quality Metrology, Perceptual Gates & Dataset Hygiene*
+- `FX-09-016` **Multiplane 1988 Hand-Painted Cel Shadow Depth** — D09 · `stylized_highcraft` · *High-Craft Painterly-3D Cinema Pipelines*
+- `FX-09-075` **Multiplane Parallax Background Depth Separation** — D09 · `stylized_highcraft` · *Anime Compositing, Optical Glow & Stylized FX*
+- `FX-09-061` **Multiple-Limb Motion-Arc Smear Frames** — D09 · `stylized_highcraft` · *Expressive Linework, Graphic Ink & Comic Shading*
+
+## N (30)
+
+- `FX-08-077` **Natural-History Telephoto Wildlife Compression** — D08 · `photoreal_cinema` · *Editorial, Documentary & Photographic Movements*
+- `FX-07-043` **Naval Funnel Soot-and-Heat Haze Wake** — D07 · `photoreal_cinema` · *Smoke, Soot, Explosions & Shockwaves*
+- `FX-12-073` **Near-Infrared 850nm Wood-Effect Foliage Plate** — D12 · `archival_opt_in` · *Thermal FLIR, Night-Vision, Radar & Scientific Imaging*
+- `FX-05-085` **Needle-Ice Soil Frost-Heave Uplift** — D05 · `photoreal_cinema` · *Ice, Frost, Snow & Cryospheric FX*
+- `FX-03-011` **Negative Fill Solid-Flag Shadow Sculpting** — D03 · `photoreal_cinema` · *Master Cinematography Lighting Setups & Ratios*
+- `FX-12-087` **Negative-Polarity Illuminated Microfiche Reader** — D12 · `archival_opt_in` · *Historical Print, Vector Displays & Opt-In Lo-Fi Systems*
+- `FX-11-017` **Negative-Prompt Antipattern Suppression Vector** — D11 · `photoreal_cinema` · *Style Embeddings, Adapters & Conditioned Look-Dev*
+- `FX-10-077` **Negative-Space Isolation Headroom Tension** — D10 · `photoreal_cinema` · *Composition, Framing & Broadcast Visual Grammar*
+- `FX-09-071` **Negative-Space White-Rim Silhouette Cutout** — D09 · `stylized_highcraft` · *Expressive Linework, Graphic Ink & Comic Shading*
+- `FX-08-056` **Neo-Classical Travertine & Colonnade Symmetry** — D08 · `photoreal_cinema` · *Architectural & Industrial Design Movements*
+- `FX-07-079` **Neon & Argon Gas-Discharge Tube Plasma** — D07 · `photoreal_cinema` · *Electrical, Plasma, Laser & Energy FX*
+- `FX-11-054` **Neural 3D-LUT Color-Grading Prediction Network** — D11 · `photoreal_cinema` · *Neural Relighting, Material & Inverse Look-Dev*
+- `FX-11-059` **Neural Alpha-Trimap Hair-Matte Refinement** — D11 · `photoreal_cinema` · *Neural Relighting, Material & Inverse Look-Dev*
+- `FX-11-067` **Neural Chromatic-Aberration & Defringe Restoration** — D11 · `photoreal_cinema` · *Neural Relighting, Material & Inverse Look-Dev*
+- `FX-11-053` **Neural HDRI Environment-Map Prediction** — D11 · `photoreal_cinema` · *Neural Relighting, Material & Inverse Look-Dev*
+- `FX-11-048` **Neural Intrinsic Albedo-Shading Decomposition** — D11 · `photoreal_cinema` · *Neural Relighting, Material & Inverse Look-Dev*
+- `FX-11-061` **Neural Lens-Distortion & Vignette Calibration** — D11 · `photoreal_cinema` · *Neural Relighting, Material & Inverse Look-Dev*
+- `FX-11-060` **Neural Motion-Blur Synthesis & Deblurring** — D11 · `photoreal_cinema` · *Neural Relighting, Material & Inverse Look-Dev*
+- `FX-11-065` **Neural Shadow-Removal & Recast Grounding** — D11 · `photoreal_cinema` · *Neural Relighting, Material & Inverse Look-Dev*
+- `FX-11-069` **Neural Subsurface-Scattering Portrait Relighting** — D11 · `photoreal_cinema` · *Neural Relighting, Material & Inverse Look-Dev*
+- `FX-08-076` **New-Topographics Deadpan Suburban Irony** — D08 · `photoreal_cinema` · *Editorial, Documentary & Photographic Movements*
+- `FX-12-086` **Newsprint CMYK Coarse Rosette Halftone** — D12 · `archival_opt_in` · *Historical Print, Vector Displays & Opt-In Lo-Fi Systems*
+- `FX-01-093` **Newton's Rings Glass-Carrier Interference Fringes** — D01 · `photoreal_cinema` · *Sensitometry & Film Artifact Physics*
+- `FX-04-027` **Night-Sky Oxygen Airglow Emission** — D04 · `photoreal_cinema` · *Atmospheric Optical Phenomena & Ice-Crystal Halos*
+- `FX-12-046` **Nitrate-Base Silver-Rich Early Hollywood Glow** — D12 · `archival_opt_in` · *Small-Gauge Archival Film & Home-Movie Gauges*
+- `FX-04-029` **Noctilucent Mesospheric Electric-Blue Clouds** — D04 · `photoreal_cinema` · *Atmospheric Optical Phenomena & Ice-Crystal Halos*
+- `FX-04-054` **Nocturnal Radiation Valley Fog** — D04 · `photoreal_cinema` · *Regional Fog, Haze, Dust & Aerosol Scattering*
+- `FX-09-047` **Normal-Map Paint-Stroke Height Relief Re-Lighting** — D09 · `hyperreal_hybrid` · *Painterly Filtering, Brushwork & Surface Stylization*
+- `FX-12-015` **NTSC Composite Dot-Crawl Cross-Color** — D12 · `archival_opt_in` · *Magnetic Tape & Consumer Analog Video Formats*
+- `FX-12-064` **NVG Autogating & Point-Light Blooming Halo** — D12 · `archival_opt_in` · *Thermal FLIR, Night-Vision, Radar & Scientific Imaging*
+
+## O (31)
+
+- `FX-03-012` **Obie and Specular Eyelight Catchlight Lamp** — D03 · `photoreal_cinema` · *Master Cinematography Lighting Setups & Ratios*
+- `FX-09-005` **Oil-Impasto Motion-Smear Animated Feature** — D09 · `stylized_highcraft` · *High-Craft Painterly-3D Cinema Pipelines*
+- `FX-06-027` **Oil-Paint Craquelure and Alligatoring Cracks** — D06 · `photoreal_cinema` · *Paint, Coating & Composite Degradation*
+- `FX-09-027` **Oil-Paint Voronoi Brushstroke Normal Orientation** — D09 · `hyperreal_hybrid` · *Painterly Filtering, Brushwork & Surface Stylization*
+- `FX-05-059` **Oil-Slick Thin-Film Iridescent Interference Sheen** — D05 · `photoreal_cinema` · *Fluid Motion, Waves, Foam & Surges*
+- `FX-06-077` **Oil-Soaked Workshop Cotton Darkening** — D06 · `photoreal_cinema` · *Textile, Leather, Glass & Organic Wear*
+- `FX-11-079` **OKLab Perceptual Chroma & Hue-Uniform Distance** — D11 · `photoreal_cinema` · *Quality Metrology, Perceptual Gates & Dataset Hygiene*
+- `FX-08-029` **Opaque Matte Gouache Poster Flatness** — D08 · `stylized_highcraft` · *Fine-Art Physical Media & Printmaking Aesthetics*
+- `FX-10-087` **Open-Matte Dual-Aspect Framing Discipline** — D10 · `photoreal_cinema` · *Composition, Framing & Broadcast Visual Grammar*
+- `FX-03-042` **OpenColorIO (OCIO) Config and Look Transform** — D03 · `hyperreal_hybrid` · *Color Science, Gamuts & Print Emulation*
+- `FX-01-070` **Optical Contact-Printer Printer-Lights Timing** — D01 · `photoreal_cinema` · *Photochemical Processing & Lab Craft*
+- `FX-02-091` **Optical Flat Clear Protective Matte-Box Filter** — D02 · `photoreal_cinema` · *In-Camera Optical & Matte-Box Filtration*
+- `FX-02-090` **Optical Prism and Split-Field Refraction Glass** — D02 · `hyperreal_hybrid` · *In-Camera Optical & Matte-Box Filtration*
+- `FX-10-035` **Optical-Flow Seamless Morph Cut** — D10 · `hyperreal_hybrid` · *Editorial Cuts & Seamless Optical Transitions*
+- `FX-09-043` **Optical-Flow Temporal Brushstroke Advection** — D09 · `stylized_highcraft` · *Painterly Filtering, Brushwork & Surface Stylization*
+- `FX-12-056` **Optical-Soundtrack Variable-Area Edge Bleed** — D12 · `archival_opt_in` · *Small-Gauge Archival Film & Home-Movie Gauges*
+- `FX-12-079` **Ordered Bayer-Matrix Indexed Color Dither** — D12 · `archival_opt_in` · *Historical Print, Vector Displays & Opt-In Lo-Fi Systems*
+- `FX-10-041` **Organic Optical Light-Leak Wipe** — D10 · `stylized_highcraft` · *Editorial Cuts & Seamless Optical Transitions*
+- `FX-04-055` **Orographic Upslope Mountain Mist** — D04 · `photoreal_cinema` · *Regional Fog, Haze, Dust & Aerosol Scattering*
+- `FX-01-048` **Orthochromatic Blue-Green-Sensitive Emulsion** — D01 · `photoreal_cinema` · *Print, Reversal & Still Emulsions*
+- `FX-12-045` **Orthochromatic Blue-Sensitive Dark-Lip Film** — D12 · `archival_opt_in` · *Small-Gauge Archival Film & Home-Movie Gauges*
+- `FX-01-018` **ORWO N74 Plus 400 Cine Stock** — D01 · `photoreal_cinema` · *Motion Picture Color Negative Stocks*
+- `FX-01-017` **ORWO UN54 Panchromatic Negative** — D01 · `photoreal_cinema` · *Motion Picture Color Negative Stocks*
+- `FX-12-076` **Oscilloscope XY Vector Phosphor Beam Trace** — D12 · `archival_opt_in` · *Historical Print, Vector Displays & Opt-In Lo-Fi Systems*
+- `FX-02-039` **Oval Anamorphic Bokeh Squeeze Ratio** — D02 · `photoreal_cinema` · *Anamorphic Optical Physics & Glass*
+- `FX-10-079` **Over-the-Shoulder OTS Spatial Geography** — D10 · `photoreal_cinema` · *Composition, Framing & Broadcast Visual Grammar*
+- `FX-02-057` **Overcorrected Soap-Bubble Hard-Edge Bokeh Ring** — D02 · `photoreal_cinema` · *Optical Aberrations, Coatings & Bokeh Mechanics*
+- `FX-10-040` **Overexposed Film-Burn Flash Frame** — D10 · `stylized_highcraft` · *Editorial Cuts & Seamless Optical Transitions*
+- `FX-03-021` **Overhead 20x20 Silk Diffused Daylight Canopy** — D03 · `photoreal_cinema` · *Master Cinematography Lighting Setups & Ratios*
+- `FX-10-021` **Overhead Rail Top-Shot Tracking** — D10 · `photoreal_cinema` · *Signature Camera Movement & Rig Choreography*
+- `FX-03-006` **Overhead Softbox Coop Top-Light Rig** — D03 · `photoreal_cinema` · *Master Cinematography Lighting Setups & Ratios*
+
+## P (66)
+
+- `FX-12-016` **PAL Phase-Alternating Hanover-Bar Banding** — D12 · `archival_opt_in` · *Magnetic Tape & Consumer Analog Video Formats*
+- `FX-09-032` **Palette-Knife Directional Specular Faceting** — D09 · `hyperreal_hybrid` · *Painterly Filtering, Brushwork & Surface Stylization*
+- `FX-03-053` **Panasonic V-Log and V-Gamut VariCam Encoding** — D03 · `photoreal_cinema` · *Color Science, Gamuts & Print Emulation*
+- `FX-02-025` **Panavision C-Series 2x Vintage Anamorphic** — D02 · `photoreal_cinema` · *Anamorphic Optical Physics & Glass*
+- `FX-02-026` **Panavision E-Series High-Speed 2x Anamorphic** — D02 · `photoreal_cinema` · *Anamorphic Optical Physics & Glass*
+- `FX-02-027` **Panavision G-Series Compact 2x Anamorphic** — D02 · `photoreal_cinema` · *Anamorphic Optical Physics & Glass*
+- `FX-02-010` **Panavision Primo 70 Large-Format Glass** — D02 · `photoreal_cinema` · *Cinema Spherical & Vintage Glass*
+- `FX-02-023` **Panavision Ultra Panatar Legacy Primes** — D02 · `photoreal_cinema` · *Cinema Spherical & Vintage Glass*
+- `FX-09-070` **Panel-Gutter Border-Breaking Action Bleed** — D09 · `stylized_highcraft` · *Expressive Linework, Graphic Ink & Comic Shading*
+- `FX-04-051` **Pannus Scud Ragged Storm-Base Fragments** — D04 · `photoreal_cinema` · *Meteorological Cloud Formations & Storm Morphology*
+- `FX-09-022` **Papercut Cutout-Layer Shadow-Box Diorama Animation** — D09 · `hyperreal_hybrid` · *High-Craft Painterly-3D Cinema Pipelines*
+- `FX-03-031` **Parabolic Focusable Reflector Hard-Core Specular Key** — D03 · `photoreal_cinema` · *Master Cinematography Lighting Setups & Ratios*
+- `FX-10-033` **Parallel-Editing Cross-Cut Escalation** — D10 · `photoreal_cinema` · *Editorial Cuts & Seamless Optical Transitions*
+- `FX-08-070` **Parametric Fluid-Shell Double-Curved Facade** — D08 · `photoreal_cinema` · *Architectural & Industrial Design Movements*
+- `FX-04-002` **Parhelia (Sun Dogs)** — D04 · `photoreal_cinema` · *Atmospheric Optical Phenomena & Ice-Crystal Halos*
+- `FX-04-007` **Parhelic Circle Horizontal Ice Ring** — D04 · `photoreal_cinema` · *Atmospheric Optical Phenomena & Ice-Crystal Halos*
+- `FX-08-041` **Pastel Chalk Velvety Pigment Dust** — D08 · `stylized_highcraft` · *Fine-Art Physical Media & Printmaking Aesthetics*
+- `FX-12-047` **Pathécolor Hand-Stenciled Archival Color** — D12 · `archival_opt_in` · *Small-Gauge Archival Film & Home-Movie Gauges*
+- `FX-05-046` **Pelagic Open-Ocean Deep-Cobalt Raman Scatter** — D05 · `photoreal_cinema` · *Optical Caustics, Refraction & Underwater Optics*
+- `FX-11-019` **Perceptual LPIPS VGG-Feature Similarity Loss** — D11 · `hyperreal_hybrid` · *Style Embeddings, Adapters & Conditioned Look-Dev*
+- `FX-04-041` **Persistent Contrail Cirrus Spreading** — D04 · `photoreal_cinema` · *Meteorological Cloud Formations & Storm Morphology*
+- `FX-11-046` **Persistent UV-Seam Boundary Bleed Padding** — D11 · `photoreal_cinema` · *Temporal Consistency, UV Anchoring & Anti-Shimmer*
+- `FX-02-012` **Petzval Swirly-Bokeh Portrait Doublet Optic** — D02 · `photoreal_cinema` · *Cinema Spherical & Vintage Glass*
+- `FX-07-084` **Phosphorescent Afterglow Persistence Decay** — D07 · `photoreal_cinema` · *Electrical, Plasma, Laser & Energy FX*
+- `FX-07-035` **Phosphorous Tracer-Round Ballistic Streak** — D07 · `photoreal_cinema` · *Smoke, Soot, Explosions & Shockwaves*
+- `FX-09-015` **Photochemical 1990s Cyber-Noir Cel Anime** — D09 · `stylized_highcraft` · *High-Craft Painterly-3D Cinema Pipelines*
+- `FX-04-058` **Photochemical Brown Urban Smog** — D04 · `photoreal_cinema` · *Regional Fog, Haze, Dust & Aerosol Scattering*
+- `FX-01-077` **Photochemical Emulsion Halation Back-Scatter** — D01 · `photoreal_cinema` · *Sensitometry & Film Artifact Physics*
+- `FX-08-093` **Photojournalistic Hard On-Camera Direct-Flash Grit** — D08 · `photoreal_cinema` · *Editorial, Documentary & Photographic Movements*
+- `FX-11-062` **Physically Constrained Residual Detail Bus** — D11 · `hyperreal_hybrid` · *Neural Relighting, Material & Inverse Look-Dev*
+- `FX-08-079` **Pictorialist Soft-Focus Atmospheric Print** — D08 · `stylized_highcraft` · *Editorial, Documentary & Photographic Movements*
+- `FX-04-046` **Pileus Cap Cloud Veil** — D04 · `photoreal_cinema` · *Meteorological Cloud Formations & Storm Morphology*
+- `FX-08-011` **Piranesi Carceri Monumental Shadow Perspective** — D08 · `stylized_highcraft` · *Old Masters & Classical Fine-Art Movements*
+- `FX-07-001` **Planck Blackbody Combustion Color Ramp** — D07 · `photoreal_cinema` · *Combustion Physics, Flame & Blackbody Radiation*
+- `FX-10-074` **Planimetric One-Point Axial Symmetry** — D10 · `stylized_highcraft` · *Composition, Framing & Broadcast Visual Grammar*
+- `FX-08-089` **Platinum-Palladium Extended-Midtone Matte Print** — D08 · `photoreal_cinema` · *Editorial, Documentary & Photographic Movements*
+- `FX-01-046` **Platinum-Palladium Matte Noble-Metal Contact Print** — D01 · `photoreal_cinema` · *Print, Reversal & Still Emulsions*
+- `FX-12-027` **Plumbicon Broadcast-Tube Specular Halo** — D12 · `archival_opt_in` · *CRT Phosphor, Broadcast Tubes & Interlacing*
+- `FX-05-049` **Plunging Barrel-Wave Hollow Tube Refraction** — D05 · `hyperreal_hybrid` · *Fluid Motion, Waves, Foam & Surges*
+- `FX-08-046` **Pointillist Divisionist Optical Color Mixing** — D08 · `stylized_highcraft` · *Fine-Art Physical Media & Printmaking Aesthetics*
+- `FX-01-040` **Polaroid SX-70 Integral Instant Opacifier Film** — D01 · `photoreal_cinema` · *Print, Reversal & Still Emulsions*
+- `FX-06-089` **Polycarbonate Headlight UV Yellowing and Micro-Crazing** — D06 · `photoreal_cinema` · *Textile, Leather, Glass & Organic Wear*
+- `FX-05-015` **Porous Concrete Splash-Zone Capillary Gradient** — D05 · `photoreal_cinema` · *Rain Micro-Dynamics, Impacts & Surface Runoff*
+- `FX-11-040` **Pose-Conditioned Temporal Smoothness Prior** — D11 · `hyperreal_hybrid` · *Temporal Consistency, UV Anchoring & Anti-Shimmer*
+- `FX-04-088` **Positive Bolt-from-the-Blue Anvil Lightning** — D04 · `photoreal_cinema` · *Severe Weather, Wind & Atmospheric Electricity*
+- `FX-04-063` **Post-Rain Petrichor Clearing Clarity** — D04 · `photoreal_cinema` · *Regional Fog, Haze, Dust & Aerosol Scattering*
+- `FX-05-024` **Post-Shower Evaporative Sun-Steam Asphalt Haze** — D05 · `photoreal_cinema` · *Rain Micro-Dynamics, Impacts & Surface Runoff*
+- `FX-05-084` **Powder-Snow Avalanche Suspension Cloud** — D05 · `hyperreal_hybrid` · *Ice, Frost, Snow & Cryospheric FX*
+- `FX-03-014` **Practical Fluorescent Green-Spike Spectral Lighting** — D03 · `photoreal_cinema` · *Master Cinematography Lighting Setups & Ratios*
+- `FX-03-024` **Practical Neon-Tube Colored Edge Key** — D03 · `hyperreal_hybrid` · *Master Cinematography Lighting Setups & Ratios*
+- `FX-08-066` **Prairie-School Cantilevered Horizontal Masonry** — D08 · `photoreal_cinema` · *Architectural & Industrial Design Movements*
+- `FX-01-053` **Pre-Flashing Controlled Shadow-Lift Fogging** — D01 · `photoreal_cinema` · *Photochemical Processing & Lab Craft*
+- `FX-10-030` **Pre-Lap Audio J-Cut Anticipation** — D10 · `photoreal_cinema` · *Editorial Cuts & Seamless Optical Transitions*
+- `FX-07-002` **Premixed Blue Bunsen Hydrocarbon Flame** — D07 · `photoreal_cinema` · *Combustion Physics, Flame & Blackbody Radiation*
+- `FX-04-012` **Primary Rainbow and Alexander's Dark Band** — D04 · `photoreal_cinema` · *Atmospheric Optical Phenomena & Ice-Crystal Halos*
+- `FX-01-090` **Print-Through Optical Soundtrack Bleed** — D01 · `photoreal_cinema` · *Sensitometry & Film Artifact Physics*
+- `FX-10-063` **Progressive Tension-Escalation Rhythm Curve** — D10 · `photoreal_cinema` · *Frame-0 0–5s Cinema Visual Hooks & Retention Pacing*
+- `FX-11-074` **PSNR Peak Signal-to-Noise Ratio Metric** — D11 · `photoreal_cinema` · *Quality Metrology, Perceptual Gates & Dataset Hygiene*
+- `FX-05-018` **Puddle Depth-Gradient Wet-Edge Drying Halo** — D05 · `photoreal_cinema` · *Rain Micro-Dynamics, Impacts & Surface Runoff*
+- `FX-01-051` **Pull Processing Reduced-Contrast Development** — D01 · `photoreal_cinema` · *Photochemical Processing & Lab Craft*
+- `FX-07-093` **Pulsed Femtosecond Laser-Induced Air Filament** — D07 · `hyperreal_hybrid` · *Electrical, Plasma, Laser & Energy FX*
+- `FX-02-070` **Purple Fringing Sensor-Microlens UV Bleed** — D02 · `photoreal_cinema` · *Optical Aberrations, Coatings & Bokeh Mechanics*
+- `FX-12-083` **Purple Spirit-Duplicator Mimeograph Print** — D12 · `archival_opt_in` · *Historical Print, Vector Displays & Opt-In Lo-Fi Systems*
+- `FX-01-050` **Push Processing Extended Development** — D01 · `photoreal_cinema` · *Photochemical Processing & Lab Craft*
+- `FX-07-027` **Pyroclastic Density-Current Ash Surge** — D07 · `photoreal_cinema` · *Smoke, Soot, Explosions & Shockwaves*
+- `FX-04-038` **Pyrocumulonimbus Wildfire Convection Plume** — D04 · `photoreal_cinema` · *Meteorological Cloud Formations & Storm Morphology*
+
+## R (49)
+
+- `FX-06-086` **Racing-Tire Heat Graining and Rubber Marbles** — D06 · `photoreal_cinema` · *Textile, Leather, Glass & Organic Wear*
+- `FX-07-031` **Radial Ground-Dust Shock-Skirt Kickup** — D07 · `photoreal_cinema` · *Smoke, Soot, Explosions & Shockwaves*
+- `FX-06-057` **Radial Wood-Grain Checking and End-Splits** — D06 · `photoreal_cinema` · *Masonry, Concrete, Stone & Wood Aging*
+- `FX-11-025` **RAFT Optical-Flow Temporal Warping** — D11 · `hyperreal_hybrid` · *Temporal Consistency, UV Anchoring & Anti-Shimmer*
+- `FX-07-082` **Railgun Hypervelocity Plasma Armature Plume** — D07 · `photoreal_cinema` · *Electrical, Plasma, Laser & Energy FX*
+- `FX-05-012` **Rain-Slick Asphalt Elongated Specular Streaks** — D05 · `photoreal_cinema` · *Rain Micro-Dynamics, Impacts & Surface Runoff*
+- `FX-08-061` **Rain-Soaked Vertical Cyberpunk Megastructure** — D08 · `hyperreal_hybrid` · *Architectural & Industrial Design Movements*
+- `FX-05-022` **Rain-Striated Vertical Glass Sheet Refraction** — D05 · `photoreal_cinema` · *Rain Micro-Dynamics, Impacts & Surface Runoff*
+- `FX-05-001` **Raindrop Terminal-Velocity Motion Streak** — D05 · `photoreal_cinema` · *Rain Micro-Dynamics, Impacts & Surface Runoff*
+- `FX-06-058` **Raised-Grain Peeling Barn-Paint Flaking** — D06 · `photoreal_cinema` · *Masonry, Concrete, Stone & Wood Aging*
+- `FX-10-071` **Rapid Montage Visual Thesis Sizzle** — D10 · `hyperreal_hybrid` · *Frame-0 0–5s Cinema Visual Hooks & Retention Pacing*
+- `FX-05-057` **Rapids Hydraulic Jump and Standing Wave** — D05 · `photoreal_cinema` · *Fluid Motion, Waves, Foam & Surges*
+- `FX-06-074` **Raw-Denim Whiskering and Honeycomb Knee Fades** — D06 · `photoreal_cinema` · *Textile, Leather, Glass & Organic Wear*
+- `FX-06-023` **Raw-Steel Flash-Rust Post-Wash Orange Bloom** — D06 · `photoreal_cinema` · *Metallic Corrosion, Oxidation & Heat Patina*
+- `FX-02-038` **Rear Anamorphic Optical Adapter Squeeze** — D02 · `photoreal_cinema` · *Anamorphic Optical Physics & Glass*
+- `FX-03-047` **Rec.2020 to DCI-P3 and Rec.709 Gamut Compression** — D03 · `photoreal_cinema` · *Color Science, Gamuts & Print Emulation*
+- `FX-06-053` **Recessed Mortar-Joint Sand Erosion** — D06 · `photoreal_cinema` · *Masonry, Concrete, Stone & Wood Aging*
+- `FX-01-061` **Reciprocity Failure Schwarzschild Law Shift** — D01 · `photoreal_cinema` · *Photochemical Processing & Lab Craft*
+- `FX-03-038` **RED IPP2 Log3G10 Wide-Gamut Color Pipeline** — D03 · `photoreal_cinema` · *Color Science, Gamuts & Print Emulation*
+- `FX-04-076` **Red Sprites and Blue Jets Upper-Atmosphere Discharges** — D04 · `hyperreal_hybrid` · *Severe Weather, Wind & Atmospheric Electricity*
+- `FX-12-050` **Reel-Change Cigarette-Burn Cue Mark** — D12 · `archival_opt_in` · *Small-Gauge Archival Film & Home-Movie Gauges*
+- `FX-11-015` **Reference-Only Attention Key-Value Injection** — D11 · `hyperreal_hybrid` · *Style Embeddings, Adapters & Conditioned Look-Dev*
+- `FX-11-087` **Reference-Photo Quantitative Setpoint Alignment** — D11 · `photoreal_cinema` · *Quality Metrology, Perceptual Gates & Dataset Hygiene*
+- `FX-05-028` **Reflective Cup and Boat-Hull Cardioid Caustics** — D05 · `photoreal_cinema` · *Optical Caustics, Refraction & Underwater Optics*
+- `FX-07-030` **Refractive Blast-Wave Air-Density Shock Ring** — D07 · `photoreal_cinema` · *Smoke, Soot, Explosions & Shockwaves*
+- `FX-05-026` **Refractive Wave-Focused Pool-Floor Caustics** — D05 · `photoreal_cinema` · *Optical Caustics, Refraction & Underwater Optics*
+- `FX-12-040` **Regular Double-8 Split-Frame Amateur Gauge** — D12 · `archival_opt_in` · *Small-Gauge Archival Film & Home-Movie Gauges*
+- `FX-11-051` **Relightable 3D Gaussian Splatting Shading** — D11 · `hyperreal_hybrid` · *Neural Relighting, Material & Inverse Look-Dev*
+- `FX-11-050` **Relightable Neural Radiance Field Capture** — D11 · `photoreal_cinema` · *Neural Relighting, Material & Inverse Look-Dev*
+- `FX-08-002` **Rembrandt Golden-Triangle Oil Glazing** — D08 · `stylized_highcraft` · *Old Masters & Classical Fine-Art Movements*
+- `FX-03-025` **Rembrandt Triangle Cheek-Shadow Portrait Key** — D03 · `photoreal_cinema` · *Master Cinematography Lighting Setups & Ratios*
+- `FX-01-054` **Remjet Anti-Halation Carbon Backing** — D01 · `photoreal_cinema` · *Photochemical Processing & Lab Craft*
+- `FX-01-092` **Reticulation Thermal Gelatin Cracking Pattern** — D01 · `photoreal_cinema` · *Sensitometry & Film Artifact Physics*
+- `FX-09-094` **Retro Photochemical Cel-Shadow Drop-Offset Matte** — D09 · `stylized_highcraft` · *Anime Compositing, Optical Glow & Stylized FX*
+- `FX-05-067` **Rip-Current Offshore Sediment Plume Channel** — D05 · `photoreal_cinema` · *Fluid Motion, Waves, Foam & Surges*
+- `FX-08-037` **Risograph Soy-Ink Spot-Color Misregistration** — D08 · `stylized_highcraft` · *Fine-Art Physical Media & Printmaking Aesthetics*
+- `FX-12-092` **Risograph Two-Drum Soy-Ink Misregistration Print** — D12 · `archival_opt_in` · *Historical Print, Vector Displays & Opt-In Lo-Fi Systems*
+- `FX-06-030` **Rivet-Line Hydraulic Oil Streaking and Exhaust Soot** — D06 · `photoreal_cinema` · *Paint, Coating & Composite Degradation*
+- `FX-08-063` **Riveted Cast-Iron Industrial Dieselpunk** — D08 · `hyperreal_hybrid` · *Architectural & Industrial Design Movements*
+- `FX-06-024` **Riveted-Plate Crevice Rust-Bleed Runoff Streaks** — D06 · `photoreal_cinema` · *Metallic Corrosion, Oxidation & Heat Patina*
+- `FX-01-087` **RMS Granularity and Wiener Noise Power Spectrum** — D01 · `photoreal_cinema` · *Sensitometry & Film Artifact Physics*
+- `FX-07-046` **Rocket Launch-Pad Acoustic Water-Deluge Steam** — D07 · `photoreal_cinema` · *Smoke, Soot, Explosions & Shockwaves*
+- `FX-07-008` **Rolling Liquid-Fuel Ground Flame** — D07 · `photoreal_cinema` · *Combustion Physics, Flame & Blackbody Radiation*
+- `FX-07-053` **Roman-Candle Dripping Magnesium Sparks** — D07 · `photoreal_cinema` · *Sparks, Embers, Debris & Ballistics*
+- `FX-06-090` **Roman-Glass Iridescent Dealkalization Flaking** — D06 · `hyperreal_hybrid` · *Textile, Leather, Glass & Organic Wear*
+- `FX-05-005` **Roof-Eave Sheet Drip and Gutter Overflow** — D05 · `photoreal_cinema` · *Rain Micro-Dynamics, Impacts & Surface Runoff*
+- `FX-08-016` **Rothko Color-Field Soft-Edge Luminance** — D08 · `stylized_highcraft` · *Old Masters & Classical Fine-Art Movements*
+- `FX-10-072` **Rule-of-Thirds Power-Point Balance** — D10 · `photoreal_cinema` · *Composition, Framing & Broadcast Visual Grammar*
+- `FX-10-022` **Russian-Arm High-Speed Tracking Vehicle Rig** — D10 · `photoreal_cinema` · *Signature Camera Movement & Rig Choreography*
+
+## S (132)
+
+- `FX-12-002` **S-VHS Separated Y/C Chroma Clarity** — D12 · `archival_opt_in` · *Magnetic Tape & Consumer Analog Video Formats*
+- `FX-01-062` **Sabattier Partial-Reversal Solarization** — D01 · `hyperreal_hybrid` · *Photochemical Processing & Lab Craft*
+- `FX-06-073` **Saddle-Leather Burnished Edge Darkening** — D06 · `photoreal_cinema` · *Textile, Leather, Glass & Organic Wear*
+- `FX-04-059` **Saharan Mineral Dust Calima Plume** — D04 · `photoreal_cinema` · *Regional Fog, Haze, Dust & Aerosol Scattering*
+- `FX-11-057` **SAM2 Material-Aware Pass Segmentation** — D11 · `hyperreal_hybrid` · *Neural Relighting, Material & Inverse Look-Dev*
+- `FX-06-078` **Sandblasted Micro-Pitted Windshield Haze** — D06 · `photoreal_cinema` · *Textile, Leather, Glass & Organic Wear*
+- `FX-06-066` **Sandstone Tafoni Honeycomb Salt-Weathering Pits** — D06 · `photoreal_cinema` · *Masonry, Concrete, Stone & Wood Aging*
+- `FX-08-047` **Sanguine Red-Chalk Trois-Crayons Modeling** — D08 · `stylized_highcraft` · *Fine-Art Physical Media & Printmaking Aesthetics*
+- `FX-08-008` **Sargent Bravura Alla-Prima Brush Economy** — D08 · `stylized_highcraft` · *Old Masters & Classical Fine-Art Movements*
+- `FX-12-038` **Saticon Broadcast-Tube Warm Highlight Roll-Off** — D12 · `archival_opt_in` · *CRT Phosphor, Broadcast Tubes & Interlacing*
+- `FX-10-052` **Scale-Plunge Macro-to-Macroscopic Zoom Hook** — D10 · `hyperreal_hybrid` · *Frame-0 0–5s Cinema Visual Hooks & Retention Pacing*
+- `FX-08-054` **Scandinavian Minimalist Pale-Timber Daylight** — D08 · `photoreal_cinema` · *Architectural & Industrial Design Movements*
+- `FX-12-069` **Scanning Electron Microscope SEM Depth Shading** — D12 · `archival_opt_in` · *Thermal FLIR, Night-Vision, Radar & Scientific Imaging*
+- `FX-09-083` **Scene-Decoupled Character Key-Light Override** — D09 · `stylized_highcraft` · *Anime Compositing, Optical Glow & Stylized FX*
+- `FX-03-044` **Scene-Referred vs. Display-Referred Grading Architecture** — D03 · `photoreal_cinema` · *Color Science, Gamuts & Print Emulation*
+- `FX-12-072` **Schlieren Optical Density-Gradient Flow Imaging** — D12 · `archival_opt_in` · *Thermal FLIR, Night-Vision, Radar & Scientific Imaging*
+- `FX-02-077` **Schneider Classic Soft Optical Lenslet Diffusion** — D02 · `photoreal_cinema` · *In-Camera Optical & Matte-Box Filtration*
+- `FX-02-076` **Schneider Hollywood Black Magic Micropore Diffusion** — D02 · `photoreal_cinema` · *In-Camera Optical & Matte-Box Filtration*
+- `FX-09-014` **Science-SARU Loose Expressive Squash-Stretch Brushwork** — D09 · `stylized_highcraft` · *High-Craft Painterly-3D Cinema Pipelines*
+- `FX-09-029` **Screen-Space Canvas-Weave & Watercolor-Paper Overlay** — D09 · `stylized_highcraft` · *Painterly Filtering, Brushwork & Surface Stylization*
+- `FX-05-065` **Sea-Foam Reticulated Polygonal Bubble Lace** — D05 · `photoreal_cinema` · *Fluid Motion, Waves, Foam & Surges*
+- `FX-05-088` **Sea-Ice Pancake and Brash-Ice Flotation** — D05 · `photoreal_cinema` · *Ice, Frost, Snow & Cryospheric FX*
+- `FX-05-047` **Seagrass Canopy Filtered Underwater Dappled Caustics** — D05 · `photoreal_cinema` · *Optical Caustics, Refraction & Underwater Optics*
+- `FX-05-064` **Seawall Overtopping Vertical Wave-Slam Plume** — D05 · `photoreal_cinema` · *Fluid Motion, Waves, Foam & Surges*
+- `FX-06-087` **Sebum Fingerprint Gloss Smudges on Matte** — D06 · `photoreal_cinema` · *Textile, Leather, Glass & Organic Wear*
+- `FX-12-017` **SECAM FM-Chroma Fire-Edge Artifact** — D12 · `archival_opt_in` · *Magnetic Tape & Consumer Analog Video Formats*
+- `FX-04-013` **Secondary Inverted Double Rainbow** — D04 · `photoreal_cinema` · *Atmospheric Optical Phenomena & Ice-Crystal Halos*
+- `FX-09-082` **Selective On-Ones vs On-Twos Stepped Cadence** — D09 · `stylized_highcraft` · *Anime Compositing, Optical Glow & Stylized FX*
+- `FX-01-068` **Selenium Toning Archival Shadow D-Max Split** — D01 · `photoreal_cinema` · *Photochemical Processing & Lab Craft*
+- `FX-03-090` **Sepia and Split-Selenium Archival Warm-Shadow Grade** — D03 · `photoreal_cinema` · *Digital Intermediate (DI) Grading Looks & Harmonies*
+- `FX-08-038` **Serigraph Screenprint Flat-Ink Overprint** — D08 · `stylized_highcraft` · *Fine-Art Physical Media & Printmaking Aesthetics*
+- `FX-08-026` **Sfumato Smokey Contourless Edge Blending** — D08 · `stylized_highcraft` · *Fine-Art Physical Media & Printmaking Aesthetics*
+- `FX-12-020` **Shadow-Mask Triad Phosphor Dot Matrix** — D12 · `archival_opt_in` · *CRT Phosphor, Broadcast Tubes & Interlacing*
+- `FX-05-041` **Shallow-Shoal Sand-Ripple Caustic Mesh** — D05 · `photoreal_cinema` · *Optical Caustics, Refraction & Underwater Optics*
+- `FX-11-081` **Shannon Spatial-Entropy Detail Bit-Floor** — D11 · `photoreal_cinema` · *Quality Metrology, Perceptual Gates & Dataset Hygiene*
+- `FX-07-054` **Shattered Tempered-Glass Cube-Shard Spray** — D07 · `photoreal_cinema` · *Sparks, Embers, Debris & Ballistics*
+- `FX-05-066` **Ship-Bow Bulbous Cutwater Kelvin Sheet Spray** — D05 · `photoreal_cinema` · *Fluid Motion, Waves, Foam & Surges*
+- `FX-07-074` **Short-Circuit Transformer Copper-Green Arc Flash** — D07 · `photoreal_cinema` · *Electrical, Plasma, Laser & Energy FX*
+- `FX-10-078` **Short-Sided Constrained Gaze Framing** — D10 · `photoreal_cinema` · *Composition, Framing & Broadcast Visual Grammar*
+- `FX-06-060` **Shou-Sugi-Ban Alligator-Skin Charred Timber** — D06 · `photoreal_cinema` · *Masonry, Concrete, Stone & Wood Aging*
+- `FX-12-066` **Side-Scan Acoustic Sonar Waterfall Imagery** — D12 · `archival_opt_in` · *Thermal FLIR, Night-Vision, Radar & Scientific Imaging*
+- `FX-11-002` **SigLIP Sigmoid-Loss Semantic Alignment** — D11 · `hyperreal_hybrid` · *Style Embeddings, Adapters & Conditioned Look-Dev*
+- `FX-10-064` **Silent-Autoplay Mobile-Readable Graphic Hook** — D10 · `hyperreal_hybrid` · *Frame-0 0–5s Cinema Visual Hooks & Retention Pacing*
+- `FX-12-044` **Silent-Era 18fps Hand-Cranked Frame Cadence** — D12 · `archival_opt_in` · *Small-Gauge Archival Film & Home-Movie Gauges*
+- `FX-07-045` **Silo & Coal-Mine Dust-Cloud Secondary Deflagration** — D07 · `photoreal_cinema` · *Smoke, Soot, Explosions & Shockwaves*
+- `FX-01-069` **Silver Gelatin Fiber-Base Wet-Darkroom Print** — D01 · `photoreal_cinema` · *Photochemical Processing & Lab Craft*
+- `FX-01-059` **Silver Halide Dye-Cloud Grain Architecture** — D01 · `photoreal_cinema` · *Photochemical Processing & Lab Craft*
+- `FX-06-011` **Silver Sulfide Edge-Tarnish Darkening** — D06 · `photoreal_cinema` · *Metallic Corrosion, Oxidation & Heat Patina*
+- `FX-08-032` **Silverpoint & Graphite Precision Hatching** — D08 · `stylized_highcraft` · *Fine-Art Physical Media & Printmaking Aesthetics*
+- `FX-02-049` **Single-Coated Magnesium Fluoride Amber Flare** — D02 · `photoreal_cinema` · *Optical Aberrations, Coatings & Bokeh Mechanics*
+- `FX-10-053` **Single-Frame Anomaly-Breach Contrast Reveal** — D10 · `stylized_highcraft` · *Frame-0 0–5s Cinema Visual Hooks & Retention Pacing*
+- `FX-03-029` **Single-Source Window North-Light Soft Falloff** — D03 · `photoreal_cinema` · *Master Cinematography Lighting Setups & Ratios*
+- `FX-04-092` **Sleet Ice-Pellet Slanted Precipitation Curtain** — D04 · `photoreal_cinema` · *Severe Weather, Wind & Atmospheric Electricity*
+- `FX-12-022` **Slot-Mask Cylindrical CRT Phosphor Pitch** — D12 · `archival_opt_in` · *CRT Phosphor, Broadcast Tubes & Interlacing*
+- `FX-05-080` **Slush and Meltwater Percolation Darkening** — D05 · `photoreal_cinema` · *Ice, Frost, Snow & Cryospheric FX*
+- `FX-07-023` **Smoldering Peat & Flameless Char Pyrolysis** — D07 · `photoreal_cinema` · *Combustion Physics, Flame & Blackbody Radiation*
+- `FX-02-064` **Smooth Focus Transition Plane Roll-Off** — D02 · `photoreal_cinema` · *Optical Aberrations, Coatings & Bokeh Mechanics*
+- `FX-12-035` **SMPTE Color-Bars Broadcast Calibration Slate** — D12 · `archival_opt_in` · *CRT Phosphor, Broadcast Tubes & Interlacing*
+- `FX-03-054` **SMPTE ST 2084 Perceptual Quantizer (PQ) EOTF** — D03 · `photoreal_cinema` · *Color Science, Gamuts & Print Emulation*
+- `FX-05-025` **Snell's Window Underwater Circular Aperture** — D05 · `photoreal_cinema` · *Optical Caustics, Refraction & Underwater Optics*
+- `FX-05-094` **Snow-Cornice Wind-Overhang Shear Fracture** — D05 · `photoreal_cinema` · *Ice, Frost, Snow & Cryospheric FX*
+- `FX-05-087` **Snow-Melt Roof-Icicle Drip Runoff** — D05 · `photoreal_cinema` · *Ice, Frost, Snow & Cryospheric FX*
+- `FX-09-051` **Sobel & Roberts-Cross Normal-Depth Crease Ink** — D09 · `stylized_highcraft` · *Expressive Linework, Graphic Ink & Comic Shading*
+- `FX-11-082` **Sobel Micro-Edge Density Setpoint Verification** — D11 · `photoreal_cinema` · *Quality Metrology, Perceptual Gates & Dataset Hygiene*
+- `FX-03-068` **Sodium-Vapor Urban Nocturne Amber-Shadow Grade** — D03 · `photoreal_cinema` · *Digital Intermediate (DI) Grading Looks & Harmonies*
+- `FX-09-084` **Soft Pastel Corner Color-Wash Vignette** — D09 · `stylized_highcraft` · *Anime Compositing, Optical Glow & Stylized FX*
+- `FX-02-084` **Soft-Edge and Hard-Edge Graduated ND Filter** — D02 · `photoreal_cinema` · *In-Camera Optical & Matte-Box Filtration*
+- `FX-09-034` **Soft-Penumbra Banded Cel-Shading Ramp** — D09 · `stylized_highcraft` · *Painterly Filtering, Brushwork & Surface Stylization*
+- `FX-04-010` **Solar and Lunar Diffraction Corona** — D04 · `photoreal_cinema` · *Atmospheric Optical Phenomena & Ice-Crystal Halos*
+- `FX-03-039` **Sony S-Log3 and S-Gamut3.Cine Log Encoding** — D03 · `photoreal_cinema` · *Color Science, Gamuts & Print Emulation*
+- `FX-08-023` **Sorolla Blinding Mediterranean Sunlight Impasto** — D08 · `stylized_highcraft` · *Old Masters & Classical Fine-Art Movements*
+- `FX-06-049` **Spalling Concrete Exposed-Rebar Fracturing** — D06 · `photoreal_cinema` · *Masonry, Concrete, Stone & Wood Aging*
+- `FX-05-027` **Spectral Dispersion Chromatic Caustics** — D05 · `hyperreal_hybrid` · *Optical Caustics, Refraction & Underwater Optics*
+- `FX-01-076` **Spectral Emulsion Layer Sensitivity Curves** — D01 · `photoreal_cinema` · *Sensitometry & Film Artifact Physics*
+- `FX-03-051` **Spectral Sensitivity 3x3 Color-Matrix Calibration** — D03 · `photoreal_cinema` · *Color Science, Gamuts & Print Emulation*
+- `FX-11-068` **Specular-Highlight Inpainting & Relight Recovery** — D11 · `photoreal_cinema` · *Neural Relighting, Material & Inverse Look-Dev*
+- `FX-11-092` **Specular-Kurtosis Highlight Realism Setpoint** — D11 · `photoreal_cinema` · *Quality Metrology, Perceptual Gates & Dataset Hygiene*
+- `FX-02-052` **Spherical Aberration Soft-Focus Glow Halo** — D02 · `photoreal_cinema` · *Optical Aberrations, Coatings & Bokeh Mechanics*
+- `FX-09-002` **Spider-Verse On-Twos Chromatic-Offset Halftone** — D09 · `stylized_highcraft` · *High-Craft Painterly-3D Cinema Pipelines*
+- `FX-05-023` **Splash-Cavity Subsurface Bubble Entrainment** — D05 · `photoreal_cinema` · *Rain Micro-Dynamics, Impacts & Surface Runoff*
+- `FX-03-070` **Split-Channel Cyan-Shadow and Amber-Highlight Grade** — D03 · `hyperreal_hybrid` · *Digital Intermediate (DI) Grading Looks & Harmonies*
+- `FX-09-068` **Split-Complementary Duo-Tone Comic Print Key** — D09 · `stylized_highcraft` · *Expressive Linework, Graphic Ink & Comic Shading*
+- `FX-02-017` **Split-Diopter Dual-Plane Simultaneous Focus** — D02 · `photoreal_cinema` · *Cinema Spherical & Vintage Glass*
+- `FX-01-065` **Split-Grade Variable-Contrast Enlarger Printing** — D01 · `photoreal_cinema` · *Photochemical Processing & Lab Craft*
+- `FX-10-051` **Split-Screen Before-After Comparison Hook** — D10 · `hyperreal_hybrid` · *Frame-0 0–5s Cinema Visual Hooks & Retention Pacing*
+- `FX-03-026` **Split-Side 90-Degree Half-Face Lighting** — D03 · `photoreal_cinema` · *Master Cinematography Lighting Setups & Ratios*
+- `FX-03-065` **Split-Tone Warm-Highlight and Cool-Shadow Grade** — D03 · `photoreal_cinema` · *Digital Intermediate (DI) Grading Looks & Harmonies*
+- `FX-04-087` **Squall-Line Barometric Green-Black Sky Darkening** — D04 · `photoreal_cinema` · *Severe Weather, Wind & Atmospheric Electricity*
+- `FX-11-072` **SSIM Structural Similarity Index Fidelity Floor** — D11 · `photoreal_cinema` · *Quality Metrology, Perceptual Gates & Dataset Hygiene*
+- `FX-04-077` **St. Elmo's Fire High-Field Corona Glow** — D04 · `photoreal_cinema` · *Severe Weather, Wind & Atmospheric Electricity*
+- `FX-07-089` **St. Elmo's Fire Pointed-Conductor Corona Glow** — D07 · `photoreal_cinema` · *Electrical, Plasma, Laser & Energy FX*
+- `FX-06-018` **Stainless-Steel Marine Tea-Staining Chloride Patina** — D06 · `photoreal_cinema` · *Metallic Corrosion, Oxidation & Heat Patina*
+- `FX-01-067` **Stand Development Edge-Acutance Adjacency** — D01 · `photoreal_cinema` · *Photochemical Processing & Lab Craft*
+- `FX-01-091` **Static Electricity Dendritic Emulsion Discharge** — D01 · `photoreal_cinema` · *Sensitometry & Film Artifact Physics*
+- `FX-06-004` **Statuary Bronze Cuprite Dark-Brown Patina** — D06 · `photoreal_cinema` · *Metallic Corrosion, Oxidation & Heat Patina*
+- `FX-07-042` **Steam-Locomotive Rhythmic Chuff Condensate** — D07 · `photoreal_cinema` · *Smoke, Soot, Explosions & Shockwaves*
+- `FX-09-044` **Stepped Anisotropic Hair-Halo Specular Ribbon** — D09 · `stylized_highcraft` · *Painterly Filtering, Brushwork & Surface Stylization*
+- `FX-11-036` **Stereo Disparity-Aware Depth-Consistent Style Transfer** — D11 · `hyperreal_hybrid` · *Temporal Consistency, UV Anchoring & Anti-Shimmer*
+- `FX-05-054` **Still Tide-Pool Grazing Fresnel Glassiness** — D05 · `photoreal_cinema` · *Fluid Motion, Waves, Foam & Surges*
+- `FX-09-039` **Stipple Luminance-Driven Pointillist Dot Density** — D09 · `stylized_highcraft` · *Painterly Filtering, Brushwork & Surface Stylization*
+- `FX-09-019` **Stop-Motion Tactile Felt & Clay Miniature PBR** — D09 · `hyperreal_hybrid` · *High-Craft Painterly-3D Cinema Pipelines*
+- `FX-05-019` **Storm-Drain Grate Vortex Suction Funnel** — D05 · `photoreal_cinema` · *Rain Micro-Dynamics, Impacts & Surface Runoff*
+- `FX-05-014` **Stormwater Curb-Channel Turbulent Flow** — D05 · `photoreal_cinema` · *Rain Micro-Dynamics, Impacts & Surface Runoff*
+- `FX-04-079` **Straight-Line Derecho Squall Wall** — D04 · `photoreal_cinema` · *Severe Weather, Wind & Atmospheric Electricity*
+- `FX-04-050` **Stratocumulus Open-Cell Benard Honeycombs** — D04 · `photoreal_cinema` · *Meteorological Cloud Formations & Storm Morphology*
+- `FX-02-095` **Streak-Free Anti-Reflective Matte-Box Flagging** — D02 · `photoreal_cinema` · *In-Camera Optical & Matte-Box Filtration*
+- `FX-04-036` **Striated Supercell Rotating Updraft** — D04 · `hyperreal_hybrid` · *Meteorological Cloud Formations & Storm Morphology*
+- `FX-08-091` **Stroboscopic Multi-Flash Motion-Phase Chronophotography** — D08 · `photoreal_cinema` · *Editorial, Documentary & Photographic Movements*
+- `FX-08-086` **Studio Still-Life Tabletop Sculpted Reflection** — D08 · `photoreal_cinema` · *Editorial, Documentary & Photographic Movements*
+- `FX-09-018` **Studio-Orange Cel-Shaded High-Frame-Rate 3D Anime** — D09 · `hyperreal_hybrid` · *High-Craft Painterly-3D Cinema Pipelines*
+- `FX-09-012` **Studio-Wit Variable-Width Calligraphy Ink Action** — D09 · `stylized_highcraft` · *High-Craft Painterly-3D Cinema Pipelines*
+- `FX-11-014` **StyleAligned Shared Self-Attention Consistency** — D11 · `stylized_highcraft` · *Style Embeddings, Adapters & Conditioned Look-Dev*
+- `FX-03-062` **Sub-Pixel Bit-Depth Banding Prevention via Dithered Pipeline** — D03 · `hyperreal_hybrid` · *Color Science, Gamuts & Print Emulation*
+- `FX-05-068` **Submerged-Rock Horseshoe Bow Wave Pillow** — D05 · `photoreal_cinema` · *Fluid Motion, Waves, Foam & Surges*
+- `FX-09-036` **Subsurface Warm-Red Shadow-Boundary Banding** — D09 · `stylized_highcraft` · *Painterly Filtering, Brushwork & Surface Stylization*
+- `FX-10-047` **Subtractive Dip-to-Black Chapter Cadence** — D10 · `photoreal_cinema` · *Editorial Cuts & Seamless Optical Transitions*
+- `FX-03-080` **Subtractive HSV Color-Density Film Saturation Model** — D03 · `hyperreal_hybrid` · *Digital Intermediate (DI) Grading Looks & Harmonies*
+- `FX-09-066` **Suggestive-Contour View-Dependent Interior Ink** — D09 · `stylized_highcraft` · *Expressive Linework, Graphic Ink & Comic Shading*
+- `FX-09-040` **Sumi Ink-Wash Edge-Bleed Diffusion** — D09 · `stylized_highcraft` · *Painterly Filtering, Brushwork & Surface Stylization*
+- `FX-08-039` **Sumi-e Wet-Ink Bamboo Brush Economy** — D08 · `stylized_highcraft` · *Fine-Art Physical Media & Printmaking Aesthetics*
+- `FX-06-034` **Sun-Bleached Vintage Signage Ghosting** — D06 · `photoreal_cinema` · *Paint, Coating & Composite Degradation*
+- `FX-12-042` **Super 16mm Expanded-Gate Indie Cinema** — D12 · `archival_opt_in` · *Small-Gauge Archival Film & Home-Movie Gauges*
+- `FX-01-024` **Super 16mm High-Grain Cinema Gauge** — D01 · `photoreal_cinema` · *Motion Picture Color Negative Stocks*
+- `FX-12-039` **Super 8mm Kodak Home-Movie Grain & Weave** — D12 · `archival_opt_in` · *Small-Gauge Archival Film & Home-Movie Gauges*
+- `FX-04-035` **Supercell Mesocyclone Wall Cloud** — D04 · `photoreal_cinema` · *Meteorological Cloud Formations & Storm Morphology*
+- `FX-04-014` **Supernumerary Interference Rainbows** — D04 · `photoreal_cinema` · *Atmospheric Optical Phenomena & Ice-Crystal Halos*
+- `FX-07-067` **Supersonic Ballistic Shock-Cone & Wake Trail** — D07 · `photoreal_cinema` · *Sparks, Embers, Debris & Ballistics*
+- `FX-07-029` **Supersonic Prandtl-Meyer Vapor Cone** — D07 · `photoreal_cinema` · *Smoke, Soot, Explosions & Shockwaves*
+- `FX-05-089` **Surface-Hoar Sun-Glint Ice Facet Sparkle** — D05 · `photoreal_cinema` · *Ice, Frost, Snow & Cryospheric FX*
+- `FX-05-009` **Surface-Tension Meniscus Edge Clinging** — D05 · `photoreal_cinema` · *Rain Micro-Dynamics, Impacts & Surface Runoff*
+- `FX-09-026` **Symmetric Nearest-Neighbor Painterly Simplification** — D09 · `stylized_highcraft` · *Painterly Filtering, Brushwork & Surface Stylization*
+- `FX-12-067` **Synthetic-Aperture Radar SAR Speckle Monochrome** — D12 · `archival_opt_in` · *Thermal FLIR, Night-Vision, Radar & Scientific Imaging*
+
+## T (56)
+
+- `FX-02-061` **T-Stop Photometric Transmission Calibration** — D02 · `photoreal_cinema` · *Optical Aberrations, Coatings & Bokeh Mechanics*
+- `FX-11-023` **T2I-Adapter Lightweight Spatial Look Conditioning** — D11 · `hyperreal_hybrid` · *Style Embeddings, Adapters & Conditioned Look-Dev*
+- `FX-12-062` **Tactical White-Phosphor P45 Night-Vision NVG** — D12 · `archival_opt_in` · *Thermal FLIR, Night-Vision, Radar & Scientific Imaging*
+- `FX-05-040` **Tannin-Stained Blackwater Tea-Amber Absorption** — D05 · `photoreal_cinema` · *Optical Caustics, Refraction & Underwater Optics*
+- `FX-12-010` **Tape-Dropout RF White-Black Streak** — D12 · `archival_opt_in` · *Magnetic Tape & Consumer Analog Video Formats*
+- `FX-03-064` **Teal-and-Orange Complementary Cinema Grade** — D03 · `hyperreal_hybrid` · *Digital Intermediate (DI) Grading Looks & Harmonies*
+- `FX-01-031` **Technicolor ENR Silver-Retention Print Process** — D01 · `photoreal_cinema` · *Print, Reversal & Still Emulsions*
+- `FX-01-030` **Technicolor Three-Strip Dye-Transfer Imbibition** — D01 · `photoreal_cinema` · *Print, Reversal & Still Emulsions*
+- `FX-10-005` **Technocrane Sweeping Elevation Reveal** — D10 · `photoreal_cinema` · *Signature Camera Movement & Rig Choreography*
+- `FX-02-034` **Technovision 1.5x and 2x Italian Anamorphic** — D02 · `photoreal_cinema` · *Anamorphic Optical Physics & Glass*
+- `FX-02-069` **Telecentric Rear-Element Sensor Angle Control** — D02 · `photoreal_cinema` · *Optical Aberrations, Coatings & Bokeh Mechanics*
+- `FX-10-019` **Telephoto Impact Crash Zoom** — D10 · `stylized_highcraft` · *Signature Camera Movement & Rig Choreography*
+- `FX-12-078` **Teletext 40-Column Broadcast Mosaic Graphics** — D12 · `archival_opt_in` · *Historical Print, Vector Displays & Opt-In Lo-Fi Systems*
+- `FX-11-029` **Temporal EMA Exponential Moving Average Mask Lock** — D11 · `hyperreal_hybrid` · *Temporal Consistency, UV Anchoring & Anti-Shimmer*
+- `FX-11-089` **Temporal Warping-Error Flicker Index (E_warp)** — D11 · `hyperreal_hybrid` · *Quality Metrology, Perceptual Gates & Dataset Hygiene*
+- `FX-07-073` **Tesla-Coil Branched Corona Streamers** — D07 · `photoreal_cinema` · *Electrical, Plasma, Laser & Energy FX*
+- `FX-03-043` **Tetrahedral 3D-LUT Trilinear-Free Interpolation** — D03 · `hyperreal_hybrid` · *Color Science, Gamuts & Print Emulation*
+- `FX-06-075` **Textile Pilling, Threadbare Weave and Frayed Hem** — D06 · `photoreal_cinema` · *Textile, Leather, Glass & Organic Wear*
+- `FX-11-012` **Textual-Inversion Custom Aesthetic Token** — D11 · `stylized_highcraft` · *Style Embeddings, Adapters & Conditioned Look-Dev*
+- `FX-07-059` **Thermal-Updraft Fluttering Ash & Paper Flakes** — D07 · `photoreal_cinema` · *Sparks, Embers, Debris & Ballistics*
+- `FX-07-015` **Thermite White-Hot Oxide Cascade** — D07 · `photoreal_cinema` · *Combustion Physics, Flame & Blackbody Radiation*
+- `FX-07-028` **Thermobaric Condensation Wilson Cloud** — D07 · `photoreal_cinema` · *Smoke, Soot, Explosions & Shockwaves*
+- `FX-05-033` **Thermocline and Halocline Refractive Density Shimmer** — D05 · `photoreal_cinema` · *Optical Caustics, Refraction & Underwater Optics*
+- `FX-10-057` **Three-Second Visual Question Tension Setup** — D10 · `photoreal_cinema` · *Frame-0 0–5s Cinema Visual Hooks & Retention Pacing*
+- `FX-05-063` **Tidal Bore Advancing River Surge** — D05 · `photoreal_cinema` · *Fluid Motion, Waves, Foam & Surges*
+- `FX-02-073` **Tiffen Black Pro-Mist Highlight Halation Filter** — D02 · `photoreal_cinema` · *In-Camera Optical & Matte-Box Filtration*
+- `FX-02-079` **Tiffen Black Satin Fine-Detail Softener** — D02 · `photoreal_cinema` · *In-Camera Optical & Matte-Box Filtration*
+- `FX-02-074` **Tiffen Glimmerglass Sparkle-Edge Diffusion** — D02 · `photoreal_cinema` · *In-Camera Optical & Matte-Box Filtration*
+- `FX-02-075` **Tiffen Pearlescent Soft-Contrast Glow Filter** — D02 · `photoreal_cinema` · *In-Camera Optical & Matte-Box Filtration*
+- `FX-02-018` **Tilt-Shift Scheimpflug Selective-Plane Cine Optic** — D02 · `photoreal_cinema` · *Cinema Spherical & Vintage Glass*
+- `FX-12-048` **Tinted-and-Toned Amber/Blue Silent Night Print** — D12 · `archival_opt_in` · *Small-Gauge Archival Film & Home-Movie Gauges*
+- `FX-06-085` **Tire-Sidewall Ozone Dry-Rot Checking** — D06 · `photoreal_cinema` · *Textile, Leather, Glass & Organic Wear*
+- `FX-06-022` **Titanium Thermal-Anodized Straw-to-Violet Oxide** — D06 · `hyperreal_hybrid` · *Metallic Corrosion, Oxidation & Heat Patina*
+- `FX-07-065` **Titanium-Alloy White-Forked Strike Sparks** — D07 · `photoreal_cinema` · *Sparks, Embers, Debris & Ballistics*
+- `FX-02-021` **Todd-AO 65mm High-Speed Vintage Sphericals** — D02 · `photoreal_cinema` · *Cinema Spherical & Vintage Glass*
+- `FX-07-090` **Tokamak Toroidal Magnetized Fusion Edge Glow** — D07 · `photoreal_cinema` · *Electrical, Plasma, Laser & Energy FX*
+- `FX-11-031` **TokenFlow Feature-Propagation Video Editing** — D11 · `stylized_highcraft` · *Temporal Consistency, UV Anchoring & Anti-Shimmer*
+- `FX-09-037` **Tonal-Art-Map TAM Cross-Hatching Shading** — D09 · `stylized_highcraft` · *Painterly Filtering, Brushwork & Surface Stylization*
+- `FX-08-085` **Top-Down Aerial Orthophoto Geometric Pattern** — D08 · `photoreal_cinema` · *Editorial, Documentary & Photographic Movements*
+- `FX-04-080` **Tornadic Condensation Funnel and Debris Cloud** — D04 · `photoreal_cinema` · *Severe Weather, Wind & Atmospheric Electricity*
+- `FX-12-009` **Tracking-Error Horizontal Sync Distortion** — D12 · `archival_opt_in` · *Magnetic Tape & Consumer Analog Video Formats*
+- `FX-07-062` **Translucent Ice-Shatter Shard Burst** — D07 · `photoreal_cinema` · *Sparks, Embers, Debris & Ballistics*
+- `FX-08-027` **Transparent Oil Glazing Optical Depth** — D08 · `stylized_highcraft` · *Fine-Art Physical Media & Printmaking Aesthetics*
+- `FX-03-088` **Triadic Cinema Color-Wheel Harmony Separation** — D03 · `photoreal_cinema` · *Digital Intermediate (DI) Grading Looks & Harmonies*
+- `FX-10-088` **Triangular Blocking Depth-Plane Hierarchy** — D10 · `photoreal_cinema` · *Composition, Framing & Broadcast Visual Grammar*
+- `FX-09-011` **Trigger Graphic High-Contrast Silhouette & Star-Gleam** — D09 · `stylized_highcraft` · *High-Craft Painterly-3D Cinema Pipelines*
+- `FX-12-021` **Trinitron Aperture-Grille Vertical Damper Wires** — D12 · `archival_opt_in` · *CRT Phosphor, Broadcast Tubes & Interlacing*
+- `FX-02-080` **True-Streak Anamorphic Wire Flare Filter** — D02 · `hyperreal_hybrid` · *In-Camera Optical & Matte-Box Filtration*
+- `FX-05-039` **Turbidity Backscatter Muddy River Opacity** — D05 · `photoreal_cinema` · *Optical Caustics, Refraction & Underwater Optics*
+- `FX-07-004` **Turbulent Buoyant Fireball Mushroom Roll** — D07 · `photoreal_cinema` · *Combustion Physics, Flame & Blackbody Radiation*
+- `FX-08-004` **Turner Atmospheric Luminism & Storm Mist** — D08 · `stylized_highcraft` · *Old Masters & Classical Fine-Art Movements*
+- `FX-04-073` **Twilight Stratospheric Volcanic Afterglow** — D04 · `photoreal_cinema` · *Regional Fog, Haze, Dust & Aerosol Scattering*
+- `FX-01-066` **Two-Bath Divided Compensating Development** — D01 · `photoreal_cinema` · *Photochemical Processing & Lab Craft*
+- `FX-10-091` **Two-Shot Power-Dynamic Blocking Balance** — D10 · `photoreal_cinema` · *Composition, Framing & Broadcast Visual Grammar*
+- `FX-03-075` **Two-Strip Bi-Pack Red-Cyan Vintage Color Emulation** — D03 · `hyperreal_hybrid` · *Digital Intermediate (DI) Grading Looks & Harmonies*
+- `FX-09-035` **Two-Tone Shadow-Terminator Hue-Shift Ramp** — D09 · `stylized_highcraft` · *Painterly Filtering, Brushwork & Surface Stylization*
+
+## U (22)
+
+- `FX-12-005` **U-matic 3/4-Inch Newsroom Tape Look** — D12 · `archival_opt_in` · *Magnetic Tape & Consumer Analog Video Formats*
+- `FX-09-010` **Ufotable 3D-Composited Volumetric Particle-Blend** — D09 · `hyperreal_hybrid` · *High-Craft Painterly-3D Cinema Pipelines*
+- `FX-08-033` **Ukiyo-e Woodblock Bokashi Color Gradation** — D08 · `stylized_highcraft` · *Fine-Art Physical Media & Printmaking Aesthetics*
+- `FX-07-094` **Ultraviolet Fluorescent Mineral & Dye Excitation** — D07 · `photoreal_cinema` · *Electrical, Plasma, Laser & Energy FX*
+- `FX-12-070` **Ultraviolet Reflectance UV-IVF Forensic Plate** — D12 · `archival_opt_in` · *Thermal FLIR, Night-Vision, Radar & Scientific Imaging*
+- `FX-03-020` **Unbleached Muslin and Ultrabounce Warm Fill** — D03 · `photoreal_cinema` · *Master Cinematography Lighting Setups & Ratios*
+- `FX-02-051` **Uncoated Vintage Glass Contrast Veiling Lift** — D02 · `photoreal_cinema` · *Optical Aberrations, Coatings & Bokeh Mechanics*
+- `FX-07-007` **Under-Expanded Rocket Exhaust Bell Plume** — D07 · `photoreal_cinema` · *Combustion Physics, Flame & Blackbody Radiation*
+- `FX-03-027` **Under-Lighting Horrific Upward Chin-Shadow Key** — D03 · `photoreal_cinema` · *Master Cinematography Lighting Setups & Ratios*
+- `FX-07-078` **Underwater Cherenkov Blue Radiation Glow** — D07 · `photoreal_cinema` · *Electrical, Plasma, Laser & Energy FX*
+- `FX-05-029` **Underwater Depth Red-Channel Spectral Attenuation** — D05 · `photoreal_cinema` · *Optical Caustics, Refraction & Underwater Optics*
+- `FX-07-044` **Underwater Detonation Pulsating Gas Bubble** — D07 · `photoreal_cinema` · *Smoke, Soot, Explosions & Shockwaves*
+- `FX-05-036` **Underwater Total-Internal-Reflection Silver Mirror** — D05 · `photoreal_cinema` · *Optical Caustics, Refraction & Underwater Optics*
+- `FX-05-031` **Underwater Tyndall Crepuscular Light Shafts** — D05 · `photoreal_cinema` · *Optical Caustics, Refraction & Underwater Optics*
+- `FX-04-045` **Undulatus Radiatus Cloud Streets** — D04 · `photoreal_cinema` · *Meteorological Cloud Formations & Storm Morphology*
+- `FX-04-005` **Upper and Lower Tangent Arcs** — D04 · `photoreal_cinema` · *Atmospheric Optical Phenomena & Ice-Crystal Halos*
+- `FX-04-094` **Upward Ground-to-Cloud Tower Lightning Leader** — D04 · `photoreal_cinema` · *Severe Weather, Wind & Atmospheric Electricity*
+- `FX-06-054` **Urban Ashlar Carbon-Soot Crust and Rain Clean-Lines** — D06 · `photoreal_cinema` · *Masonry, Concrete, Stone & Wood Aging*
+- `FX-04-065` **Urban Skyglow Light-Pollution Dome** — D04 · `photoreal_cinema` · *Regional Fog, Haze, Dust & Aerosol Scattering*
+- `FX-06-056` **UV-Lignin Weathered Silver-Gray Timber** — D06 · `photoreal_cinema` · *Masonry, Concrete, Stone & Wood Aging*
+- `FX-06-025` **UV-Oxidized Chalking Automotive Clearcoat** — D06 · `photoreal_cinema` · *Paint, Coating & Composite Degradation*
+- `FX-11-027` **UV-Space Texture-Atlas Neural Brush Baking** — D11 · `stylized_highcraft` · *Temporal Consistency, UV Anchoring & Anti-Shimmer*
+
+## V (31)
+
+- `FX-04-068` **Valley Temperature-Inversion Haze Cap** — D04 · `photoreal_cinema` · *Regional Fog, Haze, Dust & Aerosol Scattering*
+- `FX-10-036` **Variable Speed-Ramp Time Remapping** — D10 · `hyperreal_hybrid` · *Editorial Cuts & Seamless Optical Transitions*
+- `FX-02-046` **Variable-Squeeze Close-Focus Diopter Compensation** — D02 · `photoreal_cinema` · *Anamorphic Optical Physics & Glass*
+- `FX-02-092` **Variable-Strength Rotating Neutral Density Filter** — D02 · `photoreal_cinema` · *In-Camera Optical & Matte-Box Filtration*
+- `FX-09-049` **Variable-Width Depth-Attenuated Contour Ink** — D09 · `stylized_highcraft` · *Expressive Linework, Graphic Ink & Comic Shading*
+- `FX-12-034` **VBI Line-21 Analog Closed-Caption Strip** — D12 · `archival_opt_in` · *CRT Phosphor, Broadcast Tubes & Interlacing*
+- `FX-03-081` **Vectorscope Skin-Tone I-Line Hue Preservation** — D03 · `photoreal_cinema` · *Digital Intermediate (DI) Grading Looks & Harmonies*
+- `FX-02-065` **Veiling Glare Internal Barrel Baffle Scatter** — D02 · `photoreal_cinema` · *Optical Aberrations, Coatings & Bokeh Mechanics*
+- `FX-08-017` **Velázquez Loose Optical Highlight Realism** — D08 · `stylized_highcraft` · *Old Masters & Classical Fine-Art Movements*
+- `FX-03-017` **Venetian-Blind Slatted Cucoloris Shadow Projection** — D03 · `photoreal_cinema` · *Master Cinematography Lighting Setups & Ratios*
+- `FX-08-003` **Vermeer North-Window Soft Side-Light** — D08 · `hyperreal_hybrid` · *Old Masters & Classical Fine-Art Movements*
+- `FX-10-094` **Vertical 9:16 Safe-Zone Mobile Framing Grid** — D10 · `hyperreal_hybrid` · *Composition, Framing & Broadcast Visual Grammar*
+- `FX-06-050` **Vertical Limestone Rain-Wash Dissolution Streaks** — D06 · `photoreal_cinema` · *Masonry, Concrete, Stone & Wood Aging*
+- `FX-04-006` **Vertical Sun Pillar and Light Pillar** — D04 · `photoreal_cinema` · *Atmospheric Optical Phenomena & Ice-Crystal Halos*
+- `FX-12-008` **VHS Head-Switching Bottom-Edge Tear** — D12 · `archival_opt_in` · *Magnetic Tape & Consumer Analog Video Formats*
+- `FX-12-001` **VHS Helical-Scan 240-Line Luminance Softness** — D12 · `archival_opt_in` · *Magnetic Tape & Consumer Analog Video Formats*
+- `FX-12-026` **Vidicon Camera-Tube Comet-Tail Highlight Lag** — D12 · `archival_opt_in` · *CRT Phosphor, Broadcast Tubes & Interlacing*
+- `FX-11-044` **View-Consistent Multi-Camera Epipolar Style Lock** — D11 · `hyperreal_hybrid` · *Temporal Consistency, UV Anchoring & Anti-Shimmer*
+- `FX-12-054` **Vinegar-Syndrome Warped Shrinkage Gate Flutter** — D12 · `archival_opt_in` · *Small-Gauge Archival Film & Home-Movie Gauges*
+- `FX-06-088` **Vinyl and Suede Nap-Direction Brushing** — D06 · `photoreal_cinema` · *Textile, Leather, Glass & Organic Wear*
+- `FX-04-037` **Virga Mid-Air Evaporating Rain Shafts** — D04 · `photoreal_cinema` · *Meteorological Cloud Formations & Storm Morphology*
+- `FX-10-068` **Visual Proof-First Payoff Cold Open** — D10 · `hyperreal_hybrid` · *Frame-0 0–5s Cinema Visual Hooks & Retention Pacing*
+- `FX-11-076` **VMAF Video Multimethod Assessment Fusion** — D11 · `photoreal_cinema` · *Quality Metrology, Perceptual Gates & Dataset Hygiene*
+- `FX-04-089` **Volcanic Dirty-Thunderstorm Ash Lightning** — D04 · `hyperreal_hybrid` · *Severe Weather, Wind & Atmospheric Electricity*
+- `FX-07-060` **Volcanic Lava-Bomb & Pele's-Hair Filaments** — D07 · `photoreal_cinema` · *Sparks, Embers, Debris & Ballistics*
+- `FX-04-061` **Volcanic Tephra Ash-Cloud Veil** — D04 · `photoreal_cinema` · *Regional Fog, Haze, Dust & Aerosol Scattering*
+- `FX-03-032` **Volumetric Haze Shaft God-Ray Backlighting** — D03 · `photoreal_cinema` · *Master Cinematography Lighting Setups & Ratios*
+- `FX-07-076` **Volumetric Laser-Beam Atmospheric Mie Scatter** — D07 · `photoreal_cinema` · *Electrical, Plasma, Laser & Energy FX*
+- `FX-09-006` **Volumetric-2D Hand-Lit Feature Light-Transport** — D09 · `stylized_highcraft` · *High-Craft Painterly-3D Cinema Pipelines*
+- `FX-05-058` **Vortex-Shedding Karman Eddy Around Pilings** — D05 · `photoreal_cinema` · *Fluid Motion, Waves, Foam & Surges*
+- `FX-06-093` **Vulcanized-Rubber White Antidegradant Wax Blooming** — D06 · `photoreal_cinema` · *Textile, Leather, Glass & Organic Wear*
+
+## W (42)
+
+- `FX-03-073` **Warm Ochre and Amber Desert Epic Grade** — D03 · `photoreal_cinema` · *Digital Intermediate (DI) Grading Looks & Harmonies*
+- `FX-03-095` **Warm Tungsten-Interior vs. Cold Daylight-Exterior Split Grade** — D03 · `photoreal_cinema` · *Digital Intermediate (DI) Grading Looks & Harmonies*
+- `FX-09-046` **Warm-Cool Gooch Illustrative Technical Shading** — D09 · `stylized_highcraft` · *Painterly Filtering, Brushwork & Surface Stylization*
+- `FX-05-062` **Warm-Water Surface Evaporation Steam Curl** — D05 · `photoreal_cinema` · *Fluid Motion, Waves, Foam & Surges*
+- `FX-09-041` **Watercolor Granulation Pigment Settling** — D09 · `stylized_highcraft` · *Painterly Filtering, Brushwork & Surface Stylization*
+- `FX-09-030` **Watercolor Pigment Edge-Darkening Backrun** — D09 · `stylized_highcraft` · *Painterly Filtering, Brushwork & Surface Stylization*
+- `FX-08-028` **Watercolor Wet-on-Wet Bloom & Backrun** — D08 · `stylized_highcraft` · *Fine-Art Physical Media & Printmaking Aesthetics*
+- `FX-05-055` **Waterfall Aerated Whitewater Plume** — D05 · `photoreal_cinema` · *Fluid Motion, Waves, Foam & Surges*
+- `FX-05-056` **Waterfall-Base Spray-Mist Rainbow Veil** — D05 · `photoreal_cinema` · *Fluid Motion, Waves, Foam & Surges*
+- `FX-05-037` **Waterline Meniscus Grazing Glint** — D05 · `photoreal_cinema` · *Optical Caustics, Refraction & Underwater Optics*
+- `FX-06-092` **Waxed-Canvas Fold-Line Chalk-Mark Creasing** — D06 · `photoreal_cinema` · *Textile, Leather, Glass & Organic Wear*
+- `FX-10-083` **WCAG Protected-Scrim Lower-Third Graphic** — D10 · `hyperreal_hybrid` · *Composition, Framing & Broadcast Visual Grammar*
+- `FX-11-022` **WCT Whitening-and-Coloring Feature Transform** — D11 · `stylized_highcraft` · *Style Embeddings, Adapters & Conditioned Look-Dev*
+- `FX-06-067` **Weathered Terracotta Mossy Rim Patina** — D06 · `photoreal_cinema` · *Masonry, Concrete, Stone & Wood Aging*
+- `FX-06-031` **Weeping Grease and Wet-Sheen Seal Stains** — D06 · `photoreal_cinema` · *Paint, Coating & Composite Degradation*
+- `FX-06-008` **Weld-Seam Rainbow Heat-Affected Zone (HAZ)** — D06 · `photoreal_cinema` · *Metallic Corrosion, Oxidation & Heat Patina*
+- `FX-07-087` **Welding Auto-Darkening Bloom-Clamped Highlight** — D07 · `photoreal_cinema` · *Electrical, Plasma, Laser & Energy FX*
+- `FX-09-033` **Wet-Edge Chromatic Pigment-Bleed Diffusion** — D09 · `stylized_highcraft` · *Painterly Filtering, Brushwork & Surface Stylization*
+- `FX-01-071` **Wet-Gate Perchloroethylene Scratch-Filling Scan** — D01 · `photoreal_cinema` · *Photochemical Processing & Lab Craft*
+- `FX-05-035` **Wet-Lens Droplet Refractive Bokeh Distortion** — D05 · `photoreal_cinema` · *Optical Caustics, Refraction & Underwater Optics*
+- `FX-01-044` **Wet-Plate Collodion Ambrotype Glass Positive** — D01 · `photoreal_cinema` · *Print, Reversal & Still Emulsions*
+- `FX-08-088` **Wet-Plate Collodion Silver-Blemish Portrait** — D08 · `stylized_highcraft` · *Editorial, Documentary & Photographic Movements*
+- `FX-05-053` **Wet-Sand Mirror-Film Drainage Sheen** — D05 · `photoreal_cinema` · *Fluid Motion, Waves, Foam & Surges*
+- `FX-10-003` **Whip-Pan Kinetic Motion-Blur Sweep** — D10 · `photoreal_cinema` · *Signature Camera Movement & Rig Choreography*
+- `FX-08-010` **Whistler Tonalist Nocturne Harmony** — D08 · `stylized_highcraft` · *Old Masters & Classical Fine-Art Movements*
+- `FX-07-026` **White Condensing Steam-Rich Plume** — D07 · `photoreal_cinema` · *Smoke, Soot, Explosions & Shockwaves*
+- `FX-04-015` **White Fogbow and Cloudbow** — D04 · `photoreal_cinema` · *Atmospheric Optical Phenomena & Ice-Crystal Halos*
+- `FX-05-048` **Whitecap Breaking-Crest Aerated Spilling Foam** — D05 · `photoreal_cinema` · *Fluid Motion, Waves, Foam & Surges*
+- `FX-07-016` **Wildfire Crown-Fire Radiant Wall** — D07 · `photoreal_cinema` · *Combustion Physics, Flame & Blackbody Radiation*
+- `FX-04-060` **Wildfire-Smoke Amber Extinction Veil** — D04 · `photoreal_cinema` · *Regional Fog, Haze, Dust & Aerosol Scattering*
+- `FX-05-082` **Wind-Carved Sastrugi Snow Ripples** — D05 · `photoreal_cinema` · *Ice, Frost, Snow & Cryospheric FX*
+- `FX-05-051` **Wind-Ruffle Capillary Cat's-Paw Ripples** — D05 · `photoreal_cinema` · *Fluid Motion, Waves, Foam & Surges*
+- `FX-05-011` **Wind-Sheared Slanting Rain Curtain** — D05 · `photoreal_cinema` · *Rain Micro-Dynamics, Impacts & Surface Runoff*
+- `FX-06-051` **Window-Sill Drip-Line Grime Darkening** — D06 · `photoreal_cinema` · *Masonry, Concrete, Stone & Wood Aging*
+- `FX-05-010` **Windshield Wiper-Blade Squeegee Clearing Arc** — D05 · `photoreal_cinema` · *Rain Micro-Dynamics, Impacts & Surface Runoff*
+- `FX-05-075` **Windward Feathered Rime-Ice Accretion** — D05 · `photoreal_cinema` · *Ice, Frost, Snow & Cryospheric FX*
+- `FX-06-079` **Wiper-Arc Abrasion Micro-Scratch Swirl** — D06 · `photoreal_cinema` · *Textile, Leather, Glass & Organic Wear*
+- `FX-09-024` **Woodblock-Print Layered Parallax Animated Feature** — D09 · `stylized_highcraft` · *High-Craft Painterly-3D Cinema Pipelines*
+- `FX-09-065` **Woodcut-Style Tapered Contour Hatching** — D09 · `stylized_highcraft` · *Expressive Linework, Graphic Ink & Comic Shading*
+- `FX-09-042` **World-Locked Triplanar Brushstroke Adhesion** — D09 · `hyperreal_hybrid` · *Painterly Filtering, Brushwork & Surface Stylization*
+- `FX-05-002` **Worthington-Jet Crown Splash Impact** — D05 · `photoreal_cinema` · *Rain Micro-Dynamics, Impacts & Surface Runoff*
+- `FX-08-012` **Wyeth Drybrush Tempera Melancholic Realism** — D08 · `stylized_highcraft` · *Old Masters & Classical Fine-Art Movements*
+
+## X (2)
+
+- `FX-07-085` **Xenon Ion-Thruster Blue-Violet Exhaust Plume** — D07 · `photoreal_cinema` · *Electrical, Plasma, Laser & Energy FX*
+- `FX-12-082` **Xerox Photocopier High-Contrast Toner Bleed** — D12 · `archival_opt_in` · *Historical Print, Vector Displays & Opt-In Lo-Fi Systems*
+
+## Y (1)
+
+- `FX-09-078` **Yutapon-Cubes Shattered-Ground Impact Choreography** — D09 · `stylized_highcraft` · *Anime Compositing, Optical Glow & Stylized FX*
+
+## Z (5)
+
+- `FX-02-020` **Zeiss Planar 50mm f/0.7 Candlelight Cinema Lens** — D02 · `photoreal_cinema` · *Cinema Spherical & Vintage Glass*
+- `FX-02-005` **Zeiss Super Speed Mk III Triangular Bokeh** — D02 · `photoreal_cinema` · *Cinema Spherical & Vintage Glass*
+- `FX-11-071` **Zero-Shot Material Transfer via Latent Inversion** — D11 · `stylized_highcraft` · *Neural Relighting, Material & Inverse Look-Dev*
+- `FX-04-026` **Zodiacal Light and Gegenschein Band** — D04 · `photoreal_cinema` · *Atmospheric Optical Phenomena & Ice-Crystal Halos*
+- `FX-03-078` **Zonal Log Shadow-Midtone-Highlight Pivot Control** — D03 · `photoreal_cinema` · *Digital Intermediate (DI) Grading Looks & Harmonies*
